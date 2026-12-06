@@ -39,6 +39,17 @@
 
 后续会基于 `@opencaptcha/core` 增加 React 适配包。
 
+安装时只会下载对应适配器及其依赖，不会把其他框架的代码带进来：
+
+| 使用场景       | 安装                             | 不会下载                   |
+| -------------- | -------------------------------- | -------------------------- |
+| Vue 3          | `opencaptcha`                    | React、Mock、PHP/Go/Python |
+| React（计划）  | `@opencaptcha/react`             | Vue、Mock                  |
+| 本地 Mock 演示 | `pnpm add -D @opencaptcha/mock`  | 生产包中不会包含 Mock      |
+| 其他语言       | 各自生态（Composer / Go / PyPI） | npm 包                     |
+
+`@opencaptcha/core` 是唯一共享的运行时依赖，只包含协议类型、HTTP provider 和 assessor；Vue / React 在各自的包里通过 `peerDependencies` 声明框架，互不依赖。仓库里的 PHP 示例只用于演示，不会进入 npm 依赖树。
+
 ## 快速开始
 
 ```bash
