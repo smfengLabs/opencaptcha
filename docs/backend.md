@@ -50,7 +50,7 @@
 
 - 只接受 `slide` / `words`，其他类型返回 `captcha.misconfigured`。
 - 校验 `clientId` 非空，否则返回 `captcha.invalid`。
-- 每次请求都生成新 `challengeId`；不要让客户端复用旧值。
+- 每次请求都生成新的 `challengeId`；已发放的 `challengeId` 不允许复用。
 - 真实坐标随机，但不要贴边；建议留出拼图块宽度 + 20px 的边距。
 - 假缺口与真实缺口保持足够距离（示例：Y 方向至少 80px，X 方向至少一个拼图块宽度）。
 - 背景图随机；生产环境准备足够的图片池，避免同一张图反复出现。
