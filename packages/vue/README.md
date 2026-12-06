@@ -1,0 +1,34 @@
+# opencaptcha
+
+Vue 3 self-hosted behavioral captcha for
+[OpenCaptcha](https://github.com/smfengLabs/opencaptcha). Smart verification
+runs first; suspicious visitors get a slider puzzle or a word click challenge.
+
+```bash
+pnpm add opencaptcha
+```
+
+```ts
+import 'opencaptcha/style.css'
+```
+
+```vue
+<script setup lang="ts">
+import { OpenCaptchaTrigger, type CaptchaSuccessPayload } from 'opencaptcha'
+
+function onSuccess(payload: CaptchaSuccessPayload) {
+  // Send payload.verification to your login / register endpoint.
+  console.log(payload.verification)
+}
+</script>
+
+<template>
+  <OpenCaptchaTrigger @success="onSuccess" />
+</template>
+```
+
+The package ships compiled CSS, themeable through `--oc-*` CSS variables. No
+Tailwind setup is required. Protocol, backend and security notes live in the
+[repository README](https://github.com/smfengLabs/opencaptcha#readme).
+
+MIT
