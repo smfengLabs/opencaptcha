@@ -8,7 +8,7 @@ import {
   type CaptchaChallenge,
   type CaptchaChallengeRequest,
   type CaptchaProvider,
-} from './types'
+} from './types.js'
 
 export interface HttpProviderOptions {
   /** Base URL before `/captcha/...`. Empty means same origin. */

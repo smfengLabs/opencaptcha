@@ -4,7 +4,7 @@ import {
   type CaptchaChallenge,
   type CaptchaProvider,
 } from '@opencaptcha/core'
-import { CAPTCHA_BG_HEIGHT, CAPTCHA_BG_WIDTH, createCaptchaBackground } from './backgrounds'
+import { CAPTCHA_BG_HEIGHT, CAPTCHA_BG_WIDTH, createCaptchaBackground } from './backgrounds.js'
 
 const BG_WIDTH = CAPTCHA_BG_WIDTH
 const BG_HEIGHT = CAPTCHA_BG_HEIGHT

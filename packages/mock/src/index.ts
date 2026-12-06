@@ -1,9 +1,9 @@
-export { createMockCaptchaProvider } from './provider'
-export { assessMockCaptcha } from './assess'
+export { createMockCaptchaProvider } from './provider.js'
+export { assessMockCaptcha } from './assess.js'
 export {
   CAPTCHA_BG_HEIGHT,
   CAPTCHA_BG_WIDTH,
   CAPTCHA_BACKGROUND_STYLES,
   createCaptchaBackground,
   type CaptchaBackgroundStyle,
-} from './backgrounds'
+} from './backgrounds.js'

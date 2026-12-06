@@ -1,4 +1,4 @@
-import type { CaptchaType } from './types'
+import type { CaptchaType } from './types.js'
 
 /**
  * Manual challenges available to the smart policy. A new renderer only needs
