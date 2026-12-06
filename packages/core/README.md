@@ -17,7 +17,7 @@ const assessor = createHttpAssessor({ baseURL: 'https://api.example.com' })
 Most projects only need the Vue package:
 
 ```bash
-pnpm add opencaptcha
+pnpm add @opencaptcha/vue
 ```
 
 MIT

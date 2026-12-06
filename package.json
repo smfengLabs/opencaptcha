@@ -16,7 +16,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @opencaptcha/playground dev",
-    "build:packages": "pnpm --filter @opencaptcha/core build && pnpm --filter @opencaptcha/mock build && pnpm --filter opencaptcha build",
+    "build:packages": "pnpm --filter @opencaptcha/core build && pnpm --filter @opencaptcha/mock build && pnpm --filter @opencaptcha/vue build",
     "build": "pnpm build:packages && pnpm --filter @opencaptcha/playground build",
     "typecheck": "pnpm build:packages && pnpm -r typecheck",
     "format": "prettier --write .",

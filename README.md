@@ -31,7 +31,7 @@
 
 | 包                  | 说明                                                   |
 | ------------------- | ------------------------------------------------------ |
-| `opencaptcha`       | Vue 3 组件与样式，日常安装这个包即可                   |
+| `@opencaptcha/vue`  | Vue 3 组件与样式，日常安装这个包即可                   |
 | `@opencaptcha/core` | 与框架无关的类型、HTTP provider、assessor              |
 | `@opencaptcha/mock` | 仅开发环境使用的 Mock provider / assessor 与程序化背景 |
 | `apps/playground`   | 本地开发用的 Vite 演示站，不发布                       |
@@ -43,7 +43,7 @@
 
 | 使用场景       | 安装                             | 不会下载                   |
 | -------------- | -------------------------------- | -------------------------- |
-| Vue 3          | `opencaptcha`                    | React、Mock、PHP/Go/Python |
+| Vue 3          | `@opencaptcha/vue`               | React、Mock、PHP/Go/Python |
 | React（计划）  | `@opencaptcha/react`             | Vue、Mock                  |
 | 本地 Mock 演示 | `pnpm add -D @opencaptcha/mock`  | 生产包中不会包含 Mock      |
 | 其他语言       | 各自生态（Composer / Go / PyPI） | npm 包                     |
@@ -53,12 +53,12 @@
 ## 快速开始
 
 ```bash
-pnpm add opencaptcha
+pnpm add @opencaptcha/vue
 ```
 
 ```ts
 // main.ts
-import 'opencaptcha/style.css'
+import '@opencaptcha/vue/style.css'
 ```
 
 ### 智能验证按钮（推荐）
@@ -68,7 +68,7 @@ import 'opencaptcha/style.css'
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { OpenCaptchaTrigger, type CaptchaSuccessPayload } from 'opencaptcha'
+import { OpenCaptchaTrigger, type CaptchaSuccessPayload } from '@opencaptcha/vue'
 
 const verification = ref('')
 
@@ -88,7 +88,7 @@ function onSuccess(payload: CaptchaSuccessPayload) {
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { OpenCaptcha } from 'opencaptcha'
+import { OpenCaptcha } from '@opencaptcha/vue'
 
 const captcha = ref<InstanceType<typeof OpenCaptcha> | null>(null)
 
@@ -293,7 +293,7 @@ function open() {
 后端不在同源时：
 
 ```ts
-import { createHttpAssessor, createHttpProvider } from 'opencaptcha'
+import { createHttpAssessor, createHttpProvider } from '@opencaptcha/vue'
 
 const provider = createHttpProvider({ baseURL: 'https://api.example.com' })
 const assessor = createHttpAssessor({ baseURL: 'https://api.example.com' })
@@ -307,7 +307,7 @@ const assessor = createHttpAssessor({ baseURL: 'https://api.example.com' })
 
 ## 主题
 
-只需要引入一次 `opencaptcha/style.css`。在 `:root`、外层容器或 `.oc-root` 上覆盖变量：
+只需要引入一次 `@opencaptcha/vue/style.css`。在 `:root`、外层容器或 `.oc-root` 上覆盖变量：
 
 | 变量                      | 默认值    | 用途            |
 | ------------------------- | --------- | --------------- |
@@ -345,7 +345,7 @@ const assessor = createHttpAssessor({ baseURL: 'https://api.example.com' })
 ## 多语言
 
 ```ts
-import { setCaptchaLocale } from 'opencaptcha'
+import { setCaptchaLocale } from '@opencaptcha/vue'
 
 setCaptchaLocale('en-US')
 ```

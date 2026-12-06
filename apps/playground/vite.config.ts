@@ -7,7 +7,9 @@ export default defineConfig({
   plugins: [vue(), tailwindcss()],
   resolve: {
     alias: {
-      opencaptcha: fileURLToPath(new URL('../../packages/vue/src/index.ts', import.meta.url)),
+      '@opencaptcha/vue': fileURLToPath(
+        new URL('../../packages/vue/src/index.ts', import.meta.url),
+      ),
       '@opencaptcha/core': fileURLToPath(
         new URL('../../packages/core/src/index.ts', import.meta.url),
       ),

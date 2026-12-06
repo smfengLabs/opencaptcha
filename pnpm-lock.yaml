@@ -44,7 +44,7 @@ importers:
       '@opencaptcha/mock':
         specifier: workspace:*
         version: link:../../packages/mock
-      opencaptcha:
+      '@opencaptcha/vue':
         specifier: workspace:*
         version: link:../../packages/vue
       vue:

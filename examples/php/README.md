@@ -29,7 +29,7 @@ curl -X POST http://127.0.0.1:8080/captcha/assess \
 ## 前端接入
 
 ```ts
-import { createHttpAssessor, createHttpProvider } from 'opencaptcha'
+import { createHttpAssessor, createHttpProvider } from '@opencaptcha/vue'
 
 const baseURL = 'http://127.0.0.1:8080'
 const provider = createHttpProvider({ baseURL })

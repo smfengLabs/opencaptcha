@@ -6,7 +6,7 @@ import {
   createHttpAssessor,
   createHttpProvider,
   type CaptchaLocale,
-} from 'opencaptcha'
+} from '@opencaptcha/vue'
 import type { CaptchaMode, CaptchaSuccessPayload } from '@opencaptcha/core'
 import { assessMockCaptcha, createMockCaptchaProvider } from '@opencaptcha/mock'
 
