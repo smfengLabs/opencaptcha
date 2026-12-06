@@ -366,9 +366,32 @@ pnpm build        # 依次构建 core、mock、Vue 包和 playground
 pnpm typecheck    # 先构建包，再检查所有 workspace
 pnpm format       # prettier
 pnpm sync         # 同时推送到 GitHub 与 Gitee
+pnpm release      # 校验、构建、推送双远程、发布 npm 并验证
+pnpm release:verify
 ```
 
 `pnpm sync` 需要本机已经配置好两个远程仓库的 Git 凭据：`origin` 指向 GitHub，`gitee` 指向 Gitee。
+
+### 发布与同步
+
+1. 修改 `packages/vue/package.json` 的 `version`（core / mock 有改动时同理）
+2. 提交所有改动，保证工作区干净
+3. 运行 `pnpm release`
+
+`pnpm release` 会依次执行：
+
+```text
+format:check → build → typecheck
+→ git push GitHub + Gitee
+→ npm publish（自动把 workspace:* 替换成版本号）
+→ 验证 npm latest、tarball、GitHub main、Gitee main 完全一致
+```
+
+如果只想重新检查同步状态：
+
+```bash
+pnpm release:verify
+```
 
 playground 默认使用 `@opencaptcha/mock`，不需要后端即可运行。联调真实后端时传入
 `VITE_CAPTCHA_API_BASE`（Windows PowerShell 用 `$env:VITE_CAPTCHA_API_BASE='...'`）：

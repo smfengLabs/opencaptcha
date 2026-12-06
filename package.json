@@ -21,7 +21,9 @@
     "typecheck": "pnpm build:packages && pnpm -r typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "release": "pnpm build:packages && pnpm publish -r --access public --no-git-checks",
+    "release": "node scripts/release.mjs",
+    "release:verify": "node scripts/verify-release.mjs",
+    "publish:npm": "pnpm build:packages && pnpm publish -r --access public --no-git-checks",
     "sync": "git push origin main && git push gitee main"
   },
   "devDependencies": {
