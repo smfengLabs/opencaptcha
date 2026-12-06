@@ -1,0 +1,134 @@
+/*
+ * OpenCaptcha component styles.
+ *
+ * The package ships compiled CSS, so consumers do not need Tailwind. Only the
+ * theme tokens and component utilities are included; Tailwind's global
+ * preflight is intentionally omitted and replaced by a reset scoped to
+ * `.oc-root` so the captcha cannot restyle the host page.
+ */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@custom-variant dark (&:where(.dark, .dark *));
+@source './**/*.{vue,ts}';
+
+@theme {
+  --color-background: var(--oc-background, #ffffff);
+  --color-foreground: var(--oc-foreground, #0f172a);
+  --color-card: var(--oc-card, #ffffff);
+  --color-card-foreground: var(--oc-card-foreground, #0f172a);
+  --color-popover: var(--oc-popover, #ffffff);
+  --color-popover-foreground: var(--oc-popover-foreground, #0f172a);
+  --color-primary: var(--oc-primary, #2563eb);
+  --color-primary-foreground: var(--oc-primary-foreground, #ffffff);
+  --color-secondary: var(--oc-secondary, #f1f5f9);
+  --color-secondary-foreground: var(--oc-secondary-foreground, #0f172a);
+  --color-muted: var(--oc-muted, #f1f5f9);
+  --color-muted-foreground: var(--oc-muted-foreground, #64748b);
+  --color-accent: var(--oc-accent, #f1f5f9);
+  --color-accent-foreground: var(--oc-accent-foreground, #0f172a);
+  --color-destructive: var(--oc-destructive, #dc2626);
+  --color-destructive-foreground: var(--oc-destructive-foreground, #ffffff);
+  --color-border: var(--oc-border, #e2e8f0);
+  --color-input: var(--oc-input, #e2e8f0);
+  --color-ring: var(--oc-ring, #2563eb);
+}
+
+@layer base {
+  .oc-root {
+    --radius: var(--oc-radius, 0.5rem);
+    box-sizing: border-box;
+    color: var(--color-foreground);
+    font-family: inherit;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .oc-root *,
+  .oc-root *::before,
+  .oc-root *::after {
+    box-sizing: border-box;
+  }
+
+  .oc-root p {
+    margin: 0;
+  }
+
+  .oc-root button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    background-image: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .oc-root img,
+  .oc-root svg {
+    display: block;
+    vertical-align: middle;
+  }
+}
+
+.oc-pop-enter-active,
+.oc-pop-leave-active {
+  transition: opacity 180ms ease;
+}
+
+.oc-pop-enter-active > div,
+.oc-pop-leave-active > div {
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.oc-pop-enter-from,
+.oc-pop-leave-to {
+  opacity: 0;
+}
+
+.oc-pop-enter-from > div,
+.oc-pop-leave-to > div {
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+}
+
+@keyframes oc-shake {
+  10%,
+  90% {
+    transform: translateX(-3px);
+  }
+  20%,
+  80% {
+    transform: translateX(4px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-6px);
+  }
+  40%,
+  60% {
+    transform: translateX(6px);
+  }
+}
+
+.oc-shake {
+  animation: oc-shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-pop-enter-active,
+  .oc-pop-leave-active,
+  .oc-pop-enter-active > div,
+  .oc-pop-leave-active > div {
+    transition: none;
+  }
+
+  .oc-shake {
+    animation: none;
+  }
+}

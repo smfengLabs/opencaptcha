@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+*.local
+*.log
+coverage
+.vite
+# 本机 PHP 站点的 phpinfo 入口，不进入仓库
+/index.php
+examples/php/storage

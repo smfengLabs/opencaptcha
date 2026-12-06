@@ -1,0 +1,46 @@
+{
+  "name": "@opencaptcha/mock",
+  "version": "0.1.0",
+  "description": "Development-only OpenCaptcha mock provider, smart assessor and procedural backgrounds.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smfengLabs/opencaptcha.git",
+    "directory": "packages/mock"
+  },
+  "homepage": "https://github.com/smfengLabs/opencaptcha#readme",
+  "bugs": {
+    "url": "https://github.com/smfengLabs/opencaptcha/issues"
+  },
+  "keywords": [
+    "captcha",
+    "mock",
+    "development"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@opencaptcha/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "~5.7.3"
+  }
+}

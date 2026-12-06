@@ -1,0 +1,36 @@
+{
+  "name": "opencaptcha-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Self-hosted behavioral captcha for Vue 3.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.21.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smfengLabs/opencaptcha.git"
+  },
+  "homepage": "https://github.com/smfengLabs/opencaptcha#readme",
+  "bugs": {
+    "url": "https://github.com/smfengLabs/opencaptcha/issues"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @opencaptcha/playground dev",
+    "build:packages": "pnpm --filter @opencaptcha/core build && pnpm --filter @opencaptcha/mock build && pnpm --filter opencaptcha build",
+    "build": "pnpm build:packages && pnpm --filter @opencaptcha/playground build",
+    "typecheck": "pnpm build:packages && pnpm -r typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.10.5",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^4.0.0",
+    "typescript": "~5.7.3",
+    "vite": "^6.0.7",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.2.0"
+  }
+}

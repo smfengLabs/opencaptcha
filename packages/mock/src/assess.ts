@@ -1,0 +1,26 @@
+import {
+  randomChallengeType,
+  type CaptchaAssessor,
+  type CaptchaAssessResult,
+} from '@opencaptcha/core'
+
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms)
+  })
+}
+
+function verification(): string {
+  return `mock-pass-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+}
+
+/**
+ * Dev-only stand-in for `POST /captcha/assess`.
+ * A real backend would score IP, headers, session, behaviour and history.
+ */
+export const assessMockCaptcha: CaptchaAssessor = async (): Promise<CaptchaAssessResult> => {
+  await delay(700 + Math.floor(Math.random() * 500))
+
+  if (Math.random() < 0.5) return { action: 'pass', verification: verification() }
+  return { action: 'challenge', type: randomChallengeType() }
+}
