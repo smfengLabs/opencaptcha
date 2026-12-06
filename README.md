@@ -106,28 +106,162 @@ function open() {
 
 ## 后端协议
 
-默认 provider 会向同源地址发送 JSON 请求。最小接口约定：
+默认 provider 向同源地址发送 JSON，所有接口均为 `POST`。
 
-| 接口                      | 作用                                    |
-| ------------------------- | --------------------------------------- |
-| `POST /captcha/assess`    | 返回 `pass` + verification，或挑战类型  |
-| `POST /captcha/challenge` | 下发图片、challengeId 与 TTL            |
-| `POST /captcha/answer`    | 校验答案与轨迹，签发一次性 verification |
-| `POST /captcha/verify`    | 业务接口消费 verification（示例）       |
+### 信封
 
-成功信封：
+成功：
 
 ```json
 { "ok": true, "data": { "verification": "v_..." } }
 ```
 
-失败信封：
+失败：
 
 ```json
 { "ok": false, "error": { "code": "captcha.invalid", "message": "..." } }
 ```
 
-完整的请求 / 响应字段见 [docs/protocol.md](docs/protocol.md)，实现清单见 [docs/backend.md](docs/backend.md)。可运行的 PHP 示例在 [examples/php](examples/php/README.md)。
+### 1. 智能检测 `/captcha/assess`
+
+请求：
+
+```json
+{ "clientId": "c4f7...", "ts": 1730000000000 }
+```
+
+直接通过：
+
+```json
+{
+  "ok": true,
+  "data": { "action": "pass", "verification": "v_9f2c..." }
+}
+```
+
+需要挑战：
+
+```json
+{
+  "ok": true,
+  "data": { "action": "challenge", "type": "slide" }
+}
+```
+
+`type` 可以是 `slide` / `words`，省略时由前端随机选择。`verification` 必须是一次性随机值，绑定 `clientId`，建议 TTL 180 秒。
+
+### 2. 取题 `/captcha/challenge`
+
+请求：
+
+```json
+{ "type": "slide", "clientId": "c4f7...", "ts": 1730000000000 }
+```
+
+`slide` 响应：
+
+```json
+{
+  "ok": true,
+  "data": {
+    "type": "slide",
+    "challengeId": "c_7d1b...",
+    "backgroundImage": "/9j/4AAQ...",
+    "imageMimeType": "image/jpeg",
+    "pieceImage": "iVBORw0KGgo...",
+    "pieceY": 96,
+    "expiresIn": 120
+  }
+}
+```
+
+`words` 响应：
+
+```json
+{
+  "ok": true,
+  "data": {
+    "type": "words",
+    "challengeId": "c_7d1b...",
+    "backgroundImage": "/9j/4AAQ...",
+    "imageMimeType": "image/jpeg",
+    "words": ["水", "光", "夏"],
+    "expiresIn": 120
+  }
+}
+```
+
+- `backgroundImage`：Base64 图片字节，或完整 `data:` URL。
+- `pieceImage`：Base64 PNG，带透明通道；高度与背景一致。
+- `pieceY`：真实缺口的 Y 坐标；省略时前端提交 `y = 5`。
+- `challengeId` 必须是不含答案的随机值；不要返回真实 X 坐标或目标文字坐标。
+
+### 3. 提交答案 `/captcha/answer`
+
+`slide` 请求：
+
+```json
+{
+  "type": "slide",
+  "challengeId": "c_7d1b...",
+  "clientId": "c4f7...",
+  "answer": { "x": 312, "y": 96 },
+  "track": [
+    { "x": 0, "y": 23, "t": 0 },
+    { "x": 8, "y": 24, "t": 32 }
+  ],
+  "ts": 1730000000000
+}
+```
+
+`words` 请求：
+
+```json
+{
+  "type": "words",
+  "challengeId": "c_7d1b...",
+  "clientId": "c4f7...",
+  "answer": { "points": [{ "x": 120, "y": 80 }] },
+  "track": [],
+  "ts": 1730000000000
+}
+```
+
+成功响应：
+
+```json
+{
+  "ok": true,
+  "data": { "verification": "v_a81f..." }
+}
+```
+
+- `track` 元素为 `{ x, y, t }`：`x` 为原图像素坐标，`y` 为相对滑块条的坐标，`t` 为拖动开始后的毫秒数。
+- 服务端必须校验 challenge 存在、未过期、未使用、`clientId` 一致、坐标在容差内、轨迹合理，然后原子标记已使用并签发 `verification`。
+- 建议坐标容差：X ±8px、Y ±2px（按图片宽度调整）。
+- 建议轨迹校验：至少 6 个点、时长 200ms–30s、时间单调、无瞬移、末点与 `answer.x` 接近。
+
+### 4. 业务消费 `/captcha/verify`
+
+```json
+{ "verification": "v_a81f..." }
+```
+
+业务接口应在登录 / 注册流程中消费它：确认未过期、未使用，原子删除或标记已消费，再执行账号密码 / 短信等校验。`examples/php` 提供了可运行的参考实现。
+
+### 错误码
+
+| code                      | 含义                           |
+| ------------------------- | ------------------------------ |
+| `captcha.expired`         | challenge 或 verification 过期 |
+| `captcha.invalid`         | 参数错误、答案不匹配、轨迹异常 |
+| `captcha.client_mismatch` | `clientId` 不匹配              |
+| `captcha.rate_limited`    | 频率限制                       |
+| `captcha.misconfigured`   | 服务端不支持该挑战类型         |
+| `captcha.unavailable`     | 服务端异常                     |
+| `captcha.not_found`       | 接口不存在                     |
+
+### 自定义传输
 
 后端不在同源时：
 
@@ -219,7 +353,6 @@ packages/vue      OpenCaptcha、OpenCaptchaTrigger、渲染器、i18n、样式
 packages/mock     Mock provider / assessor、Canvas 程序化背景
 apps/playground   演示站
 examples/php      参考后端
-docs              协议、后端、安全、素材说明
 ```
 
 ## 安全边界
@@ -233,8 +366,18 @@ docs              协议、后端、安全、素材说明
 - 服务端校验拖动轨迹，拒绝瞬移、匀速等机器特征；
 - 不要把答案放进 `/captcha/challenge` 的响应或日志。
 
-上线前请阅读 [docs/security.md](docs/security.md)。
+生产实现至少还要做到：
+
+- challenge 与 verification 放在共享存储（Redis / 数据库），不能只存在单机内存；
+- 「读取 → 判断 → 删除」必须原子，防止并发重复消费；
+- challenge 与 verification 的 TTL 分别建议 120 秒、180 秒；
+- 对取题、提交答案、智能检测和业务验证分别限流；
+- 日志与监控标签中不出现答案或完整 challengeId。
+
+## 素材
+
+演示背景全部由 Canvas 程序化生成，不包含外部照片，也不依赖在线图库；新增素材使用 CC0 / 公有领域或自有内容，并记录来源与许可证。
 
 ## 协议与实现
 
-OpenCaptcha 的协议、字段、错误码、Vue 组件、Mock 与 PHP 示例均由本项目定义和维护。前端与后端只需要遵守 [docs/protocol.md](docs/protocol.md) 中的约定，不依赖额外的验证码 SDK 或托管服务。
+OpenCaptcha 的协议、字段、错误码、Vue 组件、Mock 与 PHP 示例均由本项目定义和维护。前端与后端只需要遵守上面的[后端协议](#后端协议)，不依赖额外的验证码 SDK 或托管服务。

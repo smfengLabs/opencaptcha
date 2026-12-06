@@ -83,7 +83,7 @@ $env:VITE_CAPTCHA_API_BASE='http://your-site.test/examples/php/public/index.php'
 | `/captcha/answer`    | 校验 challengeId、clientId、坐标、轨迹；成功后签发 verification |
 | `/captcha/verify`    | 消费 verification，演示业务侧一次性校验                         |
 
-字段、错误码与时序见 [../../docs/protocol.md](../../docs/protocol.md)。
+字段、错误码与时序见[根 README 的后端协议章节](../../README.md#后端协议)。
 
 ## 存储
 
