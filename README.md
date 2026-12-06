@@ -58,8 +58,11 @@ pnpm add @opencaptcha/vue
 
 ```ts
 // main.ts
-import '@opencaptcha/vue/style.css'
+import '@opencaptcha/vue/style.css' // 先于应用自己的 CSS
+import './style.css'
 ```
+
+包内 CSS 使用独立的 `oc-*` cascade layer；请先导入它，再导入应用自己的 CSS，这样宿主的 Tailwind / 组件样式不会被覆盖。
 
 ### 智能验证按钮（推荐）
 

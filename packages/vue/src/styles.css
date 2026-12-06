@@ -1,4 +1,4 @@
-/*
+﻿/*
  * OpenCaptcha component styles.
  *
  * The package ships compiled CSS, so consumers do not need Tailwind. Only the
@@ -6,13 +6,15 @@
  * preflight is intentionally omitted and replaced by a reset scoped to
  * `.oc-root` so the captcha cannot restyle the host page.
  */
-@import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/utilities.css' layer(utilities);
+@layer oc-theme, oc-base, oc-utilities;
+
+@import 'tailwindcss/theme.css' layer(oc-theme);
+@import 'tailwindcss/utilities.css' layer(oc-utilities);
 
 @custom-variant dark (&:where(.dark, .dark *));
 @source './**/*.{vue,ts}';
 
-@theme {
+@theme inline {
   --color-background: var(--oc-background, #ffffff);
   --color-foreground: var(--oc-foreground, #0f172a);
   --color-card: var(--oc-card, #ffffff);
@@ -34,7 +36,7 @@
   --color-ring: var(--oc-ring, #2563eb);
 }
 
-@layer base {
+@layer oc-base {
   .oc-root {
     --radius: var(--oc-radius, 0.5rem);
     box-sizing: border-box;

@@ -9,8 +9,12 @@ pnpm add @opencaptcha/vue
 ```
 
 ```ts
-import '@opencaptcha/vue/style.css'
+import '@opencaptcha/vue/style.css' // before your own app CSS
+import './style.css'
 ```
+
+The package uses isolated `oc-*` cascade layers. Import it before your app
+styles so your Tailwind or global styles keep priority.
 
 ```vue
 <script setup lang="ts">
