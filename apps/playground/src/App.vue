@@ -105,7 +105,7 @@ function openPopup(): void {
           </div>
         </div>
 
-        <div class="mt-6">
+        <div class="mt-6 flex flex-col items-center">
           <OpenCaptchaTrigger
             v-if="isSmart"
             :provider="provider"
