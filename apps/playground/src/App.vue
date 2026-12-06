@@ -27,6 +27,7 @@ const modes: Array<{ value: CaptchaMode; label: string }> = [
 
 const locales: Array<{ value: CaptchaLocale; label: string }> = [
   { value: 'zh-CN', label: '中文' },
+  { value: 'zh-TW', label: '繁中' },
   { value: 'en-US', label: 'EN' },
 ]
 

@@ -126,7 +126,7 @@ function open() {
 | `barHeight`   | `number`                        | `48`          | 滑块条 / 提示条高度                 |
 | `square`      | `boolean`                       | `false`       | 是否保持图片区域为正方形            |
 | `title`       | `string`                        | `''`          | 覆盖弹窗标题                        |
-| `locale`      | `'zh-CN' \| 'en-US'`            | `'zh-CN'`     | 组件语言                            |
+| `locale`      | `'zh-CN' \| 'zh-TW' \| 'en-US'` | `'zh-CN'`     | 组件语言                            |
 | `provider`    | `CaptchaProvider`               | HTTP provider | 自定义取题 / 提交传输               |
 | `assessor`    | `CaptchaAssessor`               | HTTP assessor | 自定义智能检测                      |
 
@@ -353,7 +353,7 @@ import { setCaptchaLocale } from '@opencaptcha/vue'
 setCaptchaLocale('en-US')
 ```
 
-也可以给组件传 `locale`。内置 `zh-CN` 与 `en-US`，模块级语言状态由所有实例共享。
+也可以给组件传 `locale`。内置 `zh-CN`、`zh-TW` 与 `en-US`，模块级语言状态由所有实例共享。
 
 ## 本地开发
 

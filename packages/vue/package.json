@@ -1,6 +1,6 @@
 {
   "name": "@opencaptcha/vue",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Vue 3 smart captcha with passive assessment, slider puzzle and word click.",
   "license": "MIT",
   "repository": {

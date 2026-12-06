@@ -1,6 +1,6 @@
 import { readonly, ref } from 'vue'
 
-export type CaptchaLocale = 'zh-CN' | 'en-US'
+export type CaptchaLocale = 'zh-CN' | 'zh-TW' | 'en-US'
 
 const zhCN = {
   'common.close': '关闭',
@@ -54,8 +54,34 @@ const enUS: Record<CaptchaMessageKey, string> = {
   'captcha.assessing': 'Smart check in progress',
 }
 
+const zhTW: Record<CaptchaMessageKey, string> = {
+  'common.close': '關閉',
+  'captcha.title': '請完成安全驗證',
+  'captcha.slideTitle': '請拖曳滑桿完成拼圖',
+  'captcha.wordsTitle': '請依序點選目標文字',
+  'captcha.trigger': '點選按鈕開始驗證',
+  'captcha.explain': '向右拖曳完成驗證',
+  'captcha.refresh': '重新整理驗證碼',
+  'captcha.loading': '智慧偵測中',
+  'captcha.checking': '智慧偵測中...',
+  'captcha.retry': '重新偵測',
+  'captcha.success': '驗證通過',
+  'captcha.failed': '驗證失敗，請再試一次',
+  'captcha.expired': '驗證碼已過期，請重新取得',
+  'captcha.rateLimited': '嘗試次數過多，請稍後再試',
+  'captcha.misconfigured': '驗證碼服務設定異常',
+  'captcha.error': '驗證碼服務無法使用，請檢查後端介面',
+  'captcha.wordsPrompt': '請依序點選 {words}',
+  'captcha.smartTitle': '智慧驗證',
+  'captcha.smartDetecting': '正在偵測瀏覽器環境與存取風險，請稍候...',
+  'captcha.smartSuccess': '環境安全，驗證通過',
+  'captcha.smartSafe': '未偵測到異常存取行為',
+  'captcha.assessing': '智慧偵測中',
+}
+
 const messages: Record<CaptchaLocale, Record<CaptchaMessageKey, string>> = {
   'zh-CN': zhCN,
+  'zh-TW': zhTW,
   'en-US': enUS,
 }
 
