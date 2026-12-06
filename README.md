@@ -351,7 +351,10 @@ pnpm dev          # 启动 playground：http://localhost:5173
 pnpm build        # 依次构建 core、mock、Vue 包和 playground
 pnpm typecheck    # 先构建包，再检查所有 workspace
 pnpm format       # prettier
+pnpm sync         # 同时推送到 GitHub 与 Gitee
 ```
+
+`pnpm sync` 需要本机已经配置好两个远程仓库的 Git 凭据：`origin` 指向 GitHub，`gitee` 指向 Gitee。
 
 playground 默认使用 `@opencaptcha/mock`，不需要后端即可运行。联调真实后端时传入
 `VITE_CAPTCHA_API_BASE`（Windows PowerShell 用 `$env:VITE_CAPTCHA_API_BASE='...'`）：
