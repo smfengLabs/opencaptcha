@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { links } from '../links'
 
-const siteUrl = (process.env.SITE_URL || 'https://opencaptcha.dev').replace(/\/$/, '')
+const siteUrl = (process.env.SITE_URL || 'https://fastllm.cc').replace(/\/$/, '')
 const defaultDescription =
   'OpenCaptcha 是面向 React 的开源自托管行为验证码，同时支持 Vue 3 与原生 HTML：智能无感、七种验证方式、主题与多语言可定制。'
 

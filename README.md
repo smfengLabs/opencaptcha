@@ -76,11 +76,11 @@ React 为首选，同时提供 Vue 3 与原生 HTML 适配。
 
 ## 选择接入方式
 
-| 项目           | 安装                          | 指南                                              |
-| -------------- | ----------------------------- | ------------------------------------------------- |
-| React 18/19    | `pnpm add @opencaptcha/react` | [React 接入](https://opencaptcha.dev/guide/react) |
-| Vue 3          | `pnpm add @opencaptcha/vue`   | [Vue 3 接入](https://opencaptcha.dev/guide/vue)   |
-| 原生 HTML / JS | 直接引入 CDN 或 `elements` 包 | [普通 HTML](https://opencaptcha.dev/guide/html)   |
+| 项目           | 安装                          | 指南                                         |
+| -------------- | ----------------------------- | -------------------------------------------- |
+| React 18/19    | `pnpm add @opencaptcha/react` | [React 接入](https://fastllm.cc/guide/react) |
+| Vue 3          | `pnpm add @opencaptcha/vue`   | [Vue 3 接入](https://fastllm.cc/guide/vue)   |
+| 原生 HTML / JS | 直接引入 CDN 或 `elements` 包 | [普通 HTML](https://fastllm.cc/guide/html)   |
 
 体积（gzip）：React 18.7 kB，Vue 15.7 kB，原生 HTML 17.5 kB；不含框架本身，运行 `pnpm size` 可复核。
 
@@ -212,7 +212,7 @@ trigger.addEventListener('success', (event) => {
 <oc-captcha type="slide" width="360" height="300" locale="zh-CN"></oc-captcha>
 ```
 
-引入后 `window.OpenCaptcha` 暴露 `createHttpProvider` 等 core 工具。完整说明见 [文档](https://opencaptcha.dev/guide/html)，仓库 `examples/html/` 里还有生产用法与免后端演示两个可直接打开的纯 HTML 示例。
+引入后 `window.OpenCaptcha` 暴露 `createHttpProvider` 等 core 工具。完整说明见 [文档](https://fastllm.cc/guide/html)，仓库 `examples/html/` 里还有生产用法与免后端演示两个可直接打开的纯 HTML 示例。
 
 ## React
 
@@ -250,7 +250,7 @@ export function LoginCaptcha() {
 }
 ```
 
-`ref` 暴露 `show()`、`close()`、`refresh()`；`mode="popup"` 时用 `show()` 打开弹窗。组件已标记 `'use client'`，在 Next.js App Router 中可直接使用，且不会在 SSR 时访问 `HTMLElement`。完整说明见 [React 文档](https://opencaptcha.dev/guide/react)。
+`ref` 暴露 `show()`、`close()`、`refresh()`；`mode="popup"` 时用 `show()` 打开弹窗。组件已标记 `'use client'`，在 Next.js App Router 中可直接使用，且不会在 SSR 时访问 `HTMLElement`。完整说明见 [React 文档](https://fastllm.cc/guide/react)。
 
 ## 图库（独立安装）
 
@@ -270,7 +270,7 @@ const file = backgroundPath(background.id)
 const icon = iconPath(icons[0].id)
 ```
 
-素材列表也可通过 `@opencaptcha/assets/manifest.json` 供 Go / PHP / Python 后端读取。浏览器里用 `backgroundUrl(id, '/gallery')` / `iconUrl(id, '/gallery')` 直接取 URL。在线预览见 [图库](https://opencaptcha.dev/gallery/)。
+素材列表也可通过 `@opencaptcha/assets/manifest.json` 供 Go / PHP / Python 后端读取。浏览器里用 `backgroundUrl(id, '/gallery')` / `iconUrl(id, '/gallery')` 直接取 URL。在线预览见 [图库](https://fastllm.cc/gallery/)。
 
 本地 Mock 也复用这套素材，演示与图库保持一致：
 
