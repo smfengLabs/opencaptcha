@@ -1,6 +1,6 @@
 {
   "name": "@opencaptcha/elements",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Framework-agnostic Web Components for OpenCaptcha.",
   "license": "MIT",
   "repository": {
@@ -32,17 +32,17 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "unpkg": "./dist/browser.js",
-  "jsdelivr": "./dist/browser.js",
+  "unpkg": "./dist/opencaptcha-elements.min.js",
+  "jsdelivr": "./dist/opencaptcha-elements.min.js",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./browser": "./dist/browser.js"
+    "./browser": "./dist/opencaptcha-elements.min.js"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && esbuild dist/index.js --bundle --format=iife --global-name=OpenCaptcha --target=es2020 --minify --outfile=dist/browser.js",
+    "build": "node ../../scripts/clean-dist.mjs && tsc -p tsconfig.json && esbuild dist/index.js --bundle --format=iife --global-name=OpenCaptcha --target=es2020 --minify --outfile=dist/opencaptcha-elements.min.js && node ../../scripts/write-integrity.mjs dist/opencaptcha-elements.min.js",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {

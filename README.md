@@ -116,13 +116,13 @@ function onSuccess(payload: CaptchaSuccessPayload) {
 ### 原生 HTML / JavaScript
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.2/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="zh-CN"></oc-captcha>
 <oc-captcha-trigger></oc-captcha-trigger>
 ```
 
-也可以通过 npm 安装 `@opencaptcha/elements`。完整说明见 [原生 HTML 文档](https://oc.fastllm.cc/guide/html)。
+也可以通过 npm 安装 `@opencaptcha/elements`，或使用官方镜像 `https://oc.fastllm.cc/cdn/opencaptcha-elements.min.js`。完整说明见 [原生 HTML 文档](https://oc.fastllm.cc/guide/html)。
 
 ## 后端接入
 

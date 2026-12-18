@@ -14,6 +14,7 @@ apps/site/.vitepress/dist
 !.env.example
 # 由 scripts/sync-cdn-assets.mjs 从 packages/*/dist 复制
 apps/site/public/vendor
+apps/site/public/cdn
 # 图库演示由 packages/assets/resources 同步
 apps/site/public/gallery
 apps/playground/public/gallery

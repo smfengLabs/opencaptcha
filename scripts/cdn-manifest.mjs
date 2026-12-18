@@ -11,24 +11,25 @@ const bundles = [
 ]
 
 const rows = bundles.map(({ pkg, dir }) => {
-  const file = resolve(root, dir, 'dist/browser.js')
+  const meta = JSON.parse(readFileSync(resolve(root, dir, 'package.json'), 'utf8'))
+  const relative = meta.unpkg.replace(/^\.\//, '')
+  const file = resolve(root, dir, relative)
   const bytes = readFileSync(file)
   const integrity = `sha384-${createHash('sha384').update(bytes).digest('base64')}`
-  const version = JSON.parse(readFileSync(resolve(root, dir, 'package.json'), 'utf8')).version
   const kb = (statSync(file).size / 1024).toFixed(1)
 
   writeFileSync(`${file}.integrity`, `${integrity}\n`)
 
   return {
     pkg,
-    version,
+    version: meta.version,
     kb,
     integrity,
-    url: `https://cdn.jsdelivr.net/npm/${pkg}@${version}/dist/browser.js`,
+    url: `https://cdn.jsdelivr.net/npm/${pkg}@${meta.version}/${relative}`,
   }
 })
 
-console.log('\nCDN browser bundles\n')
+console.log('\nCDN bundles\n')
 for (const row of rows) {
   console.log(`${row.pkg}@${row.version}  ${row.kb} kB`)
   console.log(`  ${row.url}`)

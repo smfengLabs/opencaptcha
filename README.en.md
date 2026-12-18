@@ -88,13 +88,13 @@ See the [Vue 3 guide](https://oc.fastllm.cc/en/guide/vue).
 ### Plain HTML / JavaScript
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.2/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="en-US"></oc-captcha>
 <oc-captcha-trigger></oc-captcha-trigger>
 ```
 
-You can also install `@opencaptcha/elements` from npm. See the [plain HTML guide](https://oc.fastllm.cc/en/guide/html).
+You can also install `@opencaptcha/elements` from npm, or use the official mirror `https://oc.fastllm.cc/cdn/opencaptcha-elements.min.js`. See the [plain HTML guide](https://oc.fastllm.cc/en/guide/html).
 
 ## Backend integration
 

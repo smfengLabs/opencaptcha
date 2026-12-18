@@ -2,6 +2,15 @@
 
 All notable changes to OpenCaptcha are documented here. The format follows a simplified Keep a Changelog and the project uses semantic versioning while in `0.x`.
 
+## [0.3.2] - 2026-12-18
+
+### Changed
+
+- Renamed CDN bundles to branded files: `dist/opencaptcha-elements.min.js` and `dist/opencaptcha-mock.min.js`.
+- Added an official self-hosted CDN mirror at `https://oc.fastllm.cc/cdn/`.
+- Published SRI integrity files alongside the browser bundles.
+- CDN release verification now checks both jsDelivr endpoints and requires the bundle to be available.
+
 ## [0.3.1] - 2026-12-18
 
 ### Changed

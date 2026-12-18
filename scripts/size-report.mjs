@@ -54,10 +54,14 @@ const rows = [
     await bundle('packages/react/src/index.ts', ['react', 'react-dom']),
     'adapter + core + elements, excluding React',
   ),
-  measurements('Plain HTML bundle', file('packages/elements/dist/browser.js'), 'CDN browser build'),
+  measurements(
+    'Plain HTML bundle',
+    file('packages/elements/dist/opencaptcha-elements.min.js'),
+    'CDN bundle',
+  ),
   measurements(
     'Mock bundle (dev only)',
-    file('packages/mock/dist/browser.js'),
+    file('packages/mock/dist/opencaptcha-mock.min.js'),
     'never shipped in production',
   ),
 ]

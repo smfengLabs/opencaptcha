@@ -66,7 +66,7 @@ registerCaptchaLocale('ja-JP', {
 React 与 Vue 3 之外的项目可以直接使用 `@opencaptcha/elements` 提供的标准 Web Components：
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.2/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300"></oc-captcha>
 <oc-captcha-trigger></oc-captcha-trigger>

@@ -1,6 +1,6 @@
 {
   "name": "@opencaptcha/react",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "React bindings for OpenCaptcha Web Components: smart trigger, seven challenge types, typed events.",
   "license": "MIT",
   "repository": {

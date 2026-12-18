@@ -55,34 +55,45 @@ async function checkPackage(name, version) {
 }
 
 async function checkCdnBundle(name, dir, version) {
-  const local = fs.readFileSync(`${dir}/dist/browser.js`)
+  const meta = JSON.parse(fs.readFileSync(`${dir}/package.json`, 'utf8'))
+  const relative = meta.unpkg.replace(/^\.\//, '')
+  const local = fs.readFileSync(`${dir}/${relative}`)
   const expected = `sha384-${createHash('sha384').update(local).digest('base64')}`
-  const url = `https://cdn.jsdelivr.net/npm/${name}@${version}/dist/browser.js`
+  const urls = [
+    `https://cdn.jsdelivr.net/npm/${name}@${version}/${relative}`,
+    `https://fastly.jsdelivr.net/npm/${name}@${version}/${relative}`,
+  ]
 
   for (let attempt = 1; attempt <= 12; attempt += 1) {
-    const response = await fetch(url, { cache: 'no-store' })
+    for (const url of urls) {
+      try {
+        const response = await fetch(url, { cache: 'no-store' })
 
-    if (response.ok) {
-      const remote = Buffer.from(await response.arrayBuffer())
-      const actual = `sha384-${createHash('sha384').update(remote).digest('base64')}`
+        if (response.ok) {
+          const remote = Buffer.from(await response.arrayBuffer())
+          const actual = `sha384-${createHash('sha384').update(remote).digest('base64')}`
 
-      if (actual !== expected) {
-        throw new Error(
-          `${name}@${version} CDN hash mismatch\n  expected ${expected}\n  actual   ${actual}`,
-        )
+          if (actual !== expected) {
+            throw new Error(
+              `${name}@${version} CDN hash mismatch\n  expected ${expected}\n  actual   ${actual}`,
+            )
+          }
+
+          console.log(`✅ ${name}@${version}  CDN bundle SRI OK (${new URL(url).host})`)
+          return
+        }
+      } catch (error) {
+        if (error instanceof Error && error.message.includes('CDN hash mismatch')) throw error
       }
-
-      console.log(`✅ ${name}@${version}  CDN browser bundle SRI OK`)
-      return
     }
 
     if (attempt < 12) {
-      process.stdout.write(`⏳ ${name}@${version} waiting for jsDelivr (${attempt}/12)\n`)
+      process.stdout.write(`⏳ ${name}@${version} waiting for CDN (${attempt}/12)\n`)
       await sleep(15_000)
     }
   }
 
-  console.warn(`⚠️  ${name}@${version} CDN bundle is not ready yet; rerun this check later.`)
+  throw new Error(`${name}@${version} CDN bundle is not available yet`)
 }
 
 async function main() {

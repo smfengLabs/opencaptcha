@@ -33,13 +33,13 @@ import '@opencaptcha/elements'
 If your page has no Vite / Webpack, load the browser bundle directly. It registers both tags and exposes the core helpers on `window.OpenCaptcha`.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.2/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="en-US"></oc-captcha>
 ```
 
 ::: tip Live demo
-Prefer clicking to copying? Open the [plain HTML demo](/plain-demo.html). It is rendered by the same CDN scripts (UI copy is Chinese).
+Prefer clicking to copying? Open the [plain HTML demo](/plain-demo.html). It uses the same browser bundle (UI copy is Chinese).
 :::
 
 Full example: custom backend URL, popup challenge and result handling.
@@ -54,7 +54,7 @@ Full example: custom backend URL, popup challenge and result handling.
   <body>
     <button id="login" type="button">Sign in</button>
 
-    <script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.2/dist/opencaptcha-elements.min.js"></script>
     <script>
       const provider = OpenCaptcha.createHttpProvider({
         baseURL: 'https://api.example.com',
@@ -86,20 +86,20 @@ Notes:
 
 - If the backend is on the same origin you can omit `provider`; it defaults to same-origin `/captcha/*`.
 - `mode="popup"` needs an explicit `show()`; inline cards need no extra call.
-- Pin the CDN version, or use `https://unpkg.com/@opencaptcha/elements@0.3.1/dist/browser.js`.
+- Pin the CDN version. If `cdn.jsdelivr.net` is slow on your network, use `https://fastly.jsdelivr.net/npm/@opencaptcha/elements@0.3.2/dist/opencaptcha-elements.min.js`, `https://unpkg.com/@opencaptcha/elements@0.3.2/dist/opencaptcha-elements.min.js`, or the official mirror `https://oc.fastllm.cc/cdn/opencaptcha-elements.min.js` (tracks the current site version).
 - This path loads only the custom elements, no Vue or React.
 
 ### SRI (optional)
 
-Pin the version and add `integrity` in production. You can find the hash in the release notes for that version or inside the npm package:
+Pin the version and add `integrity` in production. The integrity value ships with the npm package:
 
 ```bash
-cat node_modules/@opencaptcha/elements/dist/browser.js.integrity
+cat node_modules/@opencaptcha/elements/dist/opencaptcha-elements.min.js.integrity
 ```
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"
+  src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.2/dist/opencaptcha-elements.min.js"
   integrity="sha384-…"
   crossorigin="anonymous"
 ></script>

@@ -66,7 +66,7 @@ Missing keys fall back automatically. See [i18n](/en/guide/vue/i18n) for details
 Outside React and Vue 3, use the standard Web Components shipped by `@opencaptcha/elements`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.2/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300"></oc-captcha>
 <oc-captcha-trigger></oc-captcha-trigger>

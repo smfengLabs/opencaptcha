@@ -18,7 +18,7 @@ import '@opencaptcha/elements'
 No bundler needed. Load the browser bundle; it registers both elements and exposes helper functions on `window.OpenCaptcha`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.2/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="zh-CN"></oc-captcha>
 ```
@@ -32,7 +32,7 @@ No bundler needed. Load the browser bundle; it registers both elements and expos
 </script>
 ```
 
-The default provider already targets same-origin `/captcha/*`, so a same-domain backend needs no configuration. Pin the CDN version in production; `unpkg.com` works as an alternative host.
+The default provider already targets same-origin `/captcha/*`, so a same-domain backend needs no configuration. Pin the CDN version in production; `fastly.jsdelivr.net`, `unpkg.com` and the official mirror (`https://oc.fastllm.cc/cdn/opencaptcha-elements.min.js`) are available as alternatives.
 
 ## Inline challenge
 

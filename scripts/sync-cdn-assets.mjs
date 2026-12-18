@@ -3,7 +3,8 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const outDir = resolve(root, 'apps/site/public/vendor')
+const outDir = resolve(root, 'apps/site/public/cdn')
+const legacyVendorDir = resolve(root, 'apps/site/public/vendor')
 const galleryDirs = [
   resolve(root, 'apps/site/public/gallery'),
   resolve(root, 'apps/playground/public/gallery'),
@@ -11,8 +12,8 @@ const galleryDirs = [
 const galleryOnly = process.argv.includes('--gallery-only')
 
 const bundles = [
-  ['packages/elements/dist/browser.js', 'opencaptcha-elements.js'],
-  ['packages/mock/dist/browser.js', 'opencaptcha-mock.js'],
+  ['packages/elements/dist/opencaptcha-elements.min.js', 'opencaptcha-elements.min.js'],
+  ['packages/mock/dist/opencaptcha-mock.min.js', 'opencaptcha-mock.min.js'],
 ]
 
 if (!galleryOnly) {
@@ -33,14 +34,19 @@ if (!existsSync(assetManifest)) {
 }
 
 if (!galleryOnly) {
+  rmSync(legacyVendorDir, { recursive: true, force: true })
+  rmSync(outDir, { recursive: true, force: true })
   mkdirSync(outDir, { recursive: true })
 
   for (const [from, name] of bundles) {
     const source = resolve(root, from)
     const target = resolve(outDir, name)
     copyFileSync(source, target)
+    if (existsSync(`${source}.integrity`)) {
+      copyFileSync(`${source}.integrity`, `${target}.integrity`)
+    }
     const kb = (statSync(target).size / 1024).toFixed(1)
-    console.log(`cdn vendor: ${name} (${kb} kB)`)
+    console.log(`official cdn: ${name} (${kb} kB)`)
   }
 }
 
