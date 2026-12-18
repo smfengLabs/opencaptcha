@@ -104,6 +104,8 @@ apps/site
 
 展示站视觉参考 shadcn/ui 的 modern-minimal：**Geist**（Vercel，OFL）用于拉丁字母与数字，中文回退到 **MiSans**（小米，Apache-2.0 字体包，按 unicode-range 子集化加载）；等宽字体使用 **Geist Mono**。整体为黑白主色、1px 边框、8–12px 圆角。Gitee 图标使用 Simple Icons 官方路径。
 
+生产域名：`https://oc.fastllm.cc`（Cloudflare Pages）。
+
 ## 多框架文档
 
 `/adapters/` 是支持框架页，由 `AdaptersPage.vue` 和 `adaptersCopy` 渲染。`FrameworkSwitcher.vue` 的 `frameworks` 定义了文档入口：
