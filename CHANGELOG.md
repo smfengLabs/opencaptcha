@@ -1,0 +1,38 @@
+# Changelog
+
+All notable changes to OpenCaptcha are documented here. The format follows a simplified Keep a Changelog and the project uses semantic versioning while in `0.x`.
+
+## [0.3.0] - 2026-12-18
+
+### Added
+
+- `@opencaptcha/assets`: 40 backgrounds + 40 icons (SVG/PNG), manifest, browser URL helpers (`backgroundUrl`, `iconUrl`, `manifestUrl`), Node path helpers, localized icon labels.
+- `assetBaseUrl` support in `@opencaptcha/mock`; gallery assets are used for challenges and icon click prompts.
+- Optional `iconImages` field on icon challenges and matching renderer support.
+- `@opencaptcha/react` and `@opencaptcha/elements` first public release.
+- Per-framework docs routes (`/guide/react`, `/guide/vue`, `/guide/html`) with sidebar framework selector and legacy redirects.
+- shadcn/ui-inspired showcase theme, Geist + MiSans typography, light/dark theme-aware code surfaces.
+- Security, contribution, code of conduct, issue/PR templates, Dependabot and CodeQL configuration.
+- Third-party notices and package-level LICENSE files.
+
+### Changed
+
+- HTTP provider now supports timeouts, abort signals, credentials, and validates challenge payloads.
+- Session ignores stale/closed submissions and validates assessor responses.
+- PoW renderer validates difficulty and stops cleanly on destroy.
+- Popup dialogs support Escape, focus management, focus restoration and live region announcements.
+- PHP reference example limits input and permissions while remaining a local demo.
+- Root README quick start is React-first; node engine >= 20.
+
+### Fixed
+
+- CSP-compatible site headers now match external font and star API origins.
+- Removed overview docs redirect pages and demo pages from search engine sitemap.
+- Fixed docs sidebar duplicate framework groups and Vue-first copy on the React-first homepage.
+- Fixed PoW difficulty cap vs max attempts mismatch.
+- Fixed stale request updates after closing captcha popup.
+
+## 0.2.0 - Unreleased
+
+- Initial public workspace setup with core, vue, mock and docs site.
+- Added seven challenge types, smart assess, i18n and theming.

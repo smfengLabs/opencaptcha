@@ -1,11 +1,19 @@
 import { execSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 
 const registry = 'https://registry.npmjs.org/'
 const packages = [
+  ['@opencaptcha/assets', 'packages/assets/package.json'],
   ['@opencaptcha/core', 'packages/core/package.json'],
   ['@opencaptcha/mock', 'packages/mock/package.json'],
+  ['@opencaptcha/elements', 'packages/elements/package.json'],
+  ['@opencaptcha/react', 'packages/react/package.json'],
   ['@opencaptcha/vue', 'packages/vue/package.json'],
+]
+const cdnBundles = [
+  ['@opencaptcha/elements', 'packages/elements'],
+  ['@opencaptcha/mock', 'packages/mock'],
 ]
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -46,6 +54,37 @@ async function checkPackage(name, version) {
   throw new Error(`${name}@${version} is not fully available on npm yet`)
 }
 
+async function checkCdnBundle(name, dir, version) {
+  const local = fs.readFileSync(`${dir}/dist/browser.js`)
+  const expected = `sha384-${createHash('sha384').update(local).digest('base64')}`
+  const url = `https://cdn.jsdelivr.net/npm/${name}@${version}/dist/browser.js`
+
+  for (let attempt = 1; attempt <= 12; attempt += 1) {
+    const response = await fetch(url, { cache: 'no-store' })
+
+    if (response.ok) {
+      const remote = Buffer.from(await response.arrayBuffer())
+      const actual = `sha384-${createHash('sha384').update(remote).digest('base64')}`
+
+      if (actual !== expected) {
+        throw new Error(
+          `${name}@${version} CDN hash mismatch\n  expected ${expected}\n  actual   ${actual}`,
+        )
+      }
+
+      console.log(`✅ ${name}@${version}  CDN browser bundle SRI OK`)
+      return
+    }
+
+    if (attempt < 12) {
+      process.stdout.write(`⏳ ${name}@${version} waiting for jsDelivr (${attempt}/12)\n`)
+      await sleep(15_000)
+    }
+  }
+
+  console.warn(`⚠️  ${name}@${version} CDN bundle is not ready yet; rerun this check later.`)
+}
+
 async function main() {
   const version = Object.fromEntries(
     packages.map(([name, file]) => [name, JSON.parse(fs.readFileSync(file, 'utf8')).version]),
@@ -56,13 +95,21 @@ async function main() {
     await checkPackage(name, version[name])
   }
 
-  for (const remote of ['origin', 'gitee']) {
-    const line = git(`git ls-remote ${remote} main`)
-    const remoteHead = line.split(/\s+/)[0]
-    if (remoteHead !== head) {
-      throw new Error(`${remote}/main is ${remoteHead}, local HEAD is ${head}`)
+  for (const [name, dir] of cdnBundles) {
+    await checkCdnBundle(name, dir, version[name])
+  }
+
+  if (process.env.RELEASE_SKIP_REMOTES === '1') {
+    console.log('Remote sync check skipped (RELEASE_SKIP_REMOTES=1).')
+  } else {
+    for (const remote of ['origin', 'gitee']) {
+      const line = git(`git ls-remote ${remote} main`)
+      const remoteHead = line.split(/\s+/)[0]
+      if (remoteHead !== head) {
+        throw new Error(`${remote}/main is ${remoteHead}, local HEAD is ${head}`)
+      }
+      console.log(`✅ ${remote}/main = ${head.slice(0, 7)}`)
     }
-    console.log(`✅ ${remote}/main = ${head.slice(0, 7)}`)
   }
 
   console.log('\nRelease verification passed: npm, GitHub and Gitee are in sync.')

@@ -247,7 +247,7 @@ onMounted(load)
 
     <div
       ref="trackRef"
-      class="relative touch-none overflow-hidden rounded-b-[var(--radius)] border-t border-border/60 bg-background"
+      class="relative touch-none overflow-hidden rounded-b-[var(--radius)] border-t border-border/60 bg-muted shadow-[inset_0_1px_2px_rgba(15,23,42,0.06)]"
       :style="{ height: `${props.barHeight}px` }"
       @pointerdown="startDrag"
       @pointermove="onPointerMove"
@@ -256,13 +256,17 @@ onMounted(load)
     >
       <div
         class="absolute inset-y-0 left-0 transition-[width] duration-75"
-        :class="props.status === 'success' ? 'bg-emerald-500/20' : 'bg-primary/15'"
+        :class="
+          props.status === 'success'
+            ? 'bg-gradient-to-r from-emerald-500/25 to-emerald-500/10'
+            : 'bg-gradient-to-r from-primary/20 to-primary/5'
+        "
         :style="{ width: `${fillWidth}px` }"
       />
 
       <span
         v-if="!dragging"
-        class="absolute inset-0 flex items-center justify-center px-10 text-center text-xs text-muted-foreground"
+        class="absolute inset-0 flex items-center justify-center px-10 text-center text-[12.5px] font-medium tracking-wide text-muted-foreground"
       >
         {{
           !loaded
@@ -275,19 +279,19 @@ onMounted(load)
 
       <button
         type="button"
-        class="absolute flex cursor-grab touch-none items-center justify-center border bg-background shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing disabled:cursor-not-allowed"
+        class="absolute flex cursor-grab touch-none items-center justify-center rounded-full transition-[background,box-shadow,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing disabled:cursor-not-allowed"
         :class="
           props.status === 'success'
-            ? 'border-emerald-600 bg-emerald-600 text-white'
+            ? 'bg-emerald-500 text-white shadow-[0_10px_22px_-6px_rgba(16,185,129,0.55)]'
             : props.status === 'fail'
-              ? 'border-destructive/50 bg-background text-destructive'
-              : 'border-border text-muted-foreground'
+              ? 'bg-background text-destructive ring-1 ring-destructive/40'
+              : 'bg-gradient-to-b from-[#5b9bff] to-[#2563eb] text-white shadow-[0_10px_22px_-6px_rgba(37,99,235,0.65),inset_0_1px_0_rgba(255,255,255,0.35)]'
         "
         :style="{
           left: `${handleLeft}px`,
-          top: '0px',
+          top: '5px',
           width: `${props.barHeight}px`,
-          height: '100%',
+          height: 'calc(100% - 10px)',
         }"
         :disabled="!interactive"
         :aria-label="t('captcha.explain')"

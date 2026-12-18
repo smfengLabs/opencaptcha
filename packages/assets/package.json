@@ -1,0 +1,62 @@
+{
+  "name": "@opencaptcha/assets",
+  "version": "0.3.0",
+  "description": "Default photo backgrounds and line icons for OpenCaptcha. Install separately from the captcha runtime.",
+  "license": "MIT AND LicenseRef-Unsplash",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smfengLabs/opencaptcha.git",
+    "directory": "packages/assets"
+  },
+  "homepage": "https://github.com/smfengLabs/opencaptcha#readme",
+  "bugs": {
+    "url": "https://github.com/smfengLabs/opencaptcha/issues"
+  },
+  "keywords": [
+    "captcha",
+    "assets",
+    "backgrounds",
+    "icons",
+    "go-captcha"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "resources",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    },
+    "./manifest.json": "./resources/manifest.json",
+    "./backgrounds/*": "./resources/backgrounds/*",
+    "./icons/*": "./resources/icons/*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "generate": "node scripts/generate-assets.mjs"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.91.0",
+    "sharp": "^0.35.6",
+    "typescript": "~5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

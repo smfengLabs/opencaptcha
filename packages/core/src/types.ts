@@ -1,5 +1,6 @@
-export type CaptchaType = 'slide' | 'words'
-export type CaptchaMode = CaptchaType | 'smart'
+/** Protocol version. Bump when the wire format changes incompatibly. */
+export const CAPTCHA_PROTOCOL_VERSION = 1
+
 export type CaptchaStatus = 'idle' | 'checking' | 'success' | 'fail'
 
 export interface CaptchaTrackPoint {
@@ -12,17 +13,20 @@ export interface CaptchaTrackPoint {
 }
 
 export interface CaptchaChallengeBase {
-  type: CaptchaType
   /** Opaque challenge id. Never contains the answer. */
   challengeId: string
-  /** Base64 image bytes, or a complete data URL. */
-  backgroundImage: string
-  imageMimeType: string
   /** Seconds until the challenge expires. */
   expiresIn: number
 }
 
-export interface SlideChallenge extends CaptchaChallengeBase {
+/** Base for challenges rendered on top of a background image. */
+export interface ImageChallengeBase extends CaptchaChallengeBase {
+  /** Base64 image bytes, or a complete data URL. */
+  backgroundImage: string
+  imageMimeType: string
+}
+
+export interface SlideChallenge extends ImageChallengeBase {
   type: 'slide'
   /** Base64 PNG strip with a transparent background. */
   pieceImage: string
@@ -30,19 +34,70 @@ export interface SlideChallenge extends CaptchaChallengeBase {
   pieceY?: number
 }
 
-export interface WordsChallenge extends CaptchaChallengeBase {
-  type: 'words'
-  /** Target words in the required click order. */
+/**
+ * `words`, `icon` and `sentence` share the same click-point answer shape.
+ * `words` lists the targets in click order; `icon` does the same with icons;
+ * `sentence` lists the characters of the phrase in reading order.
+ */
+export interface WordsChallenge extends ImageChallengeBase {
+  type: 'words' | 'icon' | 'sentence'
+  /** Target labels in the required click order. */
   words: string[]
+  /**
+   * Icon challenge only: image data URLs that match `words`, in the same order.
+   * Renderers show these images instead of plain text when present.
+   */
+  iconImages?: string[]
 }
 
-export type CaptchaChallenge = SlideChallenge | WordsChallenge
-
-export interface CaptchaChallengeRequest {
-  type: CaptchaType
-  clientId: string
-  ts: number
+export interface RotateChallenge extends ImageChallengeBase {
+  type: 'rotate'
+  /** Accepted absolute rotation error in degrees (display hint only). */
+  tolerance?: number
 }
+
+export interface ConcatChallenge extends ImageChallengeBase {
+  type: 'concat'
+  /** Horizontal position of the seam as a fraction of width (display hint). */
+  seam?: number
+}
+
+/** Invisible challenge: find a nonce whose hash starts with `difficulty` zero hex digits. */
+export interface PowChallenge extends CaptchaChallengeBase {
+  type: 'pow'
+  algorithm: 'SHA-256'
+  /** Random per-challenge salt prepended to the nonce. */
+  salt: string
+  /** Number of leading zero hex digits the digest must have. */
+  difficulty: number
+}
+
+/**
+ * Challenge type registry.
+ *
+ * Third-party challenge types can be added with TypeScript declaration merging:
+ *
+ * ```ts
+ * declare module '@opencaptcha/core' {
+ *   interface CaptchaChallengeMap {
+ *     text: TextChallenge
+ *   }
+ * }
+ * ```
+ */
+export interface CaptchaChallengeMap {
+  slide: SlideChallenge
+  words: WordsChallenge
+  icon: WordsChallenge
+  sentence: WordsChallenge
+  rotate: RotateChallenge
+  concat: ConcatChallenge
+  pow: PowChallenge
+}
+
+export type CaptchaType = keyof CaptchaChallengeMap & string
+export type CaptchaMode = CaptchaType | 'smart'
+export type CaptchaChallenge = CaptchaChallengeMap[CaptchaType]
 
 export interface SlideAnswer {
   x: number
@@ -53,7 +108,39 @@ export interface WordsAnswer {
   points: Array<{ x: number; y: number }>
 }
 
-export type CaptchaAnswer = SlideAnswer | WordsAnswer
+export interface RotateAnswer {
+  /** Absolute rotation applied by the user, in degrees (0–360). */
+  angle: number
+}
+
+export interface ConcatAnswer {
+  /** Horizontal distance the seam was moved, in natural image pixels. */
+  offset: number
+}
+
+export interface PowAnswer {
+  /** Nonce that satisfies the proof-of-work difficulty. */
+  solution: string
+}
+
+/** Answer registry. Keep the keys in sync with `CaptchaChallengeMap`. */
+export interface CaptchaAnswerMap {
+  slide: SlideAnswer
+  words: WordsAnswer
+  icon: WordsAnswer
+  sentence: WordsAnswer
+  rotate: RotateAnswer
+  concat: ConcatAnswer
+  pow: PowAnswer
+}
+
+export type CaptchaAnswer = CaptchaAnswerMap[CaptchaType]
+
+export interface CaptchaChallengeRequest {
+  type: CaptchaType
+  clientId: string
+  ts: number
+}
 
 export interface CaptchaAnswerRequest {
   type: CaptchaType
@@ -69,8 +156,8 @@ export interface CaptchaAnswerResult {
   verification: string
 }
 
-export interface CaptchaSubmit {
-  answer: CaptchaAnswer
+export interface CaptchaSubmit<A extends CaptchaAnswer = CaptchaAnswer> {
+  answer: A
   track: CaptchaTrackPoint[]
   trackPoints: number
 }
@@ -88,6 +175,12 @@ export type CaptchaAssessor = (input: CaptchaAssessInput) => Promise<CaptchaAsse
 export interface CaptchaSuccessPayload {
   verification: string
   trackPoints: number
+}
+
+/** Optional capability advertisement a backend can expose. */
+export interface CaptchaCapabilities {
+  protocolVersion: number
+  types: CaptchaType[]
 }
 
 export class CaptchaError extends Error {

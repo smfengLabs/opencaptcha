@@ -1,6 +1,6 @@
 {
   "name": "@opencaptcha/core",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Framework-agnostic OpenCaptcha core: types, HTTP provider, smart assessment and challenge registry.",
   "license": "MIT",
   "repository": {
@@ -41,5 +41,8 @@
   },
   "devDependencies": {
     "typescript": "~5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

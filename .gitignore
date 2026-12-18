@@ -5,6 +5,20 @@ dist
 *.log
 coverage
 .vite
+.vitepress/cache
+.vitepress/dist
+apps/site/.vitepress/cache
+apps/site/.vitepress/dist
+.env
+.env.*
+!.env.example
+# 由 scripts/sync-cdn-assets.mjs 从 packages/*/dist 复制
+apps/site/public/vendor
+# 图库演示由 packages/assets/resources 同步
+apps/site/public/gallery
+apps/playground/public/gallery
+# 发布产物：SRI 清单等
+.release
 # 本机 PHP 站点的 phpinfo 入口，不进入仓库
 /index.php
 examples/php/storage

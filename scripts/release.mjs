@@ -28,17 +28,31 @@ function main() {
 
   console.log('Release preflight passed: clean tree + npm auth.')
 
+  const branch = output('git rev-parse --abbrev-ref HEAD')
+  if (branch !== 'main' && process.env.RELEASE_ALLOW_BRANCH !== '1') {
+    console.error(
+      `Refusing to release from branch "${branch}". Switch to main or set RELEASE_ALLOW_BRANCH=1.`,
+    )
+    process.exit(1)
+  }
+
   run('pnpm format:check')
-  run('pnpm build')
-  run('pnpm -r typecheck')
+  run('pnpm typecheck')
+  run('pnpm test')
+  run('pnpm build:site')
+  run('node scripts/cdn-manifest.mjs --write')
 
-  // Push source first so npm always points at a commit both remotes already have.
-  run('pnpm sync')
+  if (process.argv.includes('--sync')) {
+    // Optional maintainer convenience: only push when explicitly requested.
+    run('pnpm sync')
+  }
 
-  run('pnpm publish -r --access public --no-git-checks')
+  run('pnpm publish -r --access public --provenance --no-git-checks')
   run('node scripts/verify-release.mjs')
 
-  console.log('\nRelease complete: npm, GitHub and Gitee are updated.')
+  console.log(
+    '\nRelease complete. Create the GitHub/Gitee release notes and attach .release/cdn-assets.md.',
+  )
 }
 
 try {

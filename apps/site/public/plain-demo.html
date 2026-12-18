@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>OpenCaptcha · 纯 HTML 演示</title>
+    <meta
+      name="description"
+      content="不依赖构建工具的 OpenCaptcha Web Components 演示：两个 script 标签加载七种题型。"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 40px 24px 80px;
+        background: #0b1120;
+        color: #e2e8f0;
+        font-family:
+          Inter,
+          'PingFang SC',
+          'Microsoft YaHei',
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 30px;
+        letter-spacing: -0.03em;
+      }
+
+      a {
+        color: #7dd3fc;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .intro {
+        max-width: 720px;
+        margin: 12px 0 18px;
+        color: #94a3b8;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .banner {
+        max-width: 720px;
+        margin: 0 0 28px;
+        padding: 10px 14px;
+        border: 1px solid #3f2a1d;
+        border-radius: 10px;
+        background: #1c1409;
+        color: #fbbf24;
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 18px;
+      }
+
+      .trigger {
+        max-width: 320px;
+        margin-bottom: 18px;
+      }
+
+      .card {
+        padding: 16px;
+        border: 1px solid #1f2937;
+        border-radius: 16px;
+        background: #111827;
+      }
+
+      .card h2 {
+        margin: 0 0 12px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: #94a3b8;
+        text-transform: uppercase;
+      }
+
+      .result {
+        min-height: 16px;
+        margin: 10px 0 0;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 10px;
+        color: #6ee7b7;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="top">
+        <h1>OpenCaptcha CDN</h1>
+        <a href="/guide/html">查看接入文档 →</a>
+      </div>
+      <p class="intro">
+        这个页面没有构建工具、没有 npm、也没有后端：两个普通 script
+        标签加一段脚本，就渲染了全部七种题型。切换题型、拖动或点选都能直接交互。
+      </p>
+      <p class="banner">
+        ⚠️ 本页使用 @opencaptcha/mock 生成假数据，仅用于演示。生产环境请去掉 mock，接入真实后端。
+      </p>
+
+      <section class="card trigger">
+        <h2>Smart trigger</h2>
+        <div id="trigger"></div>
+        <p id="trigger-result" class="result"></p>
+      </section>
+
+      <section id="grid" class="grid"></section>
+    </main>
+
+    <script src="/vendor/opencaptcha-elements.js"></script>
+    <script src="/vendor/opencaptcha-mock.js"></script>
+    <script>
+      const provider = OpenCaptchaMock.createMockCaptchaProvider({ assetsBaseUrl: '/gallery' })
+      const types = ['slide', 'words', 'icon', 'sentence', 'rotate', 'concat', 'pow']
+
+      const trigger = document.createElement('oc-captcha-trigger')
+      trigger.setAttribute('locale', 'zh-CN')
+      trigger.provider = provider
+      trigger.assessor = async () => ({
+        action: 'challenge',
+        type: types[Math.floor(Math.random() * types.length)],
+      })
+      trigger.addEventListener('success', (event) => {
+        document.querySelector('#trigger-result').textContent =
+          `verification: ${event.detail.verification}`
+      })
+      document.querySelector('#trigger').append(trigger)
+
+      for (const type of types) {
+        const card = document.createElement('section')
+        card.className = 'card'
+
+        const title = document.createElement('h2')
+        title.textContent = type
+        card.append(title)
+
+        const captcha = document.createElement('oc-captcha')
+        captcha.setAttribute('type', type)
+        captcha.setAttribute('width', '360')
+        captcha.setAttribute('height', '300')
+        captcha.setAttribute('bar-height', '48')
+        captcha.setAttribute('locale', 'zh-CN')
+        captcha.provider = provider
+
+        const line = document.createElement('p')
+        line.className = 'result'
+        captcha.addEventListener('success', (event) => {
+          line.textContent = `verification: ${event.detail.verification}`
+        })
+        captcha.addEventListener('error', (event) => {
+          line.textContent = `error: ${event.detail.message}`
+        })
+
+        card.append(captcha, line)
+        document.querySelector('#grid').append(card)
+      }
+    </script>
+  </body>
+</html>

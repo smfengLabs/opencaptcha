@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenCaptcha React</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 40px 24px 80px;
+        background: #0b1120;
+        color: #e2e8f0;
+        font-family:
+          Inter,
+          'PingFang SC',
+          'Microsoft YaHei',
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 30px;
+        letter-spacing: -0.03em;
+      }
+
+      .intro {
+        max-width: 680px;
+        margin: 12px 0 32px;
+        color: #94a3b8;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 18px;
+      }
+
+      .trigger-demo {
+        max-width: 320px;
+        margin-bottom: 18px;
+      }
+
+      .card {
+        padding: 16px;
+        border: 1px solid #1f2937;
+        border-radius: 16px;
+        background: #111827;
+      }
+
+      .card h2 {
+        margin: 0 0 12px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: #94a3b8;
+        text-transform: uppercase;
+      }
+
+      .result {
+        min-height: 18px;
+        margin: 10px 0 0;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 10px;
+        line-height: 1.5;
+        color: #64748b;
+        word-break: break-all;
+      }
+
+      .result.success {
+        color: #6ee7b7;
+      }
+
+      .result.error {
+        color: #fca5a5;
+      }
+    </style>
+  </head>
+  <body class="dark">
+    <div id="root"></div>
+    <script type="module" src="/src/react-demo.tsx"></script>
+  </body>
+</html>

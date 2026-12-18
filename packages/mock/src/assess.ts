@@ -11,7 +11,11 @@ function delay(ms: number): Promise<void> {
 }
 
 function verification(): string {
-  return `mock-pass-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+  const random =
+    typeof crypto !== 'undefined' && 'randomUUID' in crypto
+      ? crypto.randomUUID()
+      : Math.random().toString(36).slice(2, 12)
+  return `mock-pass-${Date.now()}-${random}`
 }
 
 /**

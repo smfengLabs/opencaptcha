@@ -8,25 +8,30 @@ import {
 import {
   CAPTCHA_ERROR_CODES,
   CaptchaError,
+  captchaI18n,
+  createCaptchaI18n,
   openCaptchaAssessor,
   openCaptchaProvider,
   randomChallengeType,
   readCaptchaClientId,
   type CaptchaAssessor,
+  type CaptchaI18n,
   type CaptchaProvider,
   type CaptchaSuccessPayload,
   type CaptchaType,
 } from '@opencaptcha/core'
 import OpenCaptcha from './OpenCaptcha.vue'
-import { setCaptchaLocale, useCaptchaI18n, type CaptchaLocale } from './i18n'
+import { useCaptchaI18n, type CaptchaLocale } from './i18n'
 
 const props = withDefaults(
   defineProps<{
     provider?: CaptchaProvider
     assessor?: CaptchaAssessor
     locale?: CaptchaLocale
+    /** Explicit i18n instance. Takes precedence over `locale`. */
+    i18n?: CaptchaI18n
   }>(),
-  { provider: undefined, assessor: undefined, locale: 'zh-CN' },
+  { provider: undefined, assessor: undefined, locale: undefined, i18n: undefined },
 )
 
 const emit = defineEmits<{
@@ -34,8 +39,11 @@ const emit = defineEmits<{
   error: [payload: { message: string }]
 }>()
 
-setCaptchaLocale(props.locale)
-const { t } = useCaptchaI18n()
+const localI18n = ref<CaptchaI18n | null>(
+  props.locale ? createCaptchaI18n({ locale: props.locale }) : null,
+)
+const resolvedI18n = computed<CaptchaI18n>(() => props.i18n ?? localI18n.value ?? captchaI18n)
+const { t } = useCaptchaI18n(() => resolvedI18n.value)
 const clientId = readCaptchaClientId()
 const phase = ref<'idle' | 'checking' | 'success'>('idle')
 const challengeMode = ref<CaptchaType>('slide')
@@ -45,7 +53,11 @@ const resolvedAssessor = computed<CaptchaAssessor>(() => props.assessor ?? openC
 
 watch(
   () => props.locale,
-  (locale) => setCaptchaLocale(locale),
+  (locale) => {
+    if (!locale) return
+    if (!localI18n.value) localI18n.value = createCaptchaI18n({ locale })
+    else localI18n.value.setLocale(locale)
+  },
 )
 
 let resetTimer: ReturnType<typeof setTimeout> | null = null
@@ -99,7 +111,10 @@ function onChallengeError(payload: { message: string }): void {
   emit('error', payload)
 }
 
-onBeforeUnmount(clearReset)
+onBeforeUnmount(() => {
+  clearReset()
+  localI18n.value?.dispose()
+})
 </script>
 
 <template>
@@ -137,7 +152,7 @@ onBeforeUnmount(clearReset)
   <OpenCaptcha
     ref="popRef"
     :captcha-type="challengeMode"
-    :locale="props.locale"
+    :i18n="resolvedI18n"
     :provider="resolvedProvider"
     :assessor="resolvedAssessor"
     @success="onChallengeSuccess"

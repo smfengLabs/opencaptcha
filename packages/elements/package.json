@@ -1,0 +1,58 @@
+{
+  "name": "@opencaptcha/elements",
+  "version": "0.3.0",
+  "description": "Framework-agnostic Web Components for OpenCaptcha.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smfengLabs/opencaptcha.git",
+    "directory": "packages/elements"
+  },
+  "homepage": "https://github.com/smfengLabs/opencaptcha#readme",
+  "bugs": {
+    "url": "https://github.com/smfengLabs/opencaptcha/issues"
+  },
+  "keywords": [
+    "captcha",
+    "web-components",
+    "custom-elements",
+    "behavioral-captcha",
+    "security"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/browser.js",
+  "jsdelivr": "./dist/browser.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser": "./dist/browser.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && esbuild dist/index.js --bundle --format=iife --global-name=OpenCaptcha --target=es2020 --minify --outfile=dist/browser.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@opencaptcha/core": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "typescript": "~5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

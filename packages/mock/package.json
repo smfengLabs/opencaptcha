@@ -1,7 +1,7 @@
 {
   "name": "@opencaptcha/mock",
-  "version": "0.1.0",
-  "description": "Development-only OpenCaptcha mock provider, smart assessor and procedural backgrounds.",
+  "version": "0.3.0",
+  "description": "Development-only OpenCaptcha mock provider, smart assessor and gallery-backed challenges.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -28,20 +28,27 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "unpkg": "./dist/browser.js",
+  "jsdelivr": "./dist/browser.js",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./browser": "./dist/browser.js"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && esbuild dist/index.js --bundle --format=iife --global-name=OpenCaptchaMock --target=es2020 --minify --alias:@opencaptcha/core=./browser-core.ts --outfile=dist/browser.js",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@opencaptcha/core": "workspace:*"
   },
   "devDependencies": {
+    "esbuild": "^0.25.0",
     "typescript": "~5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

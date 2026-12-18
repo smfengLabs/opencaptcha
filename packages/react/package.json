@@ -1,0 +1,63 @@
+{
+  "name": "@opencaptcha/react",
+  "version": "0.3.0",
+  "description": "React bindings for OpenCaptcha Web Components: smart trigger, seven challenge types, typed events.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smfengLabs/opencaptcha.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://github.com/smfengLabs/opencaptcha#readme",
+  "bugs": {
+    "url": "https://github.com/smfengLabs/opencaptcha/issues"
+  },
+  "keywords": [
+    "captcha",
+    "react",
+    "react-captcha",
+    "behavioral-captcha",
+    "web-components",
+    "security"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "dependencies": {
+    "@opencaptcha/core": "workspace:*",
+    "@opencaptcha/elements": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "~5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

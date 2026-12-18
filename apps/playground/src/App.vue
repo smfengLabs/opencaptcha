@@ -5,13 +5,53 @@ import {
   OpenCaptchaTrigger,
   createHttpAssessor,
   createHttpProvider,
+  registerCaptchaLocale,
   type CaptchaLocale,
 } from '@opencaptcha/vue'
 import type { CaptchaMode, CaptchaSuccessPayload } from '@opencaptcha/core'
 import { assessMockCaptcha, createMockCaptchaProvider } from '@opencaptcha/mock'
 
+// Demonstrates adding a locale from application code; missing keys fall back.
+registerCaptchaLocale('ja-JP', {
+  'common.close': '閉じる',
+  'captcha.title': 'セキュリティ認証',
+  'captcha.slideTitle': 'スライダーをドラッグしてパズルを完成',
+  'captcha.wordsTitle': '対象の文字を順番にクリック',
+  'captcha.iconTitle': '対象のアイコンを順番にクリック',
+  'captcha.sentenceTitle': '語順どおりに文字をクリック',
+  'captcha.rotateTitle': '画像を正位置に回転',
+  'captcha.concatTitle': '画像のずれをスライドで合わせる',
+  'captcha.powTitle': 'セキュリティチェック',
+  'captcha.trigger': 'クリックして認証を開始',
+  'captcha.explain': '右へスライドして認証',
+  'captcha.refresh': '認証を更新',
+  'captcha.loading': 'スマート検出中',
+  'captcha.checking': 'スマート検出中...',
+  'captcha.retry': '再検出',
+  'captcha.success': '認証済み',
+  'captcha.failed': '認証に失敗しました。再試行してください',
+  'captcha.expired': '認証コードの有効期限が切れました',
+  'captcha.rateLimited': '試行回数が多すぎます。しばらくしてから再試行してください',
+  'captcha.misconfigured': '認証サービスの設定に問題があります',
+  'captcha.clientMismatch': 'クライアント識別子が一致しません',
+  'captcha.error': '認証サービスを利用できません',
+  'captcha.wordsPrompt': '{words} を順番にクリック',
+  'captcha.iconPrompt': '{words} を順番にクリック',
+  'captcha.sentencePrompt': '「{words}」の文字を順番にクリック',
+  'captcha.rotateHint': '画像をドラッグして正位置に回転',
+  'captcha.concatHint': '左右にドラッグして画像を合わせる',
+  'captcha.powChecking': '見えない認証を実行中...',
+  'captcha.smartTitle': 'スマート認証',
+  'captcha.smartDetecting': 'ブラウザ環境とアクセスリスクを検出中...',
+  'captcha.smartSuccess': '環境は安全です。認証済み',
+  'captcha.smartSafe': '不審なアクセスは検出されませんでした',
+  'captcha.assessing': 'スマート検出中',
+})
+
 const apiBase = import.meta.env.VITE_CAPTCHA_API_BASE
-const provider = apiBase ? createHttpProvider({ baseURL: apiBase }) : createMockCaptchaProvider()
+const provider = apiBase
+  ? createHttpProvider({ baseURL: apiBase })
+  : createMockCaptchaProvider({ assetsBaseUrl: `${import.meta.env.BASE_URL}gallery` })
 const assessor = apiBase ? createHttpAssessor({ baseURL: apiBase }) : assessMockCaptcha
 const mode = ref<CaptchaMode>('smart')
 const locale = ref<CaptchaLocale>('zh-CN')
@@ -23,12 +63,18 @@ const modes: Array<{ value: CaptchaMode; label: string }> = [
   { value: 'smart', label: '智能验证' },
   { value: 'slide', label: '滑动拼图' },
   { value: 'words', label: '文字点选' },
+  { value: 'icon', label: '图标点选' },
+  { value: 'sentence', label: '语序点选' },
+  { value: 'rotate', label: '旋转校准' },
+  { value: 'concat', label: '滑动还原' },
+  { value: 'pow', label: '无感校验' },
 ]
 
 const locales: Array<{ value: CaptchaLocale; label: string }> = [
   { value: 'zh-CN', label: '中文' },
   { value: 'zh-TW', label: '繁中' },
   { value: 'en-US', label: 'EN' },
+  { value: 'ja-JP', label: '日本語' },
 ]
 
 const isSmart = computed(() => mode.value === 'smart')
@@ -56,9 +102,8 @@ function openPopup(): void {
         <p class="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">OpenCaptcha</p>
         <h1 class="mt-2 text-3xl font-semibold tracking-tight">Vue 3 行为验证码</h1>
         <p class="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-          智能验证优先无感通过；不通过时从滑动拼图和文字点选中随机出题。当前后端：{{
-            apiBase ? 'PHP API' : '本地 Mock'
-          }}。
+          智能验证优先无感通过；不通过时从滑动拼图、文字/图标点选、语序点选、旋转校准、滑动还原与
+          PoW 无感校验中出题。当前后端：{{ apiBase ? 'PHP API' : '本地 Mock' }}。
         </p>
       </header>
 

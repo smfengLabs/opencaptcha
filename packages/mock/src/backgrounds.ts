@@ -1,5 +1,5 @@
 export const CAPTCHA_BG_WIDTH = 620
-export const CAPTCHA_BG_HEIGHT = 310
+export const CAPTCHA_BG_HEIGHT = 517
 
 export const CAPTCHA_BACKGROUND_STYLES = [
   'aurora',
@@ -305,7 +305,7 @@ const PAINTERS: Record<
  * Each refresh picks a random scene + palette so the whole background
  * changes, not just a few bubbles.
  */
-export function createCaptchaBackground(): {
+export function createCaptchaBackground(style?: CaptchaBackgroundStyle): {
   canvas: HTMLCanvasElement
   style: CaptchaBackgroundStyle
 } {
@@ -316,11 +316,11 @@ export function createCaptchaBackground(): {
   if (!ctx) throw new Error('Canvas 2D is unavailable')
 
   const palette = pick(PALETTES)
-  const style = pick(CAPTCHA_BACKGROUND_STYLES)
+  const selected = style ?? pick(CAPTCHA_BACKGROUND_STYLES)
 
-  PAINTERS[style](ctx, palette)
+  PAINTERS[selected](ctx, palette)
   addGrain(ctx)
   addVignette(ctx)
 
-  return { canvas, style }
+  return { canvas, style: selected }
 }

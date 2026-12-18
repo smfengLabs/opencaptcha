@@ -1,8 +1,8 @@
 {
   "name": "opencaptcha-monorepo",
   "private": true,
-  "version": "0.1.0",
-  "description": "Self-hosted behavioral captcha for Vue 3.",
+  "version": "0.3.0",
+  "description": "Self-hosted behavioral captcha for Vue 3, React and Web Components.",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@11.21.0",
@@ -16,15 +16,23 @@
   },
   "scripts": {
     "dev": "pnpm --filter @opencaptcha/playground dev",
-    "build:packages": "pnpm --filter @opencaptcha/core build && pnpm --filter @opencaptcha/mock build && pnpm --filter @opencaptcha/vue build",
+    "dev:site": "pnpm --filter @opencaptcha/site dev",
+    "build:packages": "pnpm --filter @opencaptcha/assets build && pnpm --filter @opencaptcha/core build && pnpm --filter @opencaptcha/mock build && pnpm --filter @opencaptcha/elements build && pnpm --filter @opencaptcha/react build && pnpm --filter @opencaptcha/vue build",
     "build": "pnpm build:packages && pnpm --filter @opencaptcha/playground build",
-    "typecheck": "pnpm build:packages && pnpm -r typecheck",
+    "build:cdn": "node scripts/cdn-manifest.mjs",
+    "size": "node scripts/size-report.mjs",
+    "build:site": "pnpm --filter @opencaptcha/site build",
+    "preview:site": "pnpm --filter @opencaptcha/site preview",
+    "typecheck": "pnpm build:packages && pnpm -r typecheck && vue-tsc --noEmit -p apps/site/tsconfig.json",
+    "typecheck:site": "vue-tsc --noEmit -p apps/site/tsconfig.json",
+    "test": "pnpm build:packages && node --test tests/core.test.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "release": "node scripts/release.mjs",
     "release:verify": "node scripts/verify-release.mjs",
-    "publish:npm": "pnpm build:packages && pnpm publish -r --access public --no-git-checks",
-    "sync": "git push origin main && git push gitee main"
+    "publish:npm": "pnpm format:check && pnpm typecheck && pnpm test && pnpm build:site && pnpm publish -r --access public --provenance --no-git-checks",
+    "sync": "git push origin main && git push gitee main",
+    "audit": "pnpm audit --prod --audit-level=high"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
@@ -36,5 +44,8 @@
     "vite": "^6.0.7",
     "vue": "^3.5.13",
     "vue-tsc": "^2.2.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

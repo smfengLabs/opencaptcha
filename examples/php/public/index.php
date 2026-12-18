@@ -26,8 +26,14 @@ const STORAGE_FILE = STORAGE_DIR . '/data.json';
 ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Headers: Content-Type');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');
+$allowedOrigin = getenv('OPENCAPTCHA_ALLOWED_ORIGIN') ?: '*';
+header('Access-Control-Allow-Origin: ' . $allowedOrigin);
+if ($allowedOrigin !== '*') {
+    header('Vary: Origin');
+}
+header('Access-Control-Allow-Headers: Content-Type, Authorization');
 header('Access-Control-Allow-Methods: POST, OPTIONS');
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
@@ -54,6 +60,13 @@ function fail(string $code, string $message, int $status = 200): never
 function readJsonInput(): array
 {
     $raw = file_get_contents('php://input');
+    if ($raw !== false && strlen($raw) > 65536) {
+        fail('captcha.invalid', 'Payload too large', 413);
+    }
+    $contentType = strtolower((string) ($_SERVER['CONTENT_TYPE'] ?? ''));
+    if ($contentType !== '' && !str_starts_with($contentType, 'application/json')) {
+        fail('captcha.invalid', 'Expected application/json', 415);
+    }
     $data = json_decode($raw ?: '{}', true);
     return is_array($data) ? $data : [];
 }
@@ -61,10 +74,10 @@ function readJsonInput(): array
 function ensureStorage(): void
 {
     if (!is_dir(STORAGE_DIR)) {
-        mkdir(STORAGE_DIR, 0777, true);
+        mkdir(STORAGE_DIR, 0750, true);
     }
     if (!file_exists(STORAGE_FILE)) {
-        file_put_contents(STORAGE_FILE, json_encode(['challenges' => [], 'verifications' => []]));
+        file_put_contents(STORAGE_FILE, json_encode(['challenges' => [], 'verifications' => []]), LOCK_EX);
     }
 }
 
@@ -200,12 +213,17 @@ function chooseDecoy(int $realX, int $realY): array
     return [$x, $y];
 }
 
+function validNumber(mixed $value): bool
+{
+    return is_numeric($value) && is_finite((float) $value);
+}
+
 function parsePoint(mixed $value): ?array
 {
     if (!is_array($value) || !isset($value['x'], $value['y'])) {
         return null;
     }
-    if (!is_numeric($value['x']) || !is_numeric($value['y'])) {
+    if (!validNumber($value['x']) || !validNumber($value['y'])) {
         return null;
     }
     return ['x' => (float) $value['x'], 'y' => (float) $value['y']];
@@ -228,7 +246,7 @@ function validTrack(mixed $track, float $pointX): bool
         if (!isset($edge['x'], $edge['y'], $edge['t'])) {
             return false;
         }
-        if (!is_numeric($edge['x']) || !is_numeric($edge['y']) || !is_numeric($edge['t'])) {
+        if (!validNumber($edge['x']) || !validNumber($edge['y']) || !validNumber($edge['t'])) {
             return false;
         }
     }
@@ -246,7 +264,7 @@ function validTrack(mixed $track, float $pointX): bool
         if (!is_array($point) || !isset($point['x'], $point['y'], $point['t'])) {
             return false;
         }
-        if (!is_numeric($point['x']) || !is_numeric($point['y']) || !is_numeric($point['t'])) {
+        if (!validNumber($point['x']) || !validNumber($point['y']) || !validNumber($point['t'])) {
             return false;
         }
         if ($previous !== null) {
@@ -275,8 +293,8 @@ $input = readJsonInput();
 try {
     if ($path === '/captcha/assess') {
         $clientId = trim((string) ($input['clientId'] ?? ''));
-        if ($clientId === '') {
-            fail('captcha.invalid', 'Missing clientId');
+        if ($clientId === '' || strlen($clientId) > 128) {
+            fail('captcha.invalid', 'Missing or invalid clientId');
         }
 
         if (random_int(0, 1) === 1) {
@@ -299,8 +317,8 @@ try {
         $type = (string) ($input['type'] ?? 'slide');
         $clientId = trim((string) ($input['clientId'] ?? ''));
 
-        if ($clientId === '') {
-            fail('captcha.invalid', 'Missing clientId');
+        if ($clientId === '' || strlen($clientId) > 128) {
+            fail('captcha.invalid', 'Missing or invalid clientId');
         }
         if ($type !== 'slide') {
             fail('captcha.misconfigured', 'This example only implements the slide challenge');
@@ -354,7 +372,13 @@ try {
         $answer = $input['answer'] ?? null;
         $track = $input['track'] ?? null;
 
-        if ($challengeId === '' || $clientId === '' || !is_array($answer)) {
+        if (
+            $challengeId === '' ||
+            strlen($challengeId) > 128 ||
+            $clientId === '' ||
+            strlen($clientId) > 128 ||
+            !is_array($answer)
+        ) {
             fail('captcha.invalid', 'Invalid answer payload');
         }
         if ($type !== 'slide') {
@@ -415,9 +439,16 @@ try {
     }
 
     if ($path === '/captcha/verify') {
+        $verifyToken = getenv('OPENCAPTCHA_VERIFY_TOKEN');
+        if ($verifyToken) {
+            $auth = (string) ($_SERVER['HTTP_AUTHORIZATION'] ?? '');
+            if (!hash_equals('Bearer ' . $verifyToken, $auth)) {
+                fail('captcha.invalid', 'Unauthorized', 401);
+            }
+        }
         $verification = trim((string) ($input['verification'] ?? ''));
-        if ($verification === '') {
-            fail('captcha.invalid', 'Missing verification');
+        if ($verification === '' || strlen($verification) > 128) {
+            fail('captcha.invalid', 'Missing or invalid verification');
         }
 
         $result = withStore(static function (array &$data) use ($verification): array {

@@ -1,7 +1,8 @@
 # @opencaptcha/core
 
 Framework-agnostic core for [OpenCaptcha](https://github.com/smfengLabs/opencaptcha):
-protocol types, HTTP provider, smart assessor and challenge registry.
+protocol types, headless captcha session, i18n, challenge registry, HTTP provider
+and smart assessor.
 
 ```bash
 pnpm add @opencaptcha/core

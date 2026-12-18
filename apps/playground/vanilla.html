@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenCaptcha Elements</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 40px 24px 80px;
+        background: #0b1120;
+        color: #e2e8f0;
+        font-family:
+          Inter,
+          'PingFang SC',
+          'Microsoft YaHei',
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 30px;
+        letter-spacing: -0.03em;
+      }
+
+      .intro {
+        max-width: 680px;
+        margin: 12px 0 32px;
+        color: #94a3b8;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 18px;
+      }
+
+      .trigger-demo {
+        margin-bottom: 18px;
+      }
+
+      .trigger-demo #trigger {
+        max-width: 288px;
+      }
+
+      .card {
+        padding: 16px;
+        border: 1px solid #1f2937;
+        border-radius: 16px;
+        background: #111827;
+      }
+
+      .card h2 {
+        margin: 0 0 12px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: #94a3b8;
+        text-transform: uppercase;
+      }
+
+      .result {
+        min-height: 18px;
+        margin: 10px 0 0;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 10px;
+        line-height: 1.5;
+        color: #64748b;
+        word-break: break-all;
+      }
+
+      .result.success {
+        color: #6ee7b7;
+      }
+
+      .result.error {
+        color: #fca5a5;
+      }
+    </style>
+  </head>
+  <body class="dark">
+    <main>
+      <h1>OpenCaptcha Elements</h1>
+      <p class="intro">
+        原生 Web Components，不依赖 Vue / React。七种题型共用一套 core session、i18n 与协议。
+        本页由浏览器直接渲染，后端使用 `@opencaptcha/mock`。
+      </p>
+      <section class="card trigger-demo">
+        <h2>Smart trigger</h2>
+        <div id="trigger"></div>
+        <p id="trigger-result" class="result"></p>
+      </section>
+      <section id="grid" class="grid"></section>
+    </main>
+    <script type="module" src="/src/vanilla.ts"></script>
+  </body>
+</html>

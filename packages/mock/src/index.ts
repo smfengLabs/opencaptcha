@@ -1,4 +1,4 @@
-export { createMockCaptchaProvider } from './provider.js'
+export { createMockCaptchaProvider, type MockCaptchaProviderOptions } from './provider.js'
 export { assessMockCaptcha } from './assess.js'
 export {
   CAPTCHA_BG_HEIGHT,

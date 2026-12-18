@@ -1,0 +1,30 @@
+{
+  "name": "@opencaptcha/site",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenCaptcha showcase and documentation site.",
+  "scripts": {
+    "dev": "node ../../scripts/sync-cdn-assets.mjs && vitepress dev .",
+    "build": "node ../../scripts/sync-cdn-assets.mjs && vitepress build .",
+    "preview": "vitepress preview ."
+  },
+  "dependencies": {
+    "@opencaptcha/core": "workspace:*",
+    "@opencaptcha/elements": "workspace:*",
+    "@opencaptcha/mock": "workspace:*",
+    "@opencaptcha/react": "workspace:*",
+    "@opencaptcha/vue": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "vitepress": "^1.6.3"
+  }
+}

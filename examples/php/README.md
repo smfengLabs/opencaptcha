@@ -40,7 +40,7 @@ const assessor = createHttpAssessor({ baseURL })
 <OpenCaptchaTrigger :provider="provider" :assessor="assessor" />
 ```
 
-后端已允许跨域（`Access-Control-Allow-Origin: *`），仅用于本地演示。生产环境请改成明确的来源白名单。
+后端默认允许任意来源，仅用于本地演示。设置 `OPENCAPTCHA_ALLOWED_ORIGIN=https://your-app.example` 可限制为明确来源；生产环境必须配置白名单，并为 `/captcha/verify` 设置 `OPENCAPTCHA_VERIFY_TOKEN` 或做网络隔离。请求体上限为 64 KB。
 
 ## 通过已有站点测试（无伪静态）
 
@@ -71,7 +71,7 @@ VITE_CAPTCHA_API_BASE=http://your-site.test/examples/php/public/index.php pnpm d
 $env:VITE_CAPTCHA_API_BASE='http://your-site.test/examples/php/public/index.php'; pnpm dev
 ```
 
-不设置该变量时 playground 使用本地 Mock。该 PHP 示例只实现 `slide`，选择 `words` 会返回
+不设置该变量时 playground 使用本地 Mock。该 PHP 示例只实现 `slide`，选择 `words`、`icon`、`sentence`、`rotate`、`concat`、`pow` 会返回
 `captcha.misconfigured`，前端会提示“验证码服务配置异常”，这是预期行为。
 
 ## 接口
@@ -92,7 +92,7 @@ challenge 与 verification 保存在 `storage/data.json`，使用 `flock` 做进
 ## 已知简化
 
 - 拼图块是矩形切片，不是前端 Mock 的凸耳造型；协议一致，只是视觉简化。
-- 只实现 `slide`；`words` 需要额外的目标坐标与顺序校验。
+- 只实现 `slide`；`words` / `icon` / `sentence` 需要文字与图标坐标及顺序校验，`rotate` / `concat` 需要把旋转角或接缝偏移烘焙进图片，`pow` 需要 SHA-256 校验。
 - 智能检测固定 50% 通过，没有接任何风险信号。
 - 没有限流、失败锁定。
 - 背景是随机渐变 + 圆形，没有图片池。

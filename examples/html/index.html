@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenCaptcha · 普通 HTML</title>
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background: #f8fafc;
+        font-family: Inter, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+      }
+
+      .card {
+        padding: 28px;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 20px;
+      }
+
+      p {
+        margin: 0 0 20px;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .result {
+        margin-top: 14px;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 11px;
+        color: #0f766e;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>普通 HTML 接入</h1>
+      <p>默认请求同源 <code>/captcha/*</code>。把下面的标签放到你的登录、注册或评论表单里即可。</p>
+
+      <oc-captcha type="slide" width="360" height="300" bar-height="48" locale="zh-CN"></oc-captcha>
+
+      <p id="result" class="result"></p>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.0/dist/browser.js"
+      integrity="sha384-WlcDLw5JA71GS/29D6brBa2DQ5Am0QaPaZPB0w3dOFNKc1w4TEhVPbMTjI3vT8Fe"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      const captcha = document.querySelector('oc-captcha')
+      const result = document.querySelector('#result')
+
+      captcha.addEventListener('success', (event) => {
+        // 交给登录接口，由服务端一次性消费这个 verification
+        result.textContent = `verification: ${event.detail.verification}`
+      })
+
+      captcha.addEventListener('error', (event) => {
+        result.textContent = `error: ${event.detail.message}`
+      })
+    </script>
+  </body>
+</html>

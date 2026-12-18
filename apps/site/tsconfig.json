@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@opencaptcha/vue": ["../../packages/vue/src/index.ts"],
+      "@opencaptcha/core": ["../../packages/core/src/index.ts"],
+      "@opencaptcha/mock": ["../../packages/mock/src/index.ts"],
+      "@opencaptcha/elements": ["../../packages/elements/src/index.ts"],
+      "@opencaptcha/react": ["../../packages/react/src/index.ts"]
+    },
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "include": [
+    ".vitepress/**/*.ts",
+    "components/**/*.vue",
+    "components/**/*.ts",
+    "components/**/*.tsx"
+  ]
+}
