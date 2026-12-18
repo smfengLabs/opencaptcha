@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/smfengLabs/opencaptcha/security/advisories/new
     about: Please report security issues privately, not as public issues.
   - name: Documentation
-    url: https://fastllm.cc/docs/
+    url: https://oc.fastllm.cc/docs/
     about: Guides, API reference and framework quick starts.

@@ -7,7 +7,7 @@
 | `index.html` | 生产用法：同源后端，默认请求 `/captcha/*`                  |
 | `demo.html`  | 免后端演示：额外引入 `@opencaptcha/mock`，七种题型都能互动 |
 
-文档站也托管了同一份演示：https://fastllm.cc/plain-demo.html
+文档站也托管了同一份演示：https://oc.fastllm.cc/plain-demo.html
 
 ## 本地打开
 

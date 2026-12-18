@@ -2,7 +2,7 @@
 
 React-first, self-hosted behavioral captcha with Vue 3 and plain HTML support. Smart assessment lets normal visitors pass automatically and only challenges suspicious traffic, with slide, word/icon click, sentence, rotate, align and proof-of-work modes.
 
-[简体中文](./README.md) · [Documentation](https://fastllm.cc/docs/) · [Live demo](https://fastllm.cc/demo/) · [Gallery](https://fastllm.cc/gallery/)
+[简体中文](./README.md) · [Documentation](https://oc.fastllm.cc/docs/) · [Live demo](https://oc.fastllm.cc/demo/) · [Gallery](https://oc.fastllm.cc/gallery/)
 
 > Status: `0.3.x`. React 18/19 is the primary adapter; Vue 3 and plain HTML are fully supported. APIs may change before `1.0.0`.
 
