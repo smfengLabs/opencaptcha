@@ -42,6 +42,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
+          pnpm dlx wrangler@4 pages project list | grep -qw opencaptcha-site || pnpm dlx wrangler@4 pages project create opencaptcha-site --production-branch=main
           pnpm dlx wrangler@4 pages deploy apps/site/.vitepress/dist --project-name=opencaptcha-site --branch=main 2>&1 | tee /tmp/deploy.log || {
             msg=$(tail -n 20 /tmp/deploy.log | tr '\r\n' '  ' | sed 's/%/%25/g')
             echo "::error title=Wrangler deploy failed::${msg}"
