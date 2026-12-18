@@ -33,7 +33,7 @@ import '@opencaptcha/elements'
 If your page has no Vite / Webpack, load the browser bundle directly. It registers both tags and exposes the core helpers on `window.OpenCaptcha`.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.0/dist/browser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="en-US"></oc-captcha>
 ```
@@ -54,7 +54,7 @@ Full example: custom backend URL, popup challenge and result handling.
   <body>
     <button id="login" type="button">Sign in</button>
 
-    <script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.0/dist/browser.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"></script>
     <script>
       const provider = OpenCaptcha.createHttpProvider({
         baseURL: 'https://api.example.com',
@@ -86,34 +86,12 @@ Notes:
 
 - If the backend is on the same origin you can omit `provider`; it defaults to same-origin `/captcha/*`.
 - `mode="popup"` needs an explicit `show()`; inline cards need no extra call.
-- Pin the CDN version, or use `https://unpkg.com/@opencaptcha/elements@0.3.0/dist/browser.js`.
+- Pin the CDN version, or use `https://unpkg.com/@opencaptcha/elements@0.3.1/dist/browser.js`.
 - This path loads only the custom elements, no Vue or React.
-
-### Try it without a backend
-
-Add the mock bundle (demo only) to see all seven challenge types without any server:
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.0/dist/browser.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/mock@0.3.0/dist/browser.js"></script>
-<script>
-  const captcha = document.createElement('oc-captcha')
-  captcha.setAttribute('type', 'slide')
-  captcha.setAttribute('width', '360')
-  captcha.provider = OpenCaptchaMock.createMockCaptchaProvider()
-  document.body.append(captcha)
-</script>
-```
-
-Notes:
-
-- The mock generates fake images and fake `verification` values. Demo only; remove it in production.
-- Load elements before mock.
-- `examples/html/index.html` (production) and `examples/html/demo.html` (no backend) are complete copyable examples in the repository.
 
 ### SRI (optional)
 
-Pin the version and add `integrity` in production. Release notes include the hash for each version; if the package is installed you can also read it locally:
+Pin the version and add `integrity` in production. You can find the hash in the release notes for that version or inside the npm package:
 
 ```bash
 cat node_modules/@opencaptcha/elements/dist/browser.js.integrity
@@ -121,7 +99,7 @@ cat node_modules/@opencaptcha/elements/dist/browser.js.integrity
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.0/dist/browser.js"
+  src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"
   integrity="sha384-…"
   crossorigin="anonymous"
 ></script>

@@ -1,55 +1,42 @@
 ---
-description: 'OpenCaptcha security model: TTL, one-time tokens, rate limits and tracks.'
+description: 'OpenCaptcha security guidance: server validation, one-time tickets, rate limits and deployment checks.'
 ---
 
-# Security model
+# Security guidance
 
-A browser captcha raises the cost of abuse; it is not a security boundary. Scripts can recognize images or replay requests. What matters is how the server issues, stores and consumes tickets.
+A browser captcha raises the cost of abuse; it does not replace server-side authentication and risk controls. What matters is how the server issues, stores and consumes verification tickets.
 
 ## Server guarantees
 
 - `challengeId` and `verification` are short-lived and single-use.
-- A challenge is bound to `clientId`, type and answer.
+- Each challenge is bound to `clientId`, challenge type and answer.
 - `verification` is consumed once by your login / register endpoint.
-- Rate-limit `/captcha/assess`, `/captcha/challenge` and `/captcha/answer` by IP and account.
-- Validate the drag track and reject teleports or constant-speed motion.
-- Never put the answer in `/captcha/challenge` responses or logs.
+- Rate-limit assessment, challenge, answer and business verification separately.
+- Validate drag tracks and reject teleports or constant-speed motion.
+- Never put answers in challenge responses, error messages or logs.
 
 ## Production checklist
 
-- Store challenges and verifications in shared storage (Redis / KV / database), not process memory.
+- Store challenges and verification tickets in shared storage (Redis / KV / database), not process memory.
 - Make read → check → delete atomic to prevent concurrent reuse.
-- Use a 120-second challenge TTL and a 180-second verification TTL.
-- Rate-limit challenge, answer, assessment and business verification separately.
-- Keep answers and full `challengeId` values out of logs and monitoring labels.
+- Protect business endpoints against CSRF and treat `verification` as a one-time credential.
+- Keep answers and full ticket values out of logs and monitoring labels.
+- Validate request parameters, sizes and response shapes again on the server; do not trust client input.
 
-## Smart assessment and PoW
+## Smart assessment and automatic checks
 
-`assess` can score environment, access frequency, behaviour history and IP / account signals. Low risk can receive a `verification` directly; high risk gets a challenge.
+`assess` can use environment, access frequency and behaviour signals to pass a visitor directly or issue a challenge. `pow` suits scenarios without image assets, but it does not replace business risk controls.
 
-`pow` adds another cost layer: the server issues a `salt` and difficulty, and the client finds a SHA-256 nonce with leading zeroes. It does not replace business risk controls, but it raises the cost of bulk scripting without image assets.
+## Transport and browser security
 
-## Edge deployment
+- Serve both pages and `/captcha/*` endpoints over HTTPS.
+- Set a strict Content-Security-Policy and allow image and style sources for your actual rendering setup.
+- Do not use a permissive `Access-Control-Allow-Origin: *` on production endpoints; allowlist exact origins and set `Vary: Origin`.
+- Configure `credentials` explicitly for cross-origin calls; protect cookie-authenticated endpoints against CSRF.
+- Limit request body size and validate `Content-Type`. Keep `/captcha/verify` server-to-server only, with authentication or network isolation.
+- Fall back to another available challenge when a browser lacks support for a specific type or secure context.
 
-Cloudflare Workers have no DOM or Canvas. Recommended split:
+## Privacy
 
-- Pre-generate image challenges at build time and serve them from R2 / KV; the Worker only selects and verifies.
-- Make PoW stateless with an HMAC-signed `salt + difficulty + expiry`.
-- Use KV or Durable Objects for TTL and atomic consumption.
-- Rate-limit public demo endpoints separately from production namespaces.
-
-## Transport, CSP and CORS
-
-- Serve both the page and `/captcha/*` over HTTPS. PoW uses `crypto.subtle`, which browsers only expose in secure contexts.
-- Set a strict Content-Security-Policy. The client displays images as `data:` URLs, so `img-src` must allow `data:`. `@opencaptcha/vue` ships a stylesheet; `@opencaptcha/elements` injects styles into a shadow root and may require `style-src` permission.
-- Do not use `Access-Control-Allow-Origin: *` on production endpoints that accept credentials. Allowlist your exact origins and set `Vary: Origin`.
-- `createHttpProvider` sends JSON with `credentials: "same-origin"` by default. Configure `credentials` explicitly when the API lives on another origin.
-- If cookies authenticate your business endpoints, protect the final verification call against CSRF (SameSite cookies or a CSRF token). Treat `verification` as a bearer token: never log it, never reuse it, and consume it only server-side.
-- Limit request body size and reject the wrong `Content-Type`. Keep `/captcha/verify` server-to-server only, with authentication or network isolation.
-
-## Privacy and browser support
-
-- `clientId` is stored in `sessionStorage` and is a correlation hint, not an authentication factor. Do not treat it as a security boundary.
+- `clientId` is a session correlation hint, not an identity credential or security boundary.
 - Decide whether you store IP addresses or behavioural signals, set retention limits, and document them in your privacy policy.
-- Modern evergreen browsers are recommended. `pow` requires Web Crypto and a secure context; older browsers fall back to other challenge types when unsupported.
-- Validate `challengeId`, `verification`, image MIME types and payload sizes again on the server. Do not trust values returned by the client.

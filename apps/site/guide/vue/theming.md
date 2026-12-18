@@ -4,7 +4,7 @@ description: '使用 CSS 变量、暗色模式和局部主题定制 OpenCaptcha�
 
 # 主题
 
-组件样式打包在 `@opencaptcha/vue/style.css` 中，使用独立的 `oc-*` cascade layer。使用方不需要安装 Tailwind。
+组件样式打包在 `@opencaptcha/vue/style.css` 中，使用方不需要安装 Tailwind。
 
 ## 引入顺序
 

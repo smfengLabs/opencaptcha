@@ -37,7 +37,7 @@ const zhDocs: DefaultTheme.NavItemWithLink[] = [
   { text: '安全模型', link: '/guide/security' },
   { text: '部署', link: '/guide/deploy' },
   { text: '支持的框架', link: '/adapters/' },
-  { text: '扩展指南', link: '/extend/' },
+  { text: '自定义与扩展', link: '/extend/' },
 ]
 
 const enDocs: DefaultTheme.NavItemWithLink[] = [
@@ -50,7 +50,7 @@ const enDocs: DefaultTheme.NavItemWithLink[] = [
   { text: 'Security', link: '/en/guide/security' },
   { text: 'Deploy', link: '/en/guide/deploy' },
   { text: 'Supported frameworks', link: '/en/adapters/' },
-  { text: 'Extend', link: '/en/extend/' },
+  { text: 'Customize', link: '/en/extend/' },
 ]
 
 const zhNav: DefaultTheme.NavItem[] = [
@@ -76,8 +76,8 @@ const zhSharedGuide: DefaultTheme.SidebarItem[] = [
     ],
   },
   {
-    text: '扩展',
-    items: [{ text: '扩展指南', link: '/extend/' }],
+    text: '自定义',
+    items: [{ text: '自定义与扩展', link: '/extend/' }],
   },
 ]
 
@@ -92,8 +92,8 @@ const enSharedGuide: DefaultTheme.SidebarItem[] = [
     ],
   },
   {
-    text: 'Extend',
-    items: [{ text: 'Extension guide', link: '/en/extend/' }],
+    text: 'Customize',
+    items: [{ text: 'Customize and extend', link: '/en/extend/' }],
   },
 ]
 
@@ -127,9 +127,9 @@ const zhSidebar: DefaultTheme.Sidebar = {
   '/guide/': zhSharedGuide,
   '/extend/': [
     {
-      text: '扩展',
+      text: '自定义',
       items: [
-        { text: '扩展指南', link: '/extend/' },
+        { text: '自定义与扩展', link: '/extend/' },
         { text: 'React 快速开始', link: '/guide/react' },
       ],
     },
@@ -166,9 +166,9 @@ const enSidebar: DefaultTheme.Sidebar = {
   '/en/guide/': enSharedGuide,
   '/en/extend/': [
     {
-      text: 'Extend',
+      text: 'Customize',
       items: [
-        { text: 'Extension guide', link: '/en/extend/' },
+        { text: 'Customize and extend', link: '/en/extend/' },
         { text: 'React quick start', link: '/en/guide/react' },
       ],
     },

@@ -1,8 +1,6 @@
 # @opencaptcha/core
 
-Framework-agnostic core for [OpenCaptcha](https://github.com/smfengLabs/opencaptcha):
-protocol types, headless captcha session, i18n, challenge registry, HTTP provider
-and smart assessor.
+Framework-agnostic runtime shared by OpenCaptcha adapters: HTTP helpers, i18n, types and shared UI utilities.
 
 ```bash
 pnpm add @opencaptcha/core
@@ -15,10 +13,11 @@ const provider = createHttpProvider({ baseURL: 'https://api.example.com' })
 const assessor = createHttpAssessor({ baseURL: 'https://api.example.com' })
 ```
 
-Most projects only need the Vue package:
+Most projects should install a framework package instead:
 
 ```bash
-pnpm add @opencaptcha/vue
+pnpm add @opencaptcha/react
+# or @opencaptcha/vue / @opencaptcha/elements
 ```
 
 MIT

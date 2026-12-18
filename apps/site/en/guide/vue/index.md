@@ -18,7 +18,7 @@ import '@opencaptcha/vue/style.css' // before your own app CSS
 import './style.css'
 ```
 
-The package ships isolated `oc-*` cascade layers. Import it before your app styles so your Tailwind or global styles keep priority.
+Import the component styles before your own app CSS so host project styles keep priority.
 
 ## Smart trigger
 
@@ -72,5 +72,5 @@ const assessor = createHttpAssessor({ baseURL: 'https://api.example.com' })
 ## Next
 
 - [Backend protocol](/en/guide/backend)
-- [Security model](/en/guide/security)
-- [Extension guide](/en/extend/)
+- [Security guidance](/en/guide/security)
+- [Customize and extend](/en/extend/)

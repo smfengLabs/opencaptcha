@@ -1,14 +1,14 @@
 ---
-description: 'Deploy the OpenCaptcha frontend component and backend protocol.'
+description: 'Deploy the OpenCaptcha frontend component and backend service.'
 ---
 
 # Deploy
 
-OpenCaptcha has two parts: the **frontend component** and the **backend protocol implementation**.
+OpenCaptcha has two parts: the **frontend component** and the **backend service**.
 
 ## Frontend
 
-The frontend packages (React / Vue 3 / plain HTML) build to static assets.
+The frontend packages (React / Vue 3 / plain HTML) build to static assets:
 
 ```bash
 pnpm add @opencaptcha/react
@@ -18,33 +18,23 @@ pnpm add @opencaptcha/react
 import { OpenCaptchaTrigger } from '@opencaptcha/react'
 ```
 
-Build it like any React project with Vite / Next.js / your static host. The component has no Node runtime requirement and does not require a specific CSS framework.
+Deploy it with Vite, Next.js or any static host. The component has no Node runtime requirement and does not require a specific CSS framework. When the backend is on another origin, configure the backend URL as described in [Customize and extend](/en/extend/).
 
 ## Backend
 
-Implement `/captcha/assess`, `/captcha/challenge`, `/captcha/answer`, and consume `/captcha/verify` in your business endpoint.
+Implement `/captcha/assess`, `/captcha/challenge`, `/captcha/answer`, and consume `/captcha/verify` in your business endpoint. `examples/php` provides a runnable reference implementation.
 
-References:
+For production:
 
-- `examples/php`: minimal PHP backend for local integration.
-- Production: store challenges and verifications in Redis / KV / a database and consume atomically.
-- Image answers must stay server-side; never put them in `/captcha/challenge` responses.
+- Store challenges and verification tickets in shared storage and consume them atomically.
+- Keep answers server-side; never include them in challenge responses or logs.
 - Rate-limit assessment, challenge, answer and business verification separately.
+- Serve pages and endpoints over HTTPS with sensible CSP, CORS and request-size limits.
+- In multi-instance deployments, make sure all instances share the same challenge and ticket state.
 
-## Static site (this showcase)
+## Pre-launch checklist
 
-The showcase lives in `apps/site`:
-
-```bash
-pnpm install
-pnpm build:site
-```
-
-Output: `apps/site/.vitepress/dist`.
-
-Deploy to any static host: Cloudflare Pages, GitHub Pages, Gitee Pages, Netlify, Vercel, Nginx or object storage.
-Cloudflare Pages build settings and `_headers` are documented in `apps/site/README.md`. Replace `SITE_URL` and the sitemap URL in `robots.txt` before launch.
-
-## Demo vs production
-
-The online demo uses `@opencaptcha/mock` in the browser. It is not a production security boundary. Use a real backend, shared storage and rate limits in production.
+- Validate answers on your real backend; never decide verification in the browser.
+- Confirm production endpoint URLs and cross-origin settings.
+- Check that `verification` can be consumed only once by your business endpoint.
+- Make sure login / register endpoints have rate limits and CSRF protection.

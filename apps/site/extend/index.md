@@ -1,138 +1,85 @@
 ---
-description: '扩展 OpenCaptcha：新增题型、语言与框架适配。'
+description: '自定义 OpenCaptcha：后端地址、主题、多语言与其他框架接入。'
 ---
 
-# 扩展指南
+# 自定义与扩展
 
-OpenCaptcha 把「协议、状态机、i18n、渲染器」拆成独立层。新增题型、语言或框架适配都不需要改核心流程。
+OpenCaptcha 提供稳定的组件接口与配置方式，可以接入自己的后端、品牌样式、语言文案与其他前端框架。
 
-## 新增题型
+## 自定义后端地址
 
-题型 = 描述符 + 渲染器 + 服务端实现。
-
-### 1. 定义协议类型
+后端与页面同源时无需额外配置。后端部署在其他域名时，传入 `provider` 与 `assessor`：
 
 ```ts
-import type { CaptchaChallengeBase } from '@opencaptcha/core'
+import { createHttpAssessor, createHttpProvider } from '@opencaptcha/react'
 
-export interface TextChallenge extends CaptchaChallengeBase {
-  type: 'text'
-  question: string
+const provider = createHttpProvider({ baseURL: 'https://api.example.com' })
+const assessor = createHttpAssessor({ baseURL: 'https://api.example.com' })
+```
+
+```tsx
+<OpenCaptchaTrigger provider={provider} assessor={assessor} onSuccess={onSuccess} />
+```
+
+Vue 3 与原生 HTML 提供同名导出，配置方式一致。
+
+## 自定义主题
+
+通过 CSS 变量覆盖颜色、圆角与暗色模式，支持局部作用域：
+
+```css
+.oc-captcha-theme {
+  --oc-primary: #0d9488;
+  --oc-radius: 10px;
 }
-
-declare module '@opencaptcha/core' {
-  interface CaptchaChallengeMap {
-    text: TextChallenge
-  }
-  interface CaptchaAnswerMap {
-    text: { answer: string }
-  }
-}
 ```
 
-### 2. 注册描述符
-
-```ts
-import { registerChallenge } from '@opencaptcha/core'
-
-registerChallenge({
-  type: 'text',
-  board: 'text',
-  needsTrack: false,
-  interactive: true,
-  answerSchema: 'text',
-  titleKey: 'captcha.textTitle',
-  promptKey: 'captcha.textPrompt',
-})
+```tsx
+<OpenCaptcha className="oc-captcha-theme" type="words" />
 ```
 
-### 3. 注册渲染器
+完整的变量列表与暗色模式说明见 [主题](/guide/vue/theming)。
 
-```ts
-import { registerCaptchaRenderer } from '@opencaptcha/vue'
-import TextRenderer from './TextRenderer.vue'
+## 多语言
 
-registerCaptchaRenderer('text', TextRenderer)
-```
-
-渲染器统一接收 `challenge`、`width`、`height`、`barHeight`、`status`、`disabled`，并触发 `ready`、`submit`、`error`。
-
-### 4. 服务端与文案
-
-实现 `/captcha/challenge` 与 `/captcha/answer`，并用 `registerCaptchaLocale` 补充文案：
-
-```ts
-import { registerCaptchaLocale } from '@opencaptcha/vue'
-
-registerCaptchaLocale('zh-CN', {
-  'captcha.textTitle': '文字输入验证',
-  'captcha.textPrompt': '请输入看到的内容',
-})
-```
-
-## 新增语言
+内置 `zh-CN`、`zh-TW`、`en-US`，可以设置全局默认语言或为单个实例指定语言：
 
 ```ts
 import { registerCaptchaLocale, setCaptchaLocale } from '@opencaptcha/vue'
+
+setCaptchaLocale('ja-JP')
 
 registerCaptchaLocale('ja-JP', {
   'captcha.trigger': '認証を開始',
   'captcha.success': '認証済み',
 })
-
-setCaptchaLocale('ja-JP')
 ```
-
-也可以只给单个实例设置：
 
 ```vue
 <OpenCaptcha locale="ja-JP" />
-<OpenCaptcha :i18n="myI18n" />
 ```
 
-未提供的 key 会按 `locale → fallback → zh-CN → key` 回退。
+未提供的文案会自动回退，完整说明见 [多语言](/guide/vue/i18n)。
 
-## 新增框架适配
+## 在其他框架中使用
 
-`@opencaptcha/core` 不依赖任何框架：
+React 与 Vue 3 之外的项目可以直接使用 `@opencaptcha/elements` 提供的标准 Web Components：
 
-1. `createCaptchaSession` 管理 assess / challenge / answer / 重试 / 自动关闭。
-2. 订阅 `session.subscribe` 渲染 UI，转发 `success` / `error` / `ready` / `close`。
-3. 用 `getChallengeDescriptor(type)` 取标题与题型元数据。
-4. 为每种题型实现该框架的渲染器并注册。
-5. 复用 `createCaptchaI18n` / `registerCaptchaLocale`。
+```html
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"></script>
+
+<oc-captcha type="slide" width="360" height="300"></oc-captcha>
+<oc-captcha-trigger></oc-captcha-trigger>
+```
+
+组件通过标准 DOM 事件返回结果：
 
 ```ts
-import { createCaptchaSession } from '@opencaptcha/core'
+const trigger = document.querySelector('oc-captcha-trigger')
 
-const session = createCaptchaSession({
-  getProvider: () => provider,
-  getAssessor: () => assessor,
-  getMode: () => 'smart',
-  clientId,
-  t: (key, params) => i18n.t(key, params),
-  autoCloseMs: () => 900,
-  retryDelayMs: 1000,
+trigger.addEventListener('success', (event) => {
+  console.log(event.detail.verification)
 })
-
-session.on('success', ({ verification }) => {
-  // 交给业务接口消费
-})
-
-await session.refresh()
 ```
 
-React 可以用 `useSyncExternalStore(session.subscribe, session.getState)` 绑定状态；Vue 已封装为 `useCaptchaSessionState`。
-
-## 扩展点一览
-
-| 扩展点       | API                                                                        |
-| ------------ | -------------------------------------------------------------------------- |
-| 题型描述符   | `registerChallenge` / `getChallengeDescriptor` / `listChallengeTypes`      |
-| 协议类型     | `declare module '@opencaptcha/core' { interface CaptchaChallengeMap ... }` |
-| Vue 渲染器   | `registerCaptchaRenderer` / `getCaptchaRenderer`                           |
-| 语言         | `registerCaptchaLocale` / `createCaptchaI18n`                              |
-| 全局默认语言 | `setCaptchaLocale`                                                         |
-| 状态机       | `createCaptchaSession`                                                     |
-| Vue 状态绑定 | `useCaptchaSessionState`                                                   |
-| 实例级 i18n  | `locale` prop / `i18n` prop / `provideCaptchaI18n`                         |
+这套标签可以用于原生页面，也可以包装进 Angular、Svelte、Solid 或其他框架。完整属性与事件见 [原生 HTML](/guide/html/)。

@@ -18,32 +18,32 @@ export const demoTypeLabels: Record<DemoType, { zh: string; en: string }> = {
 
 export const demoTypeDescriptions: Record<DemoType, { zh: string; en: string }> = {
   slide: {
-    zh: '拖动拼图块到缺口，服务端校验坐标与拖动轨迹。',
-    en: 'Drag the piece into the gap; coordinates and drag track are verified server-side.',
+    zh: '拖动拼图块到缺口，由服务端校验位置与轨迹。',
+    en: 'Drag the piece into the gap; the position and track are verified server-side.',
   },
   words: {
     zh: '按顺序点击目标文字，适合快速交互。',
     en: 'Click the requested characters in order.',
   },
   icon: {
-    zh: '按顺序点击目标图标，复用文字点选的答案结构。',
-    en: 'Click the requested icons in order, sharing the point answer shape.',
+    zh: '按顺序点击目标图标。',
+    en: 'Click the requested icons in order.',
   },
   sentence: {
     zh: '按语序点击组成短语的字。',
     en: 'Click the characters that spell the requested phrase.',
   },
   rotate: {
-    zh: '拖动旋转图片至正位，角度已烘焙进图片。',
-    en: 'Rotate the image upright; the angle is baked into the image.',
+    zh: '拖动旋转图片至正位。',
+    en: 'Rotate the image upright.',
   },
   concat: {
-    zh: '左右拖动对齐图片接缝，按自然像素判分。',
-    en: 'Drag the seam back into alignment; judged in natural pixels.',
+    zh: '左右拖动，对齐图片接缝。',
+    en: 'Drag the slider to align the image seam.',
   },
   pow: {
-    zh: '无需操作，自动完成一轮轻量校验。',
-    en: 'No interaction: a lightweight check runs automatically.',
+    zh: '无需操作，自动完成校验。',
+    en: 'No interaction: the check completes automatically.',
   },
 }
 
@@ -117,8 +117,8 @@ export const homeCopy = {
       },
       {
         icon: 'layers',
-        title: '按需扩展',
-        desc: '题型、语言和接入方式都留有扩展空间，不会被锁死。',
+        title: '灵活接入',
+        desc: '可接入自己的后端，主题、语言与接入方式按项目调整。',
       },
     ],
     docsTitle: '文档按任务整理',
@@ -145,11 +145,16 @@ export const homeCopy = {
       {
         tag: '参考',
         title: '七种题型',
-        desc: '交互方式、答案结构与校验建议。',
+        desc: '交互方式与适用场景。',
         path: '/guide/challenges',
       },
       { tag: '后端', title: '接入后端', desc: '验证流程与接口说明。', path: '/guide/backend' },
-      { tag: '扩展', title: '扩展指南', desc: '新增题型、语言与适配。', path: '/extend/' },
+      {
+        tag: '自定义',
+        title: '自定义与扩展',
+        desc: '后端地址、主题、多语言与框架接入。',
+        path: '/extend/',
+      },
     ],
     starTitle: '如果 OpenCaptcha 帮你省了时间',
     starDesc: '给我们点个 Star，就是最直接的支持。',
@@ -250,8 +255,8 @@ import { OpenCaptchaTrigger } from '@opencaptcha/react'
       },
       {
         icon: 'layers',
-        title: 'Extensible when needed',
-        desc: 'Challenge types, locales and integration styles have room to grow.',
+        title: 'Flexible integration',
+        desc: 'Connect your own backend and adapt theme, locale and delivery to your project.',
       },
     ],
     docsTitle: 'Docs organized by task',
@@ -279,7 +284,7 @@ import { OpenCaptchaTrigger } from '@opencaptcha/react'
       {
         tag: 'Reference',
         title: 'Challenge types',
-        desc: 'Interaction, answer shapes and validation notes.',
+        desc: 'Interaction styles and use cases.',
         path: '/guide/challenges',
       },
       {
@@ -289,9 +294,9 @@ import { OpenCaptchaTrigger } from '@opencaptcha/react'
         path: '/guide/backend',
       },
       {
-        tag: 'Extend',
-        title: 'Extension guide',
-        desc: 'Add challenge types, locales and adapters.',
+        tag: 'Customize',
+        title: 'Customize and extend',
+        desc: 'Backend URL, theme, locales and other frameworks.',
         path: '/extend/',
       },
     ],
@@ -415,7 +420,7 @@ export const docsCopy = {
   zh: {
     title: '文档',
     subtitle:
-      '按「开始 → 定制 → 集成 → 扩展」组织。以 React 为主，同时提供 Vue 3 与原生 HTML 文档。',
+      '按「开始 → 定制 → 集成 → 框架接入」组织。以 React 为主，同时提供 Vue 3 与原生 HTML 文档。',
     sections: [
       {
         title: '开始',
@@ -446,7 +451,7 @@ export const docsCopy = {
           },
           {
             title: '七种题型',
-            desc: '交互方式、答案结构与校验建议。',
+            desc: '交互方式与适用场景。',
             path: '/guide/challenges',
             tag: 'Reference',
           },
@@ -479,27 +484,27 @@ export const docsCopy = {
             tag: 'Protocol',
           },
           {
-            title: '安全模型',
-            desc: 'TTL、一次性票据、原子消费、限流与轨迹。',
+            title: '安全建议',
+            desc: '一次性票据、限流与服务端校验。',
             path: '/guide/security',
             tag: 'Security',
           },
           {
             title: '部署',
-            desc: '静态站点、自托管后端与边缘部署。',
+            desc: '前端组件、后端服务与上线检查。',
             path: '/guide/deploy',
             tag: 'Deploy',
           },
         ],
       },
       {
-        title: '扩展',
+        title: '自定义',
         items: [
           {
-            title: '扩展指南',
-            desc: '新增题型、语言与框架适配。',
+            title: '自定义与扩展',
+            desc: '后端地址、主题、多语言与框架接入。',
             path: '/extend/',
-            tag: 'Extend',
+            tag: 'Customize',
           },
         ],
       },
@@ -514,7 +519,7 @@ export const docsCopy = {
   en: {
     title: 'Documentation',
     subtitle:
-      'Organized as Start → Customize → Integrate → Extend. React is the primary path, with Vue 3 and plain HTML docs included.',
+      'Organized as Start → Customize → Integrate → Framework support. React is the primary path, with Vue 3 and plain HTML docs included.',
     sections: [
       {
         title: 'Start',
@@ -545,7 +550,7 @@ export const docsCopy = {
           },
           {
             title: 'Seven types',
-            desc: 'Interaction, answer shape and validation notes.',
+            desc: 'Interaction styles and use cases.',
             path: '/guide/challenges',
             tag: 'Reference',
           },
@@ -578,27 +583,27 @@ export const docsCopy = {
             tag: 'Protocol',
           },
           {
-            title: 'Security model',
-            desc: 'TTL, one-time tokens, atomic consumption, limits and tracks.',
+            title: 'Security guidance',
+            desc: 'One-time tickets, rate limits and server validation.',
             path: '/guide/security',
             tag: 'Security',
           },
           {
             title: 'Deploy',
-            desc: 'Static sites, self-hosted backends and edge deployment.',
+            desc: 'Frontend assets, backend service and launch checks.',
             path: '/guide/deploy',
             tag: 'Deploy',
           },
         ],
       },
       {
-        title: 'Extend',
+        title: 'Customize',
         items: [
           {
-            title: 'Extension guide',
-            desc: 'Add challenge types, locales and framework adapters.',
+            title: 'Customize and extend',
+            desc: 'Backend URL, theme, locales and other frameworks.',
             path: '/extend/',
-            tag: 'Extend',
+            tag: 'Customize',
           },
         ],
       },

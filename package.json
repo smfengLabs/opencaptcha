@@ -1,8 +1,8 @@
 {
   "name": "opencaptcha-monorepo",
   "private": true,
-  "version": "0.3.0",
-  "description": "Self-hosted behavioral captcha for Vue 3, React and Web Components.",
+  "version": "0.3.1",
+  "description": "React-first self-hosted behavioral captcha with Vue 3 and plain HTML support.",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@11.21.0",

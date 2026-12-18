@@ -1,123 +1,85 @@
 ---
-description: 'Extend OpenCaptcha with new challenge types, locales and framework adapters.'
+description: 'Customize OpenCaptcha: backend URL, theme, locales and other frameworks.'
 ---
 
-# Extension guide
+# Customize and extend
 
-OpenCaptcha splits protocol, session, i18n and renderers into separate layers. Adding a challenge type, locale or framework adapter does not require changing the core flow.
+OpenCaptcha provides stable component APIs and configuration options for your own backend, brand styles, copy and other frontend frameworks.
 
-## Add a challenge type
+## Use your own backend URL
 
-### 1. Define the protocol type
+No extra setup is needed when the backend is on the same origin. When it lives on another domain, pass `provider` and `assessor`:
 
 ```ts
-import type { CaptchaChallengeBase } from '@opencaptcha/core'
+import { createHttpAssessor, createHttpProvider } from '@opencaptcha/react'
 
-export interface TextChallenge extends CaptchaChallengeBase {
-  type: 'text'
-  question: string
+const provider = createHttpProvider({ baseURL: 'https://api.example.com' })
+const assessor = createHttpAssessor({ baseURL: 'https://api.example.com' })
+```
+
+```tsx
+<OpenCaptchaTrigger provider={provider} assessor={assessor} onSuccess={onSuccess} />
+```
+
+Vue 3 and plain HTML expose the same names with the same options.
+
+## Customize the theme
+
+Override colors, radius and dark mode with CSS variables, scoped to a container if needed:
+
+```css
+.oc-captcha-theme {
+  --oc-primary: #0d9488;
+  --oc-radius: 10px;
 }
-
-declare module '@opencaptcha/core' {
-  interface CaptchaChallengeMap {
-    text: TextChallenge
-  }
-  interface CaptchaAnswerMap {
-    text: { answer: string }
-  }
-}
 ```
 
-### 2. Register a descriptor
-
-```ts
-import { registerChallenge } from '@opencaptcha/core'
-
-registerChallenge({
-  type: 'text',
-  board: 'text',
-  needsTrack: false,
-  interactive: true,
-  answerSchema: 'text',
-  titleKey: 'captcha.textTitle',
-  promptKey: 'captcha.textPrompt',
-})
+```tsx
+<OpenCaptcha className="oc-captcha-theme" type="words" />
 ```
 
-### 3. Register a renderer
+See [theming](/en/guide/vue/theming) for the full variable list and dark mode.
 
-```ts
-import { registerCaptchaRenderer } from '@opencaptcha/vue'
-import TextRenderer from './TextRenderer.vue'
+## Localization
 
-registerCaptchaRenderer('text', TextRenderer)
-```
-
-Every renderer receives `challenge`, `width`, `height`, `barHeight`, `status` and `disabled`, and emits `ready`, `submit` and `error`.
-
-### 4. Implement the backend and copy
-
-Implement `/captcha/challenge` and `/captcha/answer`, then register copy:
-
-```ts
-import { registerCaptchaLocale } from '@opencaptcha/vue'
-
-registerCaptchaLocale('en-US', {
-  'captcha.textTitle': 'Text verification',
-  'captcha.textPrompt': 'Type what you see',
-})
-```
-
-## Add a locale
+Built-in locales include `zh-CN`, `zh-TW` and `en-US`. Set a global default or choose a locale per instance:
 
 ```ts
 import { registerCaptchaLocale, setCaptchaLocale } from '@opencaptcha/vue'
+
+setCaptchaLocale('ja-JP')
 
 registerCaptchaLocale('ja-JP', {
   'captcha.trigger': '認証を開始',
   'captcha.success': '認証済み',
 })
-
-setCaptchaLocale('ja-JP')
 ```
-
-Per-instance locale:
 
 ```vue
 <OpenCaptcha locale="ja-JP" />
-<OpenCaptcha :i18n="myI18n" />
 ```
 
-Missing keys fall back through `locale → fallback → zh-CN → key`.
+Missing keys fall back automatically. See [i18n](/en/guide/vue/i18n) for details.
 
-## Add a framework adapter
+## Use with other frameworks
 
-`@opencaptcha/core` has no framework dependency:
+Outside React and Vue 3, use the standard Web Components shipped by `@opencaptcha/elements`:
 
-1. `createCaptchaSession` manages assess / challenge / answer / retry / auto-close.
-2. Subscribe with `session.subscribe` and forward `success` / `error` / `ready` / `close`.
-3. Read titles and metadata with `getChallengeDescriptor(type)`.
-4. Implement renderers for the target framework and register them.
-5. Reuse `createCaptchaI18n` / `registerCaptchaLocale`.
+```html
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"></script>
+
+<oc-captcha type="slide" width="360" height="300"></oc-captcha>
+<oc-captcha-trigger></oc-captcha-trigger>
+```
+
+Results are delivered through standard DOM events:
 
 ```ts
-import { createCaptchaSession } from '@opencaptcha/core'
+const trigger = document.querySelector('oc-captcha-trigger')
 
-const session = createCaptchaSession({
-  getProvider: () => provider,
-  getAssessor: () => assessor,
-  getMode: () => 'smart',
-  clientId,
-  t: (key, params) => i18n.t(key, params),
-  autoCloseMs: () => 900,
-  retryDelayMs: 1000,
+trigger.addEventListener('success', (event) => {
+  console.log(event.detail.verification)
 })
-
-session.on('success', ({ verification }) => {
-  // consume server-side
-})
-
-await session.refresh()
 ```
 
-React can bind state with `useSyncExternalStore(session.subscribe, session.getState)`. Vue ships `useCaptchaSessionState`.
+These tags work in plain pages and can be wrapped for Angular, Svelte, Solid or any other framework. See the [plain HTML guide](/en/guide/html/) for attributes and events.

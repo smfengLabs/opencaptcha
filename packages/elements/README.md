@@ -1,9 +1,6 @@
 # @opencaptcha/elements
 
-Framework-agnostic Web Components for
-[OpenCaptcha](https://github.com/smfengLabs/opencaptcha). It ships one custom
-element with all seven challenge types, plus a smart trigger, with the core
-session, protocol and i18n shared with the other adapters.
+Framework-agnostic Web Components for [OpenCaptcha](https://github.com/smfengLabs/opencaptcha), with all seven challenge types and a smart trigger.
 
 ```bash
 pnpm add @opencaptcha/elements
@@ -18,10 +15,10 @@ import '@opencaptcha/elements'
 
 ## Plain HTML / CDN
 
-No bundler needed. Load the browser bundle; it registers both elements and exposes the core helpers on `window.OpenCaptcha`:
+No bundler needed. Load the browser bundle; it registers both elements and exposes helper functions on `window.OpenCaptcha`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.0/dist/browser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="zh-CN"></oc-captcha>
 ```
@@ -36,8 +33,6 @@ No bundler needed. Load the browser bundle; it registers both elements and expos
 ```
 
 The default provider already targets same-origin `/captcha/*`, so a same-domain backend needs no configuration. Pin the CDN version in production; `unpkg.com` works as an alternative host.
-
-For a no-backend demo, load the mock bundle after the elements bundle and set `provider = OpenCaptchaMock.createMockCaptchaProvider()`. It is demo-only; remove it in production. See `examples/html/demo.html` in the repository.
 
 ## Inline challenge
 
@@ -62,9 +57,6 @@ trigger.addEventListener('success', (event) => {
   console.log(event.detail.verification)
 })
 ```
-
-`createHttpProvider` and `createHttpAssessor` are re-exported from
-`@opencaptcha/core`.
 
 ## Attributes
 
@@ -113,9 +105,9 @@ For dark mode, add `theme="dark"` or put the element inside a `.dark` ancestor.
 
 ## Other frameworks
 
-Any framework that can render custom elements can use `@opencaptcha/elements` directly. For first-class bindings, use `@opencaptcha/react` or `@opencaptcha/vue`. The element is client-only (it uses `HTMLElement` / `customElements`), so import it in a browser-only module.
+Any framework that can render custom elements can use `@opencaptcha/elements` directly. For React and Vue 3, use `@opencaptcha/react` or `@opencaptcha/vue`. The element is client-only, so import it in a browser-only module.
 
-The runtime injects its styles into a shadow root. If your page uses a strict `Content-Security-Policy`, allow the injected style or use the Vue package, which ships a regular `style.css`.
+For strict Content-Security-Policy setups, see the documentation at [oc.fastllm.cc](https://oc.fastllm.cc/guide/html).
 
 ## License
 

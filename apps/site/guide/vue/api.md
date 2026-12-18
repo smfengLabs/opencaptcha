@@ -113,13 +113,12 @@ interface CaptchaErrorPayload {
 
 ## 体积参考
 
-以下是当前版本构建产物的实测值（gzip / Brotli，运行 `pnpm size` 可复核）：
+以下是当前版本构建产物的实测值（gzip / Brotli）：
 
 | 包                      | gzip    | Brotli  | 说明                                 |
 | ----------------------- | ------- | ------- | ------------------------------------ |
 | `@opencaptcha/vue`      | 15.7 kB | 13.6 kB | JS + CSS                             |
 | `@opencaptcha/react`    | 18.7 kB | 16.2 kB | 适配层 + core + elements，不含 React |
 | `@opencaptcha/elements` | 17.5 kB | 15.2 kB | 浏览器直接引入版本                   |
-| `@opencaptcha/mock`     | 6.9 kB  | 6.2 kB  | 仅演示，不进入生产                   |
 
-React 与 Vue 运行时本身不计入。版本升级后数字会变化，以 `pnpm size` 输出为准。
+React 与 Vue 运行时本身不计入；不同版本体积可能略有变化。

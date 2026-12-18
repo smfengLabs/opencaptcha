@@ -77,15 +77,6 @@ Use `@opencaptcha/assets/manifest.json`, or copy `resources/` into your backend.
 }
 ```
 
-## Regenerating
-
-```bash
-pnpm --filter @opencaptcha/assets generate
-pnpm --filter @opencaptcha/assets build
-```
-
-The generator downloads the default photos and crops them with [sharp](https://sharp.pixelplumbing.com/), then reads icons from [Lucide](https://lucide.dev/) (ISC).
-
 ## License
 
 Package code is MIT. The default backgrounds are from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license) and are **not** covered by MIT; the package metadata uses `MIT AND LicenseRef-Unsplash` and source links are in `resources/PHOTOS.md`. Icons come from Lucide under the ISC license; see `THIRD_PARTY_NOTICES.md`.

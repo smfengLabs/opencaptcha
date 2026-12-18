@@ -8,7 +8,7 @@ import ReactDemo from '../../../components/ReactDemo.vue'
 
 # React
 
-`@opencaptcha/react` is the React binding. It reuses the native Web Components from `@opencaptcha/elements`, so the seven challenge types, theming, i18n and protocol exist once. React only owns props, events and refs.
+`@opencaptcha/react` provides typed components, events and refs for React 18/19, with seven challenge types, theming and localization.
 
 ## Live demo
 
@@ -118,17 +118,12 @@ The ref exposes `show()`, `close()`, `refresh()` and `element()`.
 
 `OpenCaptchaTrigger` adds `onSuccess` and `onError`.
 
-## Not another renderer
-
-On mount the React component dynamically loads `@opencaptcha/elements`, configures attributes and object properties, and only then inserts the element into the DOM. That prevents the custom element from fetching a challenge with default props. A stable listener bridges DOM events to the latest React callback.
-
 ## SSR and Next.js
 
-The package never touches `HTMLElement` at import time, so it is safe to import. The real custom elements load on the client only.
+The components work in the Next.js App Router and server-rendered projects:
 
-- Component files are marked `'use client'`, so they work in the Next.js App Router.
+- Component files are marked `'use client'`, so they work as client components.
 - If you wrap them in a server component, render `<OpenCaptcha>` from a client module.
-- Do not import `@opencaptcha/elements` from an SSR server entry; it needs browser globals.
 
 ## Theming
 

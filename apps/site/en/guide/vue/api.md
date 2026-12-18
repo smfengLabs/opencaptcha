@@ -111,13 +111,12 @@ Always consume `verification` on the server. Never trust a browser-only check.
 
 ## Bundle size
 
-Measured from the current build (gzip / Brotli). Run `pnpm size` to verify:
+Measured from the current build (gzip / Brotli):
 
 | Package                 | gzip    | Brotli  | Notes                                      |
 | ----------------------- | ------- | ------- | ------------------------------------------ |
 | `@opencaptcha/vue`      | 15.7 kB | 13.6 kB | JS + CSS                                   |
 | `@opencaptcha/react`    | 18.7 kB | 16.2 kB | Adapter + core + elements, excluding React |
 | `@opencaptcha/elements` | 17.5 kB | 15.2 kB | Browser bundle                             |
-| `@opencaptcha/mock`     | 6.9 kB  | 6.2 kB  | Demo only, never shipped in production     |
 
-React and Vue runtimes are not included. Numbers move with releases; treat the `pnpm size` output as the source of truth.
+React and Vue runtimes are not included; sizes may vary slightly between releases.

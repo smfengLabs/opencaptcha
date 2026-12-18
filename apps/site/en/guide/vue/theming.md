@@ -4,7 +4,7 @@ description: 'Customize OpenCaptcha with CSS variables and dark mode.'
 
 # Theming
 
-The component ships compiled CSS in `@opencaptcha/vue/style.css` and uses isolated `oc-*` cascade layers. No Tailwind setup is required.
+The component ships compiled CSS in `@opencaptcha/vue/style.css`. No Tailwind setup is required.
 
 ## Import order
 

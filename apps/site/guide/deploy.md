@@ -1,14 +1,14 @@
 ---
-description: '部署 OpenCaptcha 前端组件与后端协议实现。'
+description: '部署 OpenCaptcha 前端组件与后端服务。'
 ---
 
 # 部署
 
-OpenCaptcha 由两部分组成：**前端组件**和**后端协议实现**。
+OpenCaptcha 由两部分组成：**前端组件**和**后端服务**。
 
 ## 前端
 
-前端包（React / Vue 3 / 原生 HTML）构建后就是静态资源。
+前端包（React / Vue 3 / 原生 HTML）构建后就是静态资源：
 
 ```bash
 pnpm add @opencaptcha/react
@@ -18,40 +18,23 @@ pnpm add @opencaptcha/react
 import { OpenCaptchaTrigger } from '@opencaptcha/react'
 ```
 
-如果使用 Vite / Next.js / 任意静态托管，按正常 React 项目构建即可。组件不依赖 Node 运行时，也不要求特定的 CSS 框架。
+可以用 Vite、Next.js 或任意静态托管部署，组件不依赖 Node 运行时，也不要求特定的 CSS 框架。后端与页面不同源时，按[自定义与扩展](/extend/)配置后端地址。
 
 ## 后端
 
-后端需要实现 `/captcha/assess`、`/captcha/challenge`、`/captcha/answer`，并在业务接口消费 `/captcha/verify`。
+后端需要实现 `/captcha/assess`、`/captcha/challenge`、`/captcha/answer`，并在业务接口中消费 `/captcha/verify`。`examples/php` 提供了可运行的参考实现。
 
-参考实现：
+生产环境建议：
 
-- `examples/php`：最小 PHP 后端，适合本地联调。
-- 生产环境建议使用 Redis / KV / 数据库保存 challenge 与 verification，并使用原子消费。
-- 图片挑战的答案必须保存在服务端；不要放进 `/captcha/challenge` 响应。
-- 对取题、提交答案、智能检测和业务验证分别限流。
+- 使用共享存储保存挑战与验证票据，并使用原子消费。
+- 答案只保存在服务端，不要放进题目响应或日志。
+- 对智能检测、取题、提交答案与业务验证分别限流。
+- 页面与接口都启用 HTTPS，配置合理的 CSP、CORS 与请求体大小限制。
+- 多实例部署时，确保所有实例共享同一份挑战与票据状态。
 
-## 静态站点（本展示站）
+## 上线前检查
 
-本仓库的展示站位于 `apps/site`：
-
-```bash
-pnpm install
-pnpm build:site
-```
-
-产物：`apps/site/.vitepress/dist`。
-
-可以部署到任意静态托管：
-
-- Cloudflare Pages
-- GitHub Pages
-- Gitee Pages
-- Netlify / Vercel
-- Nginx / 对象存储
-
-Cloudflare Pages 的构建参数与 `_headers` 见 `apps/site/README.md`。部署前记得替换 `SITE_URL` 和 `robots.txt` 里的 sitemap 地址。
-
-## 演示与生产
-
-在线演示使用 `@opencaptcha/mock` 在浏览器本地生成挑战，不依赖后端，也不代表生产安全边界。生产环境请接入真实后端、共享存储和限流。
+- 使用真实后端校验答案，不要在前端判断验证结果。
+- 确认生产接口地址与跨域配置正确。
+- 检查 `verification` 只能被业务接口消费一次。
+- 确认登录 / 注册等业务接口已做好限流与 CSRF 防护。

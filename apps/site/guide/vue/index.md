@@ -18,7 +18,7 @@ import '@opencaptcha/vue/style.css' // 先于应用自己的 CSS
 import './style.css'
 ```
 
-包内 CSS 使用独立的 `oc-*` cascade layer。请先导入它，再导入应用自己的 CSS，这样宿主的 Tailwind / 组件样式不会被覆盖。
+请先导入组件样式，再导入应用自己的 CSS，避免宿主项目的样式被覆盖。
 
 ## 智能验证按钮
 
@@ -74,5 +74,5 @@ const assessor = createHttpAssessor({ baseURL: 'https://api.example.com' })
 ## 下一步
 
 - [后端协议](/guide/backend)：assess / challenge / answer / verify 的完整字段。
-- [安全模型](/guide/security)：TTL、一次性票据、原子消费、限流与轨迹校验。
-- [扩展指南](/extend/)：新增题型、语言与框架适配。
+- [安全建议](/guide/security)：一次性票据、原子消费、限流与轨迹校验。
+- [自定义与扩展](/extend/)：后端地址、主题、多语言与其他框架接入。

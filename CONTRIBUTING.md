@@ -32,11 +32,11 @@ Useful commands:
 ## Repository layout
 
 ```text
-packages/core      protocol types, session state machine, i18n, HTTP provider
-packages/elements  framework-agnostic Web Components runtime
-packages/react     React 18/19 bindings
-packages/vue       Vue 3 bindings
-packages/mock      development-only mock provider / assessor
+packages/core      shared runtime types, i18n and HTTP helpers
+packages/elements  framework-agnostic Web Components
+packages/react     React 18/19 components
+packages/vue       Vue 3 components
+packages/mock      development-only demo helpers
 packages/assets    default backgrounds, icons and manifest
 apps/site          showcase and documentation (VitePress)
 apps/playground    local playground

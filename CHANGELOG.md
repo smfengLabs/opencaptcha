@@ -2,6 +2,14 @@
 
 All notable changes to OpenCaptcha are documented here. The format follows a simplified Keep a Changelog and the project uses semantic versioning while in `0.x`.
 
+## [0.3.1] - 2026-12-18
+
+### Changed
+
+- Simplified the public README, documentation site and package READMEs around usage, integration and customization.
+- Removed internal development, release, architecture and extension-contract details from public documentation.
+- Clarified production security guidance and asset licensing notes.
+
 ## [0.3.0] - 2026-12-18
 
 ### Added

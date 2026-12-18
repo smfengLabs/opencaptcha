@@ -86,7 +86,7 @@ description: 'OpenCaptcha 后端协议：assess、challenge、answer 与 verify�
 }
 ```
 
-`rotate` / `concat` 的正确答案必须烘焙进图片，不要放进响应。`pow` 响应包含 `salt` 与 `difficulty`，服务端保存难度与 TTL。
+所有题型的正确答案只保存在服务端，不要随响应返回。`pow` 响应包含 `salt` 与 `difficulty`，服务端保存难度与 TTL。
 
 ## answer
 
@@ -136,4 +136,4 @@ description: 'OpenCaptcha 后端协议：assess、challenge、answer 与 verify�
 | `captcha.unavailable`     | 服务端异常                     |
 | `captcha.not_found`       | 接口不存在                     |
 
-完整字段与实现建议见仓库根目录的 `README.md` 和 `examples/php`。
+可运行的参考实现见仓库中的 `examples/php`。

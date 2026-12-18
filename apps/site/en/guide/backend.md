@@ -84,7 +84,7 @@ The `verification` must be a one-time random value bound to `clientId`. A TTL of
 }
 ```
 
-For `rotate` and `concat`, bake the correct angle or offset into the image; never return it. For `pow`, return `salt` and `difficulty` and keep the TTL server-side.
+Keep the correct answer for every challenge type on the server; never return it. For `pow`, return `salt` and `difficulty` and keep the TTL server-side.
 
 ## answer
 
@@ -134,4 +134,4 @@ Consume it once in your login / register flow before checking credentials.
 | `captcha.unavailable`     | Backend error                                 |
 | `captcha.not_found`       | Unknown endpoint                              |
 
-See the repository `README.md` and `examples/php` for the full field list and a reference implementation.
+See `examples/php` in the repository for a runnable reference implementation.

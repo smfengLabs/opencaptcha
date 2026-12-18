@@ -33,7 +33,7 @@ import '@opencaptcha/elements'
 如果页面没有 Vite / Webpack，直接引入浏览器构建产物。它会自动注册两个标签，并把 core 工具挂到 `window.OpenCaptcha`。
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.0/dist/browser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="zh-CN"></oc-captcha>
 ```
@@ -54,7 +54,7 @@ import '@opencaptcha/elements'
   <body>
     <button id="login" type="button">登录</button>
 
-    <script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.0/dist/browser.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"></script>
     <script>
       const provider = OpenCaptcha.createHttpProvider({
         baseURL: 'https://api.example.com',
@@ -86,34 +86,12 @@ import '@opencaptcha/elements'
 
 - 后端与页面同域时可以省略 `provider`，默认请求同源 `/captcha/*`。
 - `mode="popup"` 需要自己调用 `show()`；内嵌卡片直接写标签即可，不需要这一步。
-- CDN 地址请固定版本号，也可以用 `https://unpkg.com/@opencaptcha/elements@0.3.0/dist/browser.js`。
+- CDN 地址请固定版本号，也可以用 `https://unpkg.com/@opencaptcha/elements@0.3.1/dist/browser.js`。
 - 这条路径只加载自定义元素，不包含 Vue / React。
-
-### 先不接后端试用
-
-额外引入 `@opencaptcha/mock`（仅演示）就可以在没有任何后端时看到全部七种题型：
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.0/dist/browser.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/mock@0.3.0/dist/browser.js"></script>
-<script>
-  const captcha = document.createElement('oc-captcha')
-  captcha.setAttribute('type', 'slide')
-  captcha.setAttribute('width', '360')
-  captcha.provider = OpenCaptchaMock.createMockCaptchaProvider()
-  document.body.append(captcha)
-</script>
-```
-
-注意：
-
-- mock 会生成假图片与假 `verification`，只适合本地演示；生产环境必须去掉它。
-- 必须先加载 elements，再加载 mock。
-- 仓库里的 `examples/html/index.html`（生产）与 `examples/html/demo.html`（免后端）是完整可复制示例。
 
 ### SRI（可选）
 
-生产环境可以固定版本并加 `integrity`。发布流程会生成哈希并附在 GitHub Release 说明中；安装了包也可以直接读取：
+生产环境可以固定版本并加 `integrity`。校验值可从对应版本 Release 说明或 npm 包内读取：
 
 ```bash
 cat node_modules/@opencaptcha/elements/dist/browser.js.integrity
@@ -121,7 +99,7 @@ cat node_modules/@opencaptcha/elements/dist/browser.js.integrity
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.0/dist/browser.js"
+  src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.1/dist/browser.js"
   integrity="sha384-…"
   crossorigin="anonymous"
 ></script>

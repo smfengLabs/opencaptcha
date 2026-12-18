@@ -21,9 +21,8 @@ const assessor = assessMockCaptcha
 ```
 
 `assetsBaseUrl` should point at a folder that contains `manifest.json`,
-`backgrounds/` and `icons/`. The showcase serves it from `/gallery`; you can
-copy `node_modules/@opencaptcha/assets/resources` into your own `public`
-directory. Omit it to keep everything procedural.
+`backgrounds/` and `icons/`. Copy `node_modules/@opencaptcha/assets/resources`
+into your own `public` directory, or omit it to keep everything procedural.
 
 Do not use this package in production. It is a demo, not a security boundary.
 

@@ -8,7 +8,7 @@ import ReactDemo from '../../components/ReactDemo.vue'
 
 # React
 
-`@opencaptcha/react` 是 React 绑定层。它复用 `@opencaptcha/elements` 的原生 Web Components，因此七种题型、主题、i18n 与协议只有一份实现，React 侧只负责 props、事件和 ref。
+`@opencaptcha/react` 为 React 18/19 提供类型化组件、事件与 ref 方法，支持七种题型、主题定制与多语言。
 
 ## 在线演示
 
@@ -118,17 +118,12 @@ export function PopupCaptcha() {
 
 `OpenCaptchaTrigger` 额外支持 `onSuccess` 与 `onError`。
 
-## 为什么不是又一套实现
-
-React 组件挂载时会动态加载 `@opencaptcha/elements`，并把属性与对象属性一次性配置好再插入 DOM，避免自定义元素先用默认值发起请求。事件通过稳定监听器桥接到最新的 React 回调。
-
 ## SSR 与 Next.js
 
-包本身不访问 `HTMLElement`，可以安全 import；真正的自定义元素只在客户端加载。
+组件支持在 Next.js App Router 与服务端渲染项目中使用：
 
-- 组件文件已标记 `'use client'`，在 Next.js App Router 中可直接作为客户端组件使用。
-- 如果你自己封装了服务端组件，请在客户端模块中渲染 `<OpenCaptcha>`。
-- 不要手动在 SSR 服务端入口 `import '@opencaptcha/elements'`，它依赖浏览器全局对象。
+- 组件已标记 `'use client'`，可直接作为客户端组件使用。
+- 如果在服务端组件中封装，请在客户端模块中渲染 `<OpenCaptcha>`。
 
 ## 主题
 
