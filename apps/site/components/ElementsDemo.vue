@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
-import { createMockCaptchaProvider } from '@opencaptcha/mock'
+import { assessMockCaptcha, createMockCaptchaProvider } from '@opencaptcha/mock'
 import type { CaptchaSuccessPayload } from '@opencaptcha/core'
 import type { OpenCaptchaElement, OpenCaptchaTriggerElement } from '@opencaptcha/elements'
 import { demoTypeLabels, demoTypes, type DemoType, type SiteLang } from './copy'
@@ -64,7 +64,7 @@ function mountTrigger(): void {
   const element = document.createElement('oc-captcha-trigger')
   element.setAttribute('locale', locale.value)
   element.provider = provider
-  element.assessor = async () => ({ action: 'challenge', type: activeType.value })
+  element.assessor = assessMockCaptcha
   element.addEventListener('success', (event) => {
     triggerResult.value = (event as CustomEvent<CaptchaSuccessPayload>).detail.verification
   })

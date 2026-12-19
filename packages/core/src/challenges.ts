@@ -53,9 +53,17 @@ export function isChallengeRegistered(type: string): boolean {
   return registry.has(type)
 }
 
-export function randomChallengeType(pool?: readonly CaptchaType[]): CaptchaType {
-  const types = pool && pool.length > 0 ? [...pool] : listChallengeTypes()
-  if (types.length === 0) throw new Error('No captcha challenge types are registered')
+export function randomChallengeType(
+  pool?: readonly CaptchaType[],
+  exclude?: CaptchaType | readonly CaptchaType[],
+): CaptchaType {
+  const all = pool && pool.length > 0 ? [...pool] : listChallengeTypes()
+  if (all.length === 0) throw new Error('No captcha challenge types are registered')
+  const excluded = new Set<CaptchaType>(
+    exclude === undefined ? [] : Array.isArray(exclude) ? exclude : [exclude],
+  )
+  const candidates = all.filter((type) => !excluded.has(type))
+  const types = candidates.length > 0 ? candidates : all
   return types[Math.floor(Math.random() * types.length)]!
 }
 

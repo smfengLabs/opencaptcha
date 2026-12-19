@@ -2,6 +2,15 @@
 
 All notable changes to OpenCaptcha are documented here. The format follows a simplified Keep a Changelog and the project uses semantic versioning while in `0.x`.
 
+## [0.3.3] - 2026-12-19
+
+### Fixed
+
+- Smart verification now rotates the challenge type after a wrong answer or manual refresh.
+- `OpenCaptchaTrigger` popups re-assess on retry instead of staying locked to the first challenge type.
+- Smart assessment requests include optional `previousType`, and the client avoids repeating the previous type when the backend leaves `type` unset.
+- Demo smart triggers now use randomized assessment instead of a fixed active tab.
+
 ## [0.3.2] - 2026-12-18
 
 ### Changed

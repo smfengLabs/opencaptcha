@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { withBase } from 'vitepress'
 import { OpenCaptcha, OpenCaptchaTrigger } from '@opencaptcha/react'
 import type { CaptchaChallengeType, CaptchaSuccessPayload } from '@opencaptcha/react'
-import { createMockCaptchaProvider } from '@opencaptcha/mock'
+import { assessMockCaptcha, createMockCaptchaProvider } from '@opencaptcha/mock'
 
 const provider = createMockCaptchaProvider({ assetsBaseUrl: withBase('/gallery') })
 
@@ -110,7 +110,7 @@ function ReactDemoApp(props: { lang: 'zh' | 'en' }) {
           <OpenCaptchaTrigger
             provider={provider}
             locale={props.lang === 'zh' ? 'zh-CN' : 'en-US'}
-            assessor={async () => ({ action: 'challenge', type: activeType })}
+            assessor={assessMockCaptcha}
             onSuccess={(payload: CaptchaSuccessPayload) => setTriggerResult(payload.verification)}
           />
         </div>

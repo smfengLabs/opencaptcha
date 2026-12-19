@@ -14,6 +14,7 @@ import {
   type CaptchaSession,
   type CaptchaSessionPhase,
   type CaptchaStatus,
+  type CaptchaType,
 } from '@opencaptcha/core'
 import { h } from './dom.js'
 import { createIcon } from './icons.js'
@@ -226,13 +227,13 @@ export class OpenCaptchaElement extends HTMLElement {
     this.render(true)
   }
 
-  show(): void {
+  show(initialType?: CaptchaType): void {
     if (this.uiMode !== 'popup') return
     this.previouslyFocused =
       document.activeElement instanceof HTMLElement ? document.activeElement : null
     this.visible = true
     this.render()
-    void this.session?.refresh()
+    void this.session?.refresh(initialType)
     const target = this.closeBtn.hidden ? this.card : this.closeBtn
     target.focus({ preventScroll: true })
   }

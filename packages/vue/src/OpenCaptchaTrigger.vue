@@ -46,7 +46,7 @@ const resolvedI18n = computed<CaptchaI18n>(() => props.i18n ?? localI18n.value ?
 const { t } = useCaptchaI18n(() => resolvedI18n.value)
 const clientId = readCaptchaClientId()
 const phase = ref<'idle' | 'checking' | 'success'>('idle')
-const challengeMode = ref<CaptchaType>('slide')
+let lastChallengeType: CaptchaType | null = null
 const popRef = ref<InstanceType<typeof OpenCaptcha> | null>(null)
 const resolvedProvider = computed<CaptchaProvider>(() => props.provider ?? openCaptchaProvider)
 const resolvedAssessor = computed<CaptchaAssessor>(() => props.assessor ?? openCaptchaAssessor)
@@ -85,16 +85,23 @@ async function run(): Promise<void> {
   phase.value = 'checking'
 
   try {
-    const result = await resolvedAssessor.value({ clientId, ts: Date.now() })
+    const previousType = lastChallengeType ?? undefined
+    const result = await resolvedAssessor.value({
+      clientId,
+      ts: Date.now(),
+      previousType,
+    })
     if (result.action === 'pass') {
+      lastChallengeType = null
       markSuccess({ verification: result.verification, trackPoints: 0 })
       return
     }
 
+    const type = result.type ?? randomChallengeType(undefined, previousType)
+    lastChallengeType = type
     phase.value = 'idle'
-    challengeMode.value = result.type ?? randomChallengeType()
     await nextTick()
-    popRef.value?.show()
+    popRef.value?.show(type)
   } catch (reason) {
     phase.value = 'idle'
     const limited =
@@ -151,7 +158,7 @@ onBeforeUnmount(() => {
 
   <OpenCaptcha
     ref="popRef"
-    :captcha-type="challengeMode"
+    captcha-type="smart"
     :i18n="resolvedI18n"
     :provider="resolvedProvider"
     :assessor="resolvedAssessor"

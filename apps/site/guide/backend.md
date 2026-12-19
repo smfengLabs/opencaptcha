@@ -61,6 +61,8 @@ description: 'OpenCaptcha 后端协议：assess、challenge、answer 与 verify�
 
 `verification` 必须是一次性随机值，绑定 `clientId`，建议 TTL 180 秒。
 
+重试或刷新时，客户端会在请求中额外带上 `previousType`（上一次的题型）。后端可以据此返回不同的挑战类型；如果后端只返回 `{ "action": "challenge" }`，客户端也会优先随机选择与 `previousType` 不同的题型。
+
 ## challenge
 
 请求：

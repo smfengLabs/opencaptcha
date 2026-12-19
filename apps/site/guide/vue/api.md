@@ -118,7 +118,7 @@ interface CaptchaErrorPayload {
 | 包                      | gzip    | Brotli  | 说明                                 |
 | ----------------------- | ------- | ------- | ------------------------------------ |
 | `@opencaptcha/vue`      | 15.7 kB | 13.6 kB | JS + CSS                             |
-| `@opencaptcha/react`    | 18.7 kB | 16.2 kB | 适配层 + core + elements，不含 React |
-| `@opencaptcha/elements` | 17.5 kB | 15.2 kB | 浏览器直接引入版本                   |
+| `@opencaptcha/react`    | 18.9 kB | 16.3 kB | 适配层 + core + elements，不含 React |
+| `@opencaptcha/elements` | 17.7 kB | 15.3 kB | 浏览器直接引入版本                   |
 
 React 与 Vue 运行时本身不计入；不同版本体积可能略有变化。

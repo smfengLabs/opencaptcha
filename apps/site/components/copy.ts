@@ -76,12 +76,12 @@ export const homeCopy = {
       'MIT 开源',
     ],
     stats: [
-      { value: '18.7 kB', label: 'gzip 体积（React）' },
+      { value: '18.9 kB', label: 'gzip 体积（React）' },
       { value: '7', label: '验证方式' },
       { value: '3', label: '内置语言' },
       { value: 'MIT', label: '开源许可' },
     ],
-    statsNote: 'React 适配层 gzip，不含 React 本身；Vue 3 版 15.7 kB，原生 HTML 版 17.5 kB。',
+    statsNote: 'React 适配层 gzip，不含 React 本身；Vue 3 版 15.7 kB，原生 HTML 版 17.7 kB。',
     featuresTitle: '接入简单，该有的都有',
     featuresSubtitle: '一个组件覆盖常见验证场景，样式、语言和文案都能按你的产品调整。',
     features: [
@@ -204,13 +204,13 @@ import { OpenCaptchaTrigger } from '@opencaptcha/react'
       'MIT',
     ],
     stats: [
-      { value: '18.7 kB', label: 'gzip (React)' },
+      { value: '18.9 kB', label: 'gzip (React)' },
       { value: '7', label: 'verification styles' },
       { value: '3', label: 'built-in locales' },
       { value: 'MIT', label: 'license' },
     ],
     statsNote:
-      'React adapter gzip, excluding React itself. Vue 3 is 15.7 kB; plain HTML is 17.5 kB.',
+      'React adapter gzip, excluding React itself. Vue 3 is 15.7 kB; plain HTML is 17.7 kB.',
     featuresTitle: 'Simple to add, complete where it matters',
     featuresSubtitle:
       'One component covers the common verification cases, with styling, language and copy you can adapt.',

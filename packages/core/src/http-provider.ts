@@ -253,8 +253,13 @@ export function createHttpProvider(options: HttpProviderOptions = {}): CaptchaPr
 
 /** Default smart-assessment transport. */
 export function createHttpAssessor(options: HttpProviderOptions = {}): CaptchaAssessor {
-  return ({ clientId, ts }) =>
-    post(CAPTCHA_ENDPOINTS.assess, { clientId, ts }, options, parseAssess)
+  return ({ clientId, ts, previousType }) =>
+    post(
+      CAPTCHA_ENDPOINTS.assess,
+      previousType ? { clientId, ts, previousType } : { clientId, ts },
+      options,
+      parseAssess,
+    )
 }
 
 export const openCaptchaProvider = createHttpProvider()

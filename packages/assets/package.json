@@ -1,6 +1,6 @@
 {
   "name": "@opencaptcha/assets",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Default photo backgrounds and line icons for OpenCaptcha. Install separately from the captcha runtime.",
   "license": "MIT AND LicenseRef-Unsplash",
   "repository": {

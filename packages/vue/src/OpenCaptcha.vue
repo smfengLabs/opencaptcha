@@ -21,6 +21,7 @@ import {
   type CaptchaProvider,
   type CaptchaStatus,
   type CaptchaSuccessPayload,
+  type CaptchaType,
 } from '@opencaptcha/core'
 import { getCaptchaRenderer } from './renderers'
 import { provideCaptchaI18n, useCaptchaI18n, type CaptchaLocale } from './i18n'
@@ -179,10 +180,10 @@ watch(challenge, (value) => {
   }
 })
 
-function show(): void {
+function show(initialType?: CaptchaType): void {
   if (props.mode !== 'pop') return
   visible.value = true
-  void session.refresh()
+  void session.refresh(initialType)
 }
 
 function close(): void {

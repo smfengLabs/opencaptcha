@@ -22,9 +22,14 @@ function verification(): string {
  * Dev-only stand-in for `POST /captcha/assess`.
  * A real backend would score IP, headers, session, behaviour and history.
  */
-export const assessMockCaptcha: CaptchaAssessor = async (): Promise<CaptchaAssessResult> => {
-  await delay(700 + Math.floor(Math.random() * 500))
+export const assessMockCaptcha: CaptchaAssessor = async (input): Promise<CaptchaAssessResult> => {
+  await delay(350 + Math.floor(Math.random() * 300))
 
-  if (Math.random() < 0.5) return { action: 'pass', verification: verification() }
-  return { action: 'challenge', type: randomChallengeType() }
+  if (!input.previousType && Math.random() < 0.5) {
+    return { action: 'pass', verification: verification() }
+  }
+  return {
+    action: 'challenge',
+    type: randomChallengeType(undefined, input.previousType),
+  }
 }

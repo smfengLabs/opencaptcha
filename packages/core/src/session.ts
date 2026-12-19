@@ -61,7 +61,7 @@ export interface CaptchaSession {
     event: K,
     handler: (payload: CaptchaSessionEvents[K]) => void,
   ): () => void
-  refresh(): Promise<void>
+  refresh(initialType?: CaptchaType): Promise<void>
   submit(input: CaptchaSubmit): Promise<void>
   markReady(): void
   setRendererError(message: string): void
@@ -82,6 +82,7 @@ const INITIAL_STATE: CaptchaSessionState = {
 
 export function createCaptchaSession(options: CaptchaSessionOptions): CaptchaSession {
   let state: CaptchaSessionState = { ...INITIAL_STATE }
+  let lastResolvedType: CaptchaType | null = null
   let requestId = 0
   let timer: ReturnType<typeof setTimeout> | null = null
   const listeners = new Set<() => void>()
@@ -171,6 +172,7 @@ export function createCaptchaSession(options: CaptchaSessionOptions): CaptchaSes
         throw new CaptchaError(CAPTCHA_ERROR_CODES.misconfigured, 'Invalid challenge payload')
       }
 
+      lastResolvedType = challenge.type
       setState({
         phase: 'board',
         challenge,
@@ -191,7 +193,7 @@ export function createCaptchaSession(options: CaptchaSessionOptions): CaptchaSes
     }
   }
 
-  async function refresh(): Promise<void> {
+  async function refresh(initialType?: CaptchaType): Promise<void> {
     const id = ++requestId
     clearTimer()
 
@@ -208,8 +210,17 @@ export function createCaptchaSession(options: CaptchaSessionOptions): CaptchaSes
     })
 
     if (mode === 'smart') {
+      if (initialType) {
+        await fetchChallenge(initialType, id)
+        return
+      }
       try {
-        const result = await options.getAssessor()({ clientId: options.clientId, ts: now() })
+        const previousType = lastResolvedType ?? undefined
+        const result = await options.getAssessor()({
+          clientId: options.clientId,
+          ts: now(),
+          previousType,
+        })
         if (id !== requestId) return
 
         if (result.action === 'pass') {
@@ -219,6 +230,7 @@ export function createCaptchaSession(options: CaptchaSessionOptions): CaptchaSes
               'Assessor returned an empty verification token',
             )
           }
+          lastResolvedType = null
           setState({
             phase: 'success',
             verification: result.verification,
@@ -234,7 +246,7 @@ export function createCaptchaSession(options: CaptchaSessionOptions): CaptchaSes
           throw new CaptchaError(CAPTCHA_ERROR_CODES.misconfigured, 'Invalid assess action')
         }
 
-        await fetchChallenge(result.type ?? randomChallengeType(), id)
+        await fetchChallenge(result.type ?? randomChallengeType(undefined, previousType), id)
       } catch (reason) {
         if (id !== requestId) return
         const message = translateError(reason)

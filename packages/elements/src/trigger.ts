@@ -10,6 +10,7 @@ import {
   type CaptchaI18n,
   type CaptchaProvider,
   type CaptchaSuccessPayload,
+  type CaptchaType,
 } from '@opencaptcha/core'
 import { h } from './dom.js'
 import { OpenCaptchaElement } from './element.js'
@@ -35,6 +36,7 @@ export class OpenCaptchaTriggerElement extends HTMLElement {
   private localI18n: CaptchaI18n | null = null
   private i18nInstance: CaptchaI18n = captchaI18n
   private resetTimer: ReturnType<typeof setTimeout> | null = null
+  private lastChallengeType: CaptchaType | null = null
 
   constructor() {
     super()
@@ -193,16 +195,24 @@ export class OpenCaptchaTriggerElement extends HTMLElement {
 
     try {
       const assessor = this.assessorValue ?? openCaptchaAssessor
-      const result = await assessor({ clientId: readCaptchaClientId(), ts: Date.now() })
+      const previousType = this.lastChallengeType ?? undefined
+      const result = await assessor({
+        clientId: readCaptchaClientId(),
+        ts: Date.now(),
+        previousType,
+      })
 
       if (result.action === 'pass') {
+        this.lastChallengeType = null
         this.markSuccess({ verification: result.verification, trackPoints: 0 })
         return
       }
 
       this.setPhase('idle')
-      this.popup.setAttribute('type', result.type ?? randomChallengeType())
-      this.popup.show()
+      const type = result.type ?? randomChallengeType(undefined, previousType)
+      this.lastChallengeType = type
+      this.popup.setAttribute('type', 'smart')
+      this.popup.show(type)
     } catch (reason) {
       this.setPhase('idle')
       const limited =

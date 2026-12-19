@@ -61,6 +61,8 @@ Challenge:
 
 The `verification` must be a one-time random value bound to `clientId`. A TTL of 180 seconds is recommended.
 
+On retry or refresh, the client sends `previousType` (the last challenge type). Backends can use it to return a different type; when the backend returns only `{ "action": "challenge" }`, the client prefers a random type different from `previousType`.
+
 ## challenge
 
 ```json

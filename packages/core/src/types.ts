@@ -165,6 +165,8 @@ export interface CaptchaSubmit<A extends CaptchaAnswer = CaptchaAnswer> {
 export interface CaptchaAssessInput {
   clientId: string
   ts: number
+  /** Last challenge type shown in the same flow; backends can use it to rotate. */
+  previousType?: CaptchaType
 }
 
 export type CaptchaAssessResult =

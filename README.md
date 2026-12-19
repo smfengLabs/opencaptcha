@@ -15,7 +15,7 @@
 - **多框架支持**：React 18/19 开箱即用，Vue 3 与原生 HTML 可直接接入。
 - **完全自托管**：不依赖第三方验证码服务，题面、答案与验证票据都由你的后端掌握。
 - **可定制外观与文案**：支持亮色 / 暗色主题、自定义品牌色与多语言。
-- **轻量**：React 组件约 18.7 kB gzip，Vue 3 约 15.7 kB，原生 HTML 约 17.5 kB（不含框架本身）。
+- **轻量**：React 组件约 18.9 kB gzip，Vue 3 约 15.7 kB，原生 HTML 约 17.7 kB（不含框架本身）。
 - **MIT 许可**：代码开源，素材包单独说明授权。
 
 ## 效果展示
@@ -116,7 +116,7 @@ function onSuccess(payload: CaptchaSuccessPayload) {
 ### 原生 HTML / JavaScript
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.2/dist/opencaptcha-elements.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.3/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="zh-CN"></oc-captcha>
 <oc-captcha-trigger></oc-captcha-trigger>

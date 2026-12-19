@@ -102,6 +102,8 @@ test('challenge registry accepts new types at runtime', () => {
   assert.equal(getChallengeDescriptor('text')?.board, 'text')
   assert.ok(listChallengeTypes().includes('text'))
   assert.equal(randomChallengeType(['text']), 'text')
+  assert.equal(randomChallengeType(['slide', 'words'], 'slide'), 'words')
+  assert.equal(randomChallengeType(['words'], 'words'), 'words')
 })
 
 test('session: smart assess can pass without a challenge', async () => {
@@ -180,6 +182,68 @@ test('session: explicit mode skips assess', async () => {
 
   assert.equal(assessCalls, 0)
   assert.equal(session.getState().resolvedType, 'slide')
+  session.destroy()
+})
+
+test('session: smart retry rotates challenge type and passes previousType', async () => {
+  const requested = []
+  const assessInputs = []
+  const provider = {
+    challenge: async ({ type }) => {
+      requested.push(type)
+      return {
+        type,
+        challengeId: `c-${requested.length}`,
+        expiresIn: 120,
+      }
+    },
+    answer: async () => ({ verification: 'v' }),
+  }
+  const { session } = makeSession({
+    provider,
+    assessor: async (input) => {
+      assessInputs.push(input)
+      return { action: 'challenge' }
+    },
+  })
+
+  await session.refresh()
+  await session.refresh()
+
+  assert.equal(requested.length, 2)
+  assert.notEqual(requested[0], requested[1])
+  assert.equal(assessInputs[0].previousType, undefined)
+  assert.equal(assessInputs[1].previousType, requested[0])
+
+  session.destroy()
+})
+
+test('session: smart preset type skips the first assess and retries via assessor', async () => {
+  const requested = []
+  const assessInputs = []
+  const provider = {
+    challenge: async ({ type }) => {
+      requested.push(type)
+      return { type, challengeId: `c-${requested.length}`, expiresIn: 120 }
+    },
+    answer: async () => ({ verification: 'v' }),
+  }
+  const { session } = makeSession({
+    provider,
+    assessor: async (input) => {
+      assessInputs.push(input)
+      return { action: 'challenge' }
+    },
+  })
+
+  await session.refresh('rotate')
+  assert.deepEqual(requested, ['rotate'])
+  assert.equal(assessInputs.length, 0)
+
+  await session.refresh()
+  assert.equal(assessInputs.length, 1)
+  assert.equal(assessInputs[0].previousType, 'rotate')
+
   session.destroy()
 })
 
