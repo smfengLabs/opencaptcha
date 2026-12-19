@@ -17,16 +17,19 @@ function applyAttributes(
 ): void {
   for (const [name, value] of Object.entries(attributes)) {
     if (value === false || value === null || value === undefined) {
-      element.removeAttribute(name)
+      if (element.hasAttribute(name)) element.removeAttribute(name)
       continue
     }
-    element.setAttribute(name, value === true ? '' : String(value))
+    const next = value === true ? '' : String(value)
+    if (element.getAttribute(name) !== next) element.setAttribute(name, next)
   }
 }
 
 function applyProperties(element: HTMLElement, properties: Record<string, unknown> = {}): void {
   const target = element as unknown as Record<string, unknown>
-  for (const [name, value] of Object.entries(properties)) target[name] = value
+  for (const [name, value] of Object.entries(properties)) {
+    if (target[name] !== value) target[name] = value
+  }
 }
 
 /**

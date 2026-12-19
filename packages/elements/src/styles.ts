@@ -249,6 +249,10 @@ button {
   line-height: 1.5;
 }
 
+.oc-retry[hidden] {
+  display: none;
+}
+
 .oc-retry {
   display: inline-flex;
   align-items: center;

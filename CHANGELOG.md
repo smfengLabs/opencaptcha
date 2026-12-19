@@ -2,6 +2,13 @@
 
 All notable changes to OpenCaptcha are documented here. The format follows a simplified Keep a Changelog and the project uses semantic versioning while in `0.x`.
 
+## [0.3.5] - 2026-12-19
+
+### Fixed
+
+- React bindings no longer re-apply unchanged attributes on every render, preventing a PoW refresh loop on React pages.
+- The element status retry button now respects the hidden state while loading.
+
 ## [0.3.4] - 2026-12-19
 
 ### Fixed

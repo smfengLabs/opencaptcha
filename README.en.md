@@ -88,7 +88,7 @@ See the [Vue 3 guide](https://oc.fastllm.cc/en/guide/vue).
 ### Plain HTML / JavaScript
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.4/dist/opencaptcha-elements.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.5/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="en-US"></oc-captcha>
 <oc-captcha-trigger></oc-captcha-trigger>

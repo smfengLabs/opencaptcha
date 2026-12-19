@@ -1,6 +1,6 @@
 {
   "name": "@opencaptcha/mock",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Development-only OpenCaptcha mock provider, smart assessor and gallery-backed challenges.",
   "license": "MIT",
   "repository": {
