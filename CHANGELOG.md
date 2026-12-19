@@ -2,6 +2,21 @@
 
 All notable changes to OpenCaptcha are documented here. The format follows a simplified Keep a Changelog and the project uses semantic versioning while in `0.x`.
 
+## [0.4.0] - 2026-12-19
+
+### Added
+
+- `OpenCaptchaTrigger` checkbox variant for classic "I'm not a robot" widgets.
+- `mode="invisible"` and programmatic `execute()` / `reset()` flows with smart fallback to a popup challenge.
+- React, Vue and Web Components handle methods `execute()` and `reset()`.
+- Documentation and README examples for button, checkbox, inline, popup and invisible integrations.
+
+### Changed
+
+- Unified display mode names to `inline` / `popup` across React, Vue and Elements; Vue `fixed` / `pop` remain legacy aliases.
+- Element popup close and refresh buttons now expose accessible labels.
+- Added the `captcha.cancelled` error code when an `execute()` flow is closed.
+
 ## [0.3.5] - 2026-12-19
 
 ### Fixed

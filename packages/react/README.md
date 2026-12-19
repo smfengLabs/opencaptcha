@@ -33,7 +33,20 @@ const assessor = createHttpAssessor({ baseURL: 'https://api.example.com' })
 <OpenCaptchaTrigger provider={provider} assessor={assessor} onSuccess={onSuccess} />
 ```
 
-## Popup and inline
+## Integration modes
+
+```tsx
+// Smart button + popup (default)
+<OpenCaptchaTrigger onSuccess={onSuccess} />
+
+// Classic checkbox widget
+<OpenCaptchaTrigger variant="checkbox" onSuccess={onSuccess} />
+
+// Inline challenge
+<OpenCaptcha mode="inline" type="smart" onSuccess={onSuccess} />
+```
+
+Controlled popup:
 
 ```tsx
 import { useRef } from 'react'
@@ -47,8 +60,17 @@ const captcha = useRef<OpenCaptchaHandle>(null)
 <OpenCaptcha ref={captcha} mode="popup" type="slide" onSuccess={onSuccess} />
 ```
 
+Invisible / programmatic mode:
+
 ```tsx
-<OpenCaptcha mode="inline" type="words" onSuccess={onSuccess} />
+const captcha = useRef<OpenCaptchaHandle>(null)
+
+async function submit() {
+  const { verification } = await captcha.current!.execute()
+  // Send verification to your login / register endpoint
+}
+
+;<OpenCaptcha ref={captcha} mode="invisible" />
 ```
 
 ## Props
@@ -56,7 +78,7 @@ const captcha = useRef<OpenCaptchaHandle>(null)
 | Prop                                            | Type                                                                                     | Default                  | Description                                     |
 | ----------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------ | ----------------------------------------------- |
 | `type`                                          | `'smart' \| 'slide' \| 'words' \| 'icon' \| 'sentence' \| 'rotate' \| 'concat' \| 'pow'` | `'smart'`                | Challenge type; `smart` lets the backend decide |
-| `mode`                                          | `'inline' \| 'popup'`                                                                    | `'inline'`               | Inline card or viewport popup                   |
+| `mode`                                          | `'inline' \| 'popup' \| 'invisible'`                                                     | `'inline'`               | Inline card, controlled popup or invisible mode |
 | `width`                                         | `number`                                                                                 | `360`                    | Board width in CSS pixels                       |
 | `height`                                        | `number`                                                                                 | `300`                    | Board height, ignored with `square`             |
 | `barHeight`                                     | `number`                                                                                 | `48`                     | Slider / hint bar height                        |
@@ -70,7 +92,7 @@ const captcha = useRef<OpenCaptchaHandle>(null)
 | `className` / `style`                           | React style props                                                                        | —                        | Host element styling                            |
 | `onSuccess` / `onError` / `onReady` / `onClose` | callbacks                                                                                | —                        | Lifecycle callbacks                             |
 
-`ref` exposes `show()`, `close()`, `refresh()` and `element()`.
+`ref` exposes `show()`, `execute()`, `close()`, `refresh()`, `reset()` and `element()`. `OpenCaptchaTrigger` accepts `variant: 'button' | 'checkbox'`.
 
 ## Notes
 

@@ -14,6 +14,7 @@ import {
   type CaptchaSession,
   type CaptchaSessionPhase,
   type CaptchaStatus,
+  type CaptchaSuccessPayload,
   type CaptchaType,
 } from '@opencaptcha/core'
 import { h } from './dom.js'
@@ -55,6 +56,7 @@ export class OpenCaptchaElement extends HTMLElement {
   private rendererChallengeId = ''
   private creatingRenderer = false
   private visible = false
+  private modalOpen = false
   private readonly popoverSupported: boolean
   private previouslyFocused: HTMLElement | null = null
 
@@ -142,7 +144,7 @@ export class OpenCaptchaElement extends HTMLElement {
   }
 
   private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
-    if (this.uiMode !== 'popup' || !this.visible) return
+    if (!this.isModalOpen()) return
     if (event.key === 'Escape') {
       event.preventDefault()
       this.close()
@@ -238,8 +240,23 @@ export class OpenCaptchaElement extends HTMLElement {
     target.focus({ preventScroll: true })
   }
 
+  execute(): Promise<CaptchaSuccessPayload> {
+    this.ensureSession()
+    if (this.uiMode === 'popup') {
+      this.previouslyFocused =
+        this.previouslyFocused ??
+        (document.activeElement instanceof HTMLElement ? document.activeElement : null)
+      this.visible = true
+      this.render()
+    }
+    if (!this.session) {
+      return Promise.reject(new Error('Captcha session is unavailable'))
+    }
+    return this.session.execute()
+  }
+
   close(): void {
-    if (this.uiMode !== 'popup') return
+    if (this.uiMode === 'inline') return
     this.session?.close()
   }
 
@@ -247,8 +264,23 @@ export class OpenCaptchaElement extends HTMLElement {
     void this.session?.refresh()
   }
 
-  private get uiMode(): 'inline' | 'popup' {
-    return this.getAttribute('mode') === 'popup' ? 'popup' : 'inline'
+  reset(): void {
+    if (this.uiMode === 'invisible') this.session?.close()
+    else void this.session?.refresh()
+  }
+
+  private get uiMode(): 'inline' | 'popup' | 'invisible' {
+    const mode = this.getAttribute('mode')
+    if (mode === 'popup') return 'popup'
+    if (mode === 'invisible') return 'invisible'
+    return 'inline'
+  }
+
+  private isModalOpen(): boolean {
+    if (this.uiMode === 'inline') return false
+    if (this.uiMode === 'popup') return this.visible
+    const state = this.session?.getState()
+    return Boolean(state?.challenge) && state?.phase !== 'closed'
   }
 
   private get captchaType(): CaptchaMode {
@@ -292,7 +324,7 @@ export class OpenCaptchaElement extends HTMLElement {
       getMode: () => this.captchaType,
       clientId: readCaptchaClientId(),
       t: (key, params) => this.t(key, params),
-      autoCloseMs: () => (this.uiMode === 'popup' ? 900 : 0),
+      autoCloseMs: () => (this.uiMode === 'inline' ? 0 : 900),
       retryDelayMs: 1000,
     })
     this.session = session
@@ -343,20 +375,20 @@ export class OpenCaptchaElement extends HTMLElement {
   }
 
   private syncMode(): void {
-    const popup = this.uiMode === 'popup'
-    this.card.classList.toggle('is-popup', popup)
-    this.card.classList.toggle('is-inline', !popup)
-    this.overlay.classList.toggle('is-inline', !popup)
+    const modal = this.uiMode !== 'inline'
+    this.card.classList.toggle('is-popup', modal)
+    this.card.classList.toggle('is-inline', !modal)
+    this.overlay.classList.toggle('is-inline', !modal)
     this.header.hidden = false
-    this.closeBtn.hidden = !popup
-    if (popup) {
+    this.closeBtn.hidden = !modal
+    if (modal) {
       this.card.setAttribute('role', 'dialog')
       this.card.setAttribute('aria-modal', 'true')
     } else {
       this.card.removeAttribute('role')
       this.card.removeAttribute('aria-modal')
     }
-    if (popup && this.popoverSupported) this.overlay.setAttribute('popover', 'manual')
+    if (modal && this.popoverSupported) this.overlay.setAttribute('popover', 'manual')
     else {
       this.safeHidePopover()
       this.overlay.removeAttribute('popover')
@@ -365,13 +397,16 @@ export class OpenCaptchaElement extends HTMLElement {
   }
 
   private applyVisibility(): void {
-    const popup = this.uiMode === 'popup'
-    const open = popup ? this.visible : true
+    const modal = this.uiMode !== 'inline'
+    const open = modal ? this.isModalOpen() : true
     const wasHidden = this.overlay.hidden
     this.overlay.hidden = !open
-    if (!popup || !this.popoverSupported) {
-      if (!popup) this.safeHidePopover()
-      if (popup && !open && !wasHidden) this.restoreFocus()
+    if (!modal) {
+      this.safeHidePopover()
+      return
+    }
+    if (!this.popoverSupported) {
+      if (!open && !wasHidden) this.restoreFocus()
       return
     }
     if (open) this.safeShowPopover()
@@ -418,9 +453,20 @@ export class OpenCaptchaElement extends HTMLElement {
     if (!session) return
 
     const state = session.getState()
-    const popup = this.uiMode === 'popup'
+    const modal = this.uiMode !== 'inline'
+    const wasModalOpen = this.modalOpen
+    const isOpen = modal && this.isModalOpen()
+    this.modalOpen = isOpen
     this.applyVisibility()
-    this.closeBtn.hidden = !popup
+    this.closeBtn.hidden = !modal
+    if (isOpen && !wasModalOpen) {
+      if (!this.previouslyFocused) {
+        this.previouslyFocused =
+          document.activeElement instanceof HTMLElement ? document.activeElement : null
+      }
+      const target = this.closeBtn.hidden ? this.card : this.closeBtn
+      target.focus({ preventScroll: true })
+    }
 
     this.board.style.width = `${this.boardWidth}px`
     this.board.style.height = `${this.displayHeight + this.barHeight}px`
@@ -434,7 +480,7 @@ export class OpenCaptchaElement extends HTMLElement {
       (showStatus
         ? this.t('captcha.smartTitle')
         : this.t(descriptor?.titleKey ?? 'captcha.slideTitle'))
-    if (popup) this.card.setAttribute('aria-label', this.titleEl.textContent)
+    if (modal) this.card.setAttribute('aria-label', this.titleEl.textContent)
 
     this.renderStatus(state.phase, state.error, showStatus)
 
@@ -446,6 +492,8 @@ export class OpenCaptchaElement extends HTMLElement {
         state.phase === 'success' ? 'success' : state.phase === 'fail' ? 'fail' : 'checking'
     }
 
+    this.refreshBtn.setAttribute('aria-label', this.t('captcha.refresh'))
+    this.closeBtn.setAttribute('aria-label', this.t('common.close'))
     this.refreshBtn.hidden = !(
       challenge &&
       state.boardReady &&

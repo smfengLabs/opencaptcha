@@ -30,8 +30,16 @@ const props = withDefaults(
     locale?: CaptchaLocale
     /** Explicit i18n instance. Takes precedence over `locale`. */
     i18n?: CaptchaI18n
+    /** Visual variant of the trigger. */
+    variant?: 'button' | 'checkbox'
   }>(),
-  { provider: undefined, assessor: undefined, locale: undefined, i18n: undefined },
+  {
+    provider: undefined,
+    assessor: undefined,
+    locale: undefined,
+    i18n: undefined,
+    variant: 'button',
+  },
 )
 
 const emit = defineEmits<{
@@ -127,26 +135,47 @@ onBeforeUnmount(() => {
 <template>
   <button
     type="button"
-    class="oc-root relative flex h-12 w-full max-w-72 items-center justify-center gap-2 overflow-hidden rounded-[var(--radius)] border bg-card px-4 text-sm font-medium shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-wait"
-    :class="
+    class="oc-root relative flex w-full items-center overflow-hidden rounded-[var(--radius)] border bg-card px-4 text-sm font-medium shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-wait"
+    :class="[
+      variant === 'checkbox'
+        ? 'h-[65px] max-w-[300px] justify-start gap-3 rounded-[4px] text-left'
+        : 'h-12 max-w-72 justify-center gap-2',
       phase === 'success'
         ? 'border-emerald-500/60 text-emerald-700 dark:text-emerald-300'
-        : 'border-border/70 text-foreground hover:border-primary/50'
-    "
+        : 'border-border/70 text-foreground hover:border-primary/50',
+    ]"
+    :role="variant === 'checkbox' ? 'checkbox' : undefined"
+    :aria-checked="variant === 'checkbox' ? phase === 'success' : undefined"
     :disabled="phase !== 'idle'"
     @click="run"
   >
-    <IconLoader2 v-if="phase === 'checking'" class="size-4 shrink-0 animate-spin text-primary" />
-    <IconCheck v-else-if="phase === 'success'" class="size-4 shrink-0" />
-    <IconShieldCheck v-else class="size-4 shrink-0" />
+    <span
+      v-if="variant === 'checkbox'"
+      class="flex size-6 shrink-0 items-center justify-center rounded border-2"
+      :class="
+        phase === 'success'
+          ? 'border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+          : 'border-border'
+      "
+    >
+      <IconLoader2 v-if="phase === 'checking'" class="size-4 animate-spin text-primary" />
+      <IconCheck v-else-if="phase === 'success'" class="size-4" />
+    </span>
+    <template v-else>
+      <IconLoader2 v-if="phase === 'checking'" class="size-4 shrink-0 animate-spin text-primary" />
+      <IconCheck v-else-if="phase === 'success'" class="size-4 shrink-0" />
+      <IconShieldCheck v-else class="size-4 shrink-0" />
+    </template>
 
-    <span class="truncate text-center">
+    <span class="truncate" :class="variant === 'checkbox' ? 'text-left' : 'text-center'">
       {{
         phase === 'checking'
           ? t('captcha.assessing')
           : phase === 'success'
             ? t('captcha.success')
-            : t('captcha.trigger')
+            : variant === 'checkbox'
+              ? t('captcha.checkboxLabel')
+              : t('captcha.trigger')
       }}
     </span>
 

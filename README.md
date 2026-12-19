@@ -13,9 +13,10 @@
 - **智能验证**：由你的后端决定直接放行，还是发起一次挑战。
 - **七种验证方式**：滑动拼图、文字点选、图标点选、语序点选、旋转校准、滑动还原与自动校验。
 - **多框架支持**：React 18/19 开箱即用，Vue 3 与原生 HTML 可直接接入。
+- **多种接入方式**：智能按钮、经典复选框、内嵌卡片、受控弹窗与无感 `execute()` 编程式接入。
 - **完全自托管**：不依赖第三方验证码服务，题面、答案与验证票据都由你的后端掌握。
 - **可定制外观与文案**：支持亮色 / 暗色主题、自定义品牌色与多语言。
-- **轻量**：React 组件约 19.0 kB gzip，Vue 3 约 15.7 kB，原生 HTML 约 17.8 kB（不含框架本身）。
+- **轻量**：React 组件约 19.6 kB gzip，Vue 3 约 16.1 kB，原生 HTML 约 18.4 kB（不含框架本身）。
 - **MIT 许可**：代码开源，素材包单独说明授权。
 
 ## 效果展示
@@ -116,7 +117,7 @@ function onSuccess(payload: CaptchaSuccessPayload) {
 ### 原生 HTML / JavaScript
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.5/dist/opencaptcha-elements.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.4.0/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="zh-CN"></oc-captcha>
 <oc-captcha-trigger></oc-captcha-trigger>

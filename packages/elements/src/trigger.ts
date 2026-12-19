@@ -21,7 +21,7 @@ type TriggerPhase = 'idle' | 'checking' | 'success'
 
 export class OpenCaptchaTriggerElement extends HTMLElement {
   static get observedAttributes(): string[] {
-    return ['locale', 'width', 'height', 'bar-height', 'square']
+    return ['locale', 'width', 'height', 'bar-height', 'square', 'variant']
   }
 
   private readonly shadow: ShadowRoot
@@ -47,7 +47,7 @@ export class OpenCaptchaTriggerElement extends HTMLElement {
 
     this.button = h('button', 'oc-trigger-btn')
     this.button.type = 'button'
-    this.iconSlot = h('span')
+    this.iconSlot = h('span', 'oc-trigger-icon')
     this.button.append(this.iconSlot, h('span', 'oc-trigger-label'))
     this.label = this.button.lastElementChild as HTMLElement
 
@@ -80,6 +80,10 @@ export class OpenCaptchaTriggerElement extends HTMLElement {
   attributeChangedCallback(name: string): void {
     if (name === 'locale') {
       this.syncI18n()
+      return
+    }
+    if (name === 'variant') {
+      this.setPhase(this.phase)
       return
     }
     this.applyPopupAttributes()
@@ -151,8 +155,16 @@ export class OpenCaptchaTriggerElement extends HTMLElement {
 
   private setPhase(phase: TriggerPhase): void {
     this.phase = phase
+    const checkbox = this.getAttribute('variant') === 'checkbox'
     this.button.dataset.phase = phase
     this.button.disabled = phase !== 'idle'
+    if (checkbox) {
+      this.button.setAttribute('role', 'checkbox')
+      this.button.setAttribute('aria-checked', phase === 'success' ? 'true' : 'false')
+    } else {
+      this.button.removeAttribute('role')
+      this.button.removeAttribute('aria-checked')
+    }
     this.iconSlot.replaceChildren()
 
     if (phase === 'checking') {
@@ -168,7 +180,9 @@ export class OpenCaptchaTriggerElement extends HTMLElement {
         ? this.t('captcha.assessing')
         : phase === 'success'
           ? this.t('captcha.success')
-          : this.t('captcha.trigger')
+          : checkbox
+            ? this.t('captcha.checkboxLabel')
+            : this.t('captcha.trigger')
   }
 
   private clearReset(): void {

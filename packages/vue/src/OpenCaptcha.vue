@@ -30,7 +30,8 @@ import { useCaptchaSessionState } from './session'
 const props = withDefaults(
   defineProps<{
     captchaType?: CaptchaMode
-    mode?: 'pop' | 'fixed'
+    /** `inline`, `popup` or `invisible`. Legacy `fixed` / `pop` are aliases. */
+    mode?: 'inline' | 'popup' | 'invisible' | 'fixed' | 'pop'
     width?: number
     height?: number
     barHeight?: number
@@ -48,7 +49,7 @@ const props = withDefaults(
   }>(),
   {
     captchaType: 'smart',
-    mode: 'pop',
+    mode: 'popup',
     width: 360,
     height: 300,
     barHeight: 48,
@@ -97,8 +98,13 @@ const handleSize = computed(() => props.barHeight)
 const cardHeight = computed(() => displayHeight.value + handleSize.value)
 const boardWidth = computed(() => Math.max(1, displayWidth.value - CARD_BORDER))
 
+const normalizedMode = computed<'inline' | 'popup' | 'invisible'>(() => {
+  if (props.mode === 'inline' || props.mode === 'fixed') return 'inline'
+  if (props.mode === 'invisible') return 'invisible'
+  return 'popup'
+})
 const clientId = readCaptchaClientId()
-const visible = ref(props.mode === 'fixed')
+const visible = ref(normalizedMode.value === 'inline')
 const dialogRef = ref<HTMLElement | null>(null)
 const closeBtnRef = ref<HTMLButtonElement | null>(null)
 let previouslyFocused: HTMLElement | null = null
@@ -113,8 +119,16 @@ function focusableInDialog(): HTMLElement[] {
   )
 }
 
+function isModalOpen(): boolean {
+  if (normalizedMode.value === 'popup') return visible.value
+  if (normalizedMode.value === 'invisible') {
+    return Boolean(state.value.challenge) && state.value.phase !== 'closed'
+  }
+  return false
+}
+
 function onKeydown(event: KeyboardEvent): void {
-  if (props.mode !== 'pop' || !visible.value) return
+  if (!isModalOpen()) return
   if (event.key === 'Escape') {
     event.preventDefault()
     close()
@@ -144,7 +158,7 @@ const session = createCaptchaSession({
   getMode: () => props.captchaType,
   clientId,
   t: (key, params) => t(key, params),
-  autoCloseMs: () => (props.mode === 'pop' ? 900 : 0),
+  autoCloseMs: () => (normalizedMode.value === 'inline' ? 0 : 900),
   retryDelayMs: 1000,
 })
 const state = useCaptchaSessionState(session)
@@ -181,13 +195,22 @@ watch(challenge, (value) => {
 })
 
 function show(initialType?: CaptchaType): void {
-  if (props.mode !== 'pop') return
+  if (normalizedMode.value !== 'popup') return
   visible.value = true
   void session.refresh(initialType)
 }
 
+function execute(): Promise<CaptchaSuccessPayload> {
+  if (normalizedMode.value === 'popup' && !visible.value) {
+    previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null
+    visible.value = true
+  }
+  return session.execute()
+}
+
 function close(): void {
-  if (props.mode !== 'pop') return
+  if (normalizedMode.value === 'inline') return
   session.close()
 }
 
@@ -195,31 +218,39 @@ function refresh(): void {
   void session.refresh()
 }
 
+function reset(): void {
+  if (normalizedMode.value === 'invisible') session.close()
+  else refresh()
+}
+
+const modalOpen = computed(() => isModalOpen())
+
 const offSuccess = session.on('success', (payload) => emit('success', payload))
 const offError = session.on('error', (payload) => emit('error', payload))
 const offReady = session.on('ready', () => emit('ready'))
 const offClose = session.on('close', () => {
-  if (props.mode === 'pop') visible.value = false
+  if (normalizedMode.value === 'popup') visible.value = false
   emit('close')
 })
 
 watch(
   () => [props.provider, props.assessor, props.captchaType] as const,
   () => {
-    if (props.mode === 'fixed' || visible.value) void session.refresh()
+    if (normalizedMode.value === 'inline' || visible.value) void session.refresh()
   },
 )
 
 onMounted(() => {
-  if (props.mode === 'pop') document.addEventListener('keydown', onKeydown)
-  if (props.mode === 'fixed') void session.refresh()
+  if (normalizedMode.value !== 'inline') document.addEventListener('keydown', onKeydown)
+  if (normalizedMode.value === 'inline') void session.refresh()
 })
 
-watch(visible, async (isVisible) => {
-  if (props.mode !== 'pop') return
-  if (isVisible) {
+watch(modalOpen, async (isOpen) => {
+  if (normalizedMode.value === 'inline') return
+  if (isOpen) {
     previouslyFocused =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null
+      previouslyFocused ??
+      (document.activeElement instanceof HTMLElement ? document.activeElement : null)
     await nextTick()
     ;(closeBtnRef.value ?? dialogRef.value)?.focus()
   } else {
@@ -238,17 +269,17 @@ onBeforeUnmount(() => {
   localI18n.value?.dispose()
 })
 
-defineExpose({ show, close, refresh })
+defineExpose({ show, close, refresh, execute, reset })
 </script>
 
 <template>
-  <Teleport to="body" :disabled="props.mode !== 'pop'">
+  <Teleport to="body" :disabled="normalizedMode === 'inline'">
     <Transition name="oc-pop">
       <div
-        v-if="props.mode === 'fixed' || visible"
+        v-if="normalizedMode === 'inline' || modalOpen"
         class="oc-root"
         :class="
-          props.mode === 'pop'
+          normalizedMode !== 'inline'
             ? 'fixed inset-0 z-[80] flex items-center justify-center bg-black/45 p-4'
             : 'w-fit max-w-full'
         "
@@ -257,14 +288,14 @@ defineExpose({ show, close, refresh })
           ref="dialogRef"
           tabindex="-1"
           :class="[
-            props.mode === 'pop'
+            normalizedMode !== 'inline'
               ? 'w-auto max-w-[calc(100vw-1.5rem)] rounded-[calc(var(--radius)+8px)] border border-border/60 bg-card p-5 text-card-foreground shadow-[0_24px_70px_-24px_rgba(15,23,42,0.45)] focus:outline-none'
               : '',
             { 'oc-shake': status === 'fail' },
           ]"
-          :role="props.mode === 'pop' ? 'dialog' : undefined"
-          :aria-modal="props.mode === 'pop' ? 'true' : undefined"
-          :aria-label="props.mode === 'pop' ? titleText : undefined"
+          :role="normalizedMode !== 'inline' ? 'dialog' : undefined"
+          :aria-modal="normalizedMode !== 'inline' ? 'true' : undefined"
+          :aria-label="normalizedMode !== 'inline' ? titleText : undefined"
         >
           <div class="select-none" :style="{ width: `${displayWidth}px` }">
             <div class="mb-3 flex items-center justify-between gap-3">
@@ -284,7 +315,7 @@ defineExpose({ show, close, refresh })
                   <IconRefreshCw class="size-4" :class="loading && 'animate-spin'" />
                 </button>
                 <button
-                  v-if="props.mode === 'pop'"
+                  v-if="normalizedMode !== 'inline'"
                   ref="closeBtnRef"
                   type="button"
                   class="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

@@ -1055,12 +1055,57 @@ export const triggerStyles = `
   color: #6ee7b7;
 }
 
+.oc-trigger-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+:host([variant='checkbox']) {
+  max-width: 300px;
+}
+
+:host([variant='checkbox']) .oc-trigger-btn {
+  justify-content: flex-start;
+  height: 65px;
+  padding: 0 16px;
+  gap: 12px;
+  border-radius: 4px;
+  text-align: left;
+}
+
+:host([variant='checkbox']) .oc-trigger-icon {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--oc-border, #e2e8f0);
+  border-radius: 4px;
+  background: var(--oc-background, #ffffff);
+}
+
+:host([variant='checkbox']) .oc-trigger-btn[data-phase='idle'] .oc-trigger-icon svg {
+  opacity: 0;
+}
+
+:host([variant='checkbox']) .oc-trigger-btn[data-phase='success'] .oc-trigger-icon {
+  border-color: rgba(5, 150, 105, 0.6);
+  background: rgba(5, 150, 105, 0.1);
+}
+
+:host([variant='checkbox']) .oc-trigger-btn[data-phase='success'] .oc-trigger-icon svg {
+  color: #059669;
+}
+
 .oc-trigger-label {
   min-width: 0;
   overflow: hidden;
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+:host([variant='checkbox']) .oc-trigger-label {
+  text-align: left;
 }
 
 .oc-trigger-spinner {

@@ -10,8 +10,11 @@ import type {
 /** Challenge type accepted by the element, including the smart entry point. */
 export type CaptchaChallengeType = CaptchaMode
 
-/** Inline card or viewport popup. */
-export type CaptchaDisplayMode = 'inline' | 'popup'
+/** Inline card, controlled popup or invisible programmatic mode. */
+export type CaptchaDisplayMode = 'inline' | 'popup' | 'invisible'
+
+/** Trigger visual variant. */
+export type CaptchaTriggerVariant = 'button' | 'checkbox'
 
 export interface CaptchaErrorPayload {
   message: string
@@ -20,10 +23,14 @@ export interface CaptchaErrorPayload {
 export interface OpenCaptchaHandle {
   /** Open the challenge when `mode` is `popup`. */
   show(): void
+  /** Run smart assessment and resolve with a verification payload; opens the challenge if needed. */
+  execute(): Promise<CaptchaSuccessPayload>
   /** Close the popup and abort the current challenge. */
   close(): void
   /** Request a fresh challenge. */
   refresh(): void
+  /** Reset the current verification state. */
+  reset(): void
   /** Underlying custom element, useful for advanced integrations. */
   element(): HTMLElement | null
 }
@@ -70,6 +77,8 @@ export interface OpenCaptchaProps extends OpenCaptchaBaseProps {
 }
 
 export interface OpenCaptchaTriggerProps extends OpenCaptchaBaseProps {
+  /** Visual style of the trigger. Defaults to `button`. */
+  variant?: CaptchaTriggerVariant
   onSuccess?: (payload: CaptchaSuccessPayload) => void
   onError?: (payload: CaptchaErrorPayload) => void
 }

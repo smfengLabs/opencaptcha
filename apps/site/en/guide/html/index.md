@@ -33,7 +33,7 @@ import '@opencaptcha/elements'
 If your page has no Vite / Webpack, load the browser bundle directly. It registers both tags and exposes the core helpers on `window.OpenCaptcha`.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.5/dist/opencaptcha-elements.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.4.0/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="en-US"></oc-captcha>
 ```
@@ -54,7 +54,7 @@ Full example: custom backend URL, popup challenge and result handling.
   <body>
     <button id="login" type="button">Sign in</button>
 
-    <script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.5/dist/opencaptcha-elements.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.4.0/dist/opencaptcha-elements.min.js"></script>
     <script>
       const provider = OpenCaptcha.createHttpProvider({
         baseURL: 'https://api.example.com',
@@ -86,7 +86,7 @@ Notes:
 
 - If the backend is on the same origin you can omit `provider`; it defaults to same-origin `/captcha/*`.
 - `mode="popup"` needs an explicit `show()`; inline cards need no extra call.
-- Pin the CDN version. If `cdn.jsdelivr.net` is slow on your network, use `https://fastly.jsdelivr.net/npm/@opencaptcha/elements@0.3.5/dist/opencaptcha-elements.min.js`, `https://unpkg.com/@opencaptcha/elements@0.3.5/dist/opencaptcha-elements.min.js`, or the official mirror `https://oc.fastllm.cc/cdn/opencaptcha-elements.min.js` (tracks the current site version).
+- Pin the CDN version. If `cdn.jsdelivr.net` is slow on your network, use `https://fastly.jsdelivr.net/npm/@opencaptcha/elements@0.4.0/dist/opencaptcha-elements.min.js`, `https://unpkg.com/@opencaptcha/elements@0.4.0/dist/opencaptcha-elements.min.js`, or the official mirror `https://oc.fastllm.cc/cdn/opencaptcha-elements.min.js` (tracks the current site version).
 - This path loads only the custom elements, no Vue or React.
 
 ### SRI (optional)
@@ -99,7 +99,7 @@ cat node_modules/@opencaptcha/elements/dist/opencaptcha-elements.min.js.integrit
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.5/dist/opencaptcha-elements.min.js"
+  src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.4.0/dist/opencaptcha-elements.min.js"
   integrity="sha384-…"
   crossorigin="anonymous"
 ></script>
@@ -134,12 +134,31 @@ trigger.addEventListener('success', (event) => {
 })
 ```
 
+Classic checkbox style:
+
+```html
+<oc-captcha-trigger variant="checkbox"></oc-captcha-trigger>
+```
+
+## Invisible mode
+
+`mode="invisible"` renders no UI. Call `execute()` before submitting; low-risk visitors get a token directly and risky visitors see a popup challenge automatically:
+
+```html
+<oc-captcha mode="invisible" type="smart"></oc-captcha>
+```
+
+```ts
+const captcha = document.querySelector('oc-captcha[mode="invisible"]')
+const { verification } = await captcha.execute()
+```
+
 ## Attributes
 
 | Attribute    | Values                                                                          | Default                  |
 | ------------ | ------------------------------------------------------------------------------- | ------------------------ |
 | `type`       | `smart` / `slide` / `words` / `icon` / `sentence` / `rotate` / `concat` / `pow` | `smart`                  |
-| `mode`       | `inline` / `popup`                                                              | `inline`                 |
+| `mode`       | `inline` / `popup` / `invisible`                                                | `inline`                 |
 | `width`      | number                                                                          | `360`                    |
 | `height`     | number                                                                          | `300`                    |
 | `bar-height` | number                                                                          | `48`                     |
@@ -147,6 +166,8 @@ trigger.addEventListener('success', (event) => {
 | `title`      | string                                                                          | `''`                     |
 | `locale`     | `zh-CN` / `zh-TW` / `en-US` or a registered locale                              | global default           |
 | `theme`      | `dark`                                                                          | follows `.dark` ancestor |
+
+`<oc-captcha-trigger>` also supports `variant`: `button` (default) or `checkbox`, plus `width`, `height`, `bar-height`, `square` and `locale`.
 
 ## Properties
 
@@ -168,7 +189,7 @@ captcha.addEventListener('success', (event) => {
 })
 ```
 
-Methods: `show()`, `close()`, `refresh()`.
+Methods: `show()`, `execute()`, `close()`, `refresh()`, `reset()`.
 
 ## Angular / Svelte / Solid
 

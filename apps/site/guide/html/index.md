@@ -33,7 +33,7 @@ import '@opencaptcha/elements'
 如果页面没有 Vite / Webpack，直接引入浏览器构建产物。它会自动注册两个标签，并把 core 工具挂到 `window.OpenCaptcha`。
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.5/dist/opencaptcha-elements.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.4.0/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="zh-CN"></oc-captcha>
 ```
@@ -54,7 +54,7 @@ import '@opencaptcha/elements'
   <body>
     <button id="login" type="button">登录</button>
 
-    <script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.5/dist/opencaptcha-elements.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.4.0/dist/opencaptcha-elements.min.js"></script>
     <script>
       const provider = OpenCaptcha.createHttpProvider({
         baseURL: 'https://api.example.com',
@@ -86,7 +86,7 @@ import '@opencaptcha/elements'
 
 - 后端与页面同域时可以省略 `provider`，默认请求同源 `/captcha/*`。
 - `mode="popup"` 需要自己调用 `show()`；内嵌卡片直接写标签即可，不需要这一步。
-- CDN 地址请固定版本号。如果当前网络访问 `cdn.jsdelivr.net` 较慢，可以改用 `https://fastly.jsdelivr.net/npm/@opencaptcha/elements@0.3.5/dist/opencaptcha-elements.min.js`、`https://unpkg.com/@opencaptcha/elements@0.3.5/dist/opencaptcha-elements.min.js`，或官方镜像 `https://oc.fastllm.cc/cdn/opencaptcha-elements.min.js`（跟随站点版本更新）。
+- CDN 地址请固定版本号。如果当前网络访问 `cdn.jsdelivr.net` 较慢，可以改用 `https://fastly.jsdelivr.net/npm/@opencaptcha/elements@0.4.0/dist/opencaptcha-elements.min.js`、`https://unpkg.com/@opencaptcha/elements@0.4.0/dist/opencaptcha-elements.min.js`，或官方镜像 `https://oc.fastllm.cc/cdn/opencaptcha-elements.min.js`（跟随站点版本更新）。
 - 这条路径只加载自定义元素，不包含 Vue / React。
 
 ### SRI（可选）
@@ -99,7 +99,7 @@ cat node_modules/@opencaptcha/elements/dist/opencaptcha-elements.min.js.integrit
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.5/dist/opencaptcha-elements.min.js"
+  src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.4.0/dist/opencaptcha-elements.min.js"
   integrity="sha384-…"
   crossorigin="anonymous"
 ></script>
@@ -134,12 +134,31 @@ trigger.addEventListener('success', (event) => {
 })
 ```
 
+经典复选框样式：
+
+```html
+<oc-captcha-trigger variant="checkbox"></oc-captcha-trigger>
+```
+
+## 无感模式
+
+`mode="invisible"` 不显示任何 UI，提交前调用 `execute()`，低风险直接返回凭证，高风险时自动弹出挑战：
+
+```html
+<oc-captcha mode="invisible" type="smart"></oc-captcha>
+```
+
+```ts
+const captcha = document.querySelector('oc-captcha[mode="invisible"]')
+const { verification } = await captcha.execute()
+```
+
 ## 属性
 
 | 属性         | 值                                                                              | 默认              |
 | ------------ | ------------------------------------------------------------------------------- | ----------------- |
 | `type`       | `smart` / `slide` / `words` / `icon` / `sentence` / `rotate` / `concat` / `pow` | `smart`           |
-| `mode`       | `inline` / `popup`                                                              | `inline`          |
+| `mode`       | `inline` / `popup` / `invisible`                                                | `inline`          |
 | `width`      | number                                                                          | `360`             |
 | `height`     | number                                                                          | `300`             |
 | `bar-height` | number                                                                          | `48`              |
@@ -147,6 +166,8 @@ trigger.addEventListener('success', (event) => {
 | `title`      | string                                                                          | `''`              |
 | `locale`     | `zh-CN` / `zh-TW` / `en-US` 或注册过的语言                                      | 全局默认          |
 | `theme`      | `dark`                                                                          | 跟随 `.dark` 祖先 |
+
+`<oc-captcha-trigger>` 额外支持 `variant`：`button`（默认）或 `checkbox`，以及 `width`、`height`、`bar-height`、`square`、`locale`。
 
 ## 属性（JS）
 
@@ -168,7 +189,7 @@ captcha.addEventListener('success', (event) => {
 })
 ```
 
-方法：`show()`、`close()`、`refresh()`。
+方法：`show()`、`execute()`、`close()`、`refresh()`、`reset()`。
 
 ## 在 Angular / Svelte / Solid 中使用
 

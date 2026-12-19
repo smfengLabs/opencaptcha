@@ -42,17 +42,45 @@ function onSuccess(payload: CaptchaSuccessPayload) {
 
 点击按钮时会请求 `/captcha/assess`：返回 `pass` 就直接拿到 `verification`，返回 `challenge` 才打开弹窗。
 
-## 内嵌与弹窗
+需要经典复选框样式时使用 `variant="checkbox"`：
 
 ```vue
-<OpenCaptcha mode="fixed" captcha-type="words" @success="onSuccess" />
+<OpenCaptchaTrigger variant="checkbox" @success="onSuccess" />
+```
+
+## 内嵌、弹窗与无感
+
+```vue
+<OpenCaptcha mode="inline" captcha-type="words" @success="onSuccess" />
 ```
 
 ```vue
-<OpenCaptcha ref="captcha" mode="pop" captcha-type="slide" @success="onSuccess" />
+<OpenCaptcha ref="captcha" mode="popup" captcha-type="slide" @success="onSuccess" />
 ```
 
-暴露方法：`show()`、`close()`、`refresh()`。事件：`success`、`error`、`ready`、`close`。
+`mode="fixed"` / `mode="pop"` 仍作为旧版别名兼容。
+
+无感模式下页面不显示验证码，提交前调用 `execute()`，低风险直接返回凭证，高风险时自动弹出挑战：
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { OpenCaptcha, type CaptchaSuccessPayload } from '@opencaptcha/vue'
+
+const captcha = ref<InstanceType<typeof OpenCaptcha> | null>(null)
+
+async function submit() {
+  const payload: CaptchaSuccessPayload | undefined = await captcha.value?.execute()
+  // 交给登录 / 注册接口
+}
+</script>
+
+<template>
+  <OpenCaptcha ref="captcha" mode="invisible" />
+</template>
+```
+
+暴露方法：`show()`、`execute()`、`close()`、`refresh()`、`reset()`。事件：`success`、`error`、`ready`、`close`。
 
 ## 接入自己的后端
 

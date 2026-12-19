@@ -202,6 +202,7 @@ export const CAPTCHA_ERROR_CODES = {
   rateLimited: 'captcha.rate_limited',
   misconfigured: 'captcha.misconfigured',
   unavailable: 'captcha.unavailable',
+  cancelled: 'captcha.cancelled',
 } as const
 
 /** Resolves with the challenge, rejects with CaptchaError on failure. */

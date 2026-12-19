@@ -42,17 +42,45 @@ function onSuccess(payload: CaptchaSuccessPayload) {
 
 Clicking the button calls `/captcha/assess`. A `pass` response returns a `verification` immediately; a `challenge` response opens the popup.
 
-## Inline and popup
+Use the classic checkbox widget style with `variant="checkbox"`:
 
 ```vue
-<OpenCaptcha mode="fixed" captcha-type="words" @success="onSuccess" />
+<OpenCaptchaTrigger variant="checkbox" @success="onSuccess" />
+```
+
+## Inline, popup and invisible
+
+```vue
+<OpenCaptcha mode="inline" captcha-type="words" @success="onSuccess" />
 ```
 
 ```vue
-<OpenCaptcha ref="captcha" mode="pop" captcha-type="slide" @success="onSuccess" />
+<OpenCaptcha ref="captcha" mode="popup" captcha-type="slide" @success="onSuccess" />
 ```
 
-Exposed methods: `show()`, `close()`, `refresh()`. Events: `success`, `error`, `ready`, `close`.
+`mode="fixed"` and `mode="pop"` remain supported as legacy aliases.
+
+Invisible mode renders no UI. Call `execute()` before submitting; low-risk visitors get a token directly and risky visitors see a popup challenge automatically:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { OpenCaptcha, type CaptchaSuccessPayload } from '@opencaptcha/vue'
+
+const captcha = ref<InstanceType<typeof OpenCaptcha> | null>(null)
+
+async function submit() {
+  const payload: CaptchaSuccessPayload | undefined = await captcha.value?.execute()
+  // Send payload.verification to your login / register endpoint
+}
+</script>
+
+<template>
+  <OpenCaptcha ref="captcha" mode="invisible" />
+</template>
+```
+
+Exposed methods: `show()`, `execute()`, `close()`, `refresh()`, `reset()`. Events: `success`, `error`, `ready`, `close`.
 
 ## Custom backend
 

@@ -51,7 +51,13 @@ const assessor = createHttpAssessor({ baseURL: 'https://api.example.com' })
 <OpenCaptchaTrigger provider={provider} assessor={assessor} onSuccess={onSuccess} />
 ```
 
-## Inline and popup
+Use the classic checkbox widget style with `variant="checkbox"`:
+
+```tsx
+<OpenCaptchaTrigger variant="checkbox" onSuccess={onSuccess} />
+```
+
+## Inline, popup and invisible
 
 ```tsx
 import { useRef } from 'react'
@@ -85,7 +91,18 @@ export function PopupCaptcha() {
 }
 ```
 
-The ref exposes `show()`, `close()`, `refresh()` and `element()`.
+The ref exposes `show()`, `execute()`, `close()`, `refresh()`, `reset()` and `element()`.
+
+Invisible mode renders no UI; call `execute()` before submitting. Low-risk visitors get a token directly, while risky visitors see a popup challenge automatically:
+
+```tsx
+async function submit() {
+  const { verification } = await captcha.current!.execute()
+  // Send verification to your login / register endpoint
+}
+
+;<OpenCaptcha ref={captcha} mode="invisible" />
+```
 
 ## Props
 
@@ -110,13 +127,13 @@ The ref exposes `show()`, `close()`, `refresh()` and `element()`.
 | Prop        | Type                                                                                     | Default    | Notes                           |
 | ----------- | ---------------------------------------------------------------------------------------- | ---------- | ------------------------------- |
 | `type`      | `'smart' \| 'slide' \| 'words' \| 'icon' \| 'sentence' \| 'rotate' \| 'concat' \| 'pow'` | `'smart'`  | Challenge type                  |
-| `mode`      | `'inline' \| 'popup'`                                                                    | `'inline'` | Inline card or viewport popup   |
+| `mode`      | `'inline' \| 'popup' \| 'invisible'`                                                     | `'inline'` | Inline card, popup or invisible |
 | `onSuccess` | `(payload) => void`                                                                      | —          | `{ verification, trackPoints }` |
 | `onError`   | `(payload) => void`                                                                      | —          | `{ message }`                   |
 | `onReady`   | `() => void`                                                                             | —          | Challenge is ready              |
 | `onClose`   | `() => void`                                                                             | —          | Popup closed                    |
 
-`OpenCaptchaTrigger` adds `onSuccess` and `onError`.
+`OpenCaptchaTrigger` also supports `variant` (`'button' | 'checkbox'`), `onSuccess` and `onError`.
 
 ## SSR and Next.js
 

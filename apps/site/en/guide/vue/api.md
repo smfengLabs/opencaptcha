@@ -35,12 +35,13 @@ function onSuccess(payload: CaptchaSuccessPayload) {
 </template>
 ```
 
-| Prop       | Type              | Default        | Description                         |
-| ---------- | ----------------- | -------------- | ----------------------------------- |
-| `provider` | `CaptchaProvider` | HTTP provider  | Custom challenge / answer transport |
-| `assessor` | `CaptchaAssessor` | HTTP assessor  | Custom smart assessment             |
-| `locale`   | `string`          | global default | Per-instance locale                 |
-| `i18n`     | `CaptchaI18n`     | `undefined`    | Explicit i18n instance              |
+| Prop       | Type                     | Default        | Description                         |
+| ---------- | ------------------------ | -------------- | ----------------------------------- |
+| `variant`  | `'button' \| 'checkbox'` | `'button'`     | Button or checkbox trigger style    |
+| `provider` | `CaptchaProvider`        | HTTP provider  | Custom challenge / answer transport |
+| `assessor` | `CaptchaAssessor`        | HTTP assessor  | Custom smart assessment             |
+| `locale`   | `string`                 | global default | Per-instance locale                 |
+| `i18n`     | `CaptchaI18n`            | `undefined`    | Explicit i18n instance              |
 
 Events: `success`, `error`.
 
@@ -56,14 +57,14 @@ const captcha = ref<InstanceType<typeof OpenCaptcha> | null>(null)
 
 <template>
   <button type="button" @click="captcha?.show()">Verify</button>
-  <OpenCaptcha ref="captcha" mode="pop" captcha-type="slide" @success="onSuccess" />
+  <OpenCaptcha ref="captcha" mode="popup" captcha-type="slide" @success="onSuccess" />
 </template>
 ```
 
 | Prop          | Type                                                                                     | Default        | Description                                 |
 | ------------- | ---------------------------------------------------------------------------------------- | -------------- | ------------------------------------------- |
 | `captchaType` | `'smart' \| 'slide' \| 'words' \| 'icon' \| 'sentence' \| 'rotate' \| 'concat' \| 'pow'` | `'smart'`      | Challenge type or smart mode                |
-| `mode`        | `'pop' \| 'fixed'`                                                                       | `'pop'`        | Popup (Teleport) or inline card             |
+| `mode`        | `'inline' \| 'popup' \| 'invisible'`                                                     | `'popup'`      | Inline, popup or invisible mode             |
 | `width`       | `number`                                                                                 | `360`          | Image width                                 |
 | `height`      | `number`                                                                                 | `300`          | Image height; ignored when `square` is true |
 | `barHeight`   | `number`                                                                                 | `48`           | Slider / hint bar height                    |
@@ -76,7 +77,7 @@ const captcha = ref<InstanceType<typeof OpenCaptcha> | null>(null)
 
 Events: `success`, `error`, `ready`, `close`.
 
-Exposed methods: `show()`, `close()`, `refresh()`.
+Exposed methods: `show()`, `execute()`, `close()`, `refresh()`, `reset()`. `mode="fixed"` and `mode="pop"` remain supported as legacy aliases.
 
 ## Custom transport
 
@@ -115,8 +116,8 @@ Measured from the current build (gzip / Brotli):
 
 | Package                 | gzip    | Brotli  | Notes                                      |
 | ----------------------- | ------- | ------- | ------------------------------------------ |
-| `@opencaptcha/vue`      | 15.7 kB | 13.6 kB | JS + CSS                                   |
-| `@opencaptcha/react`    | 19.0 kB | 16.4 kB | Adapter + core + elements, excluding React |
-| `@opencaptcha/elements` | 17.8 kB | 15.4 kB | Browser bundle                             |
+| `@opencaptcha/vue`      | 16.1 kB | 14.0 kB | JS + CSS                                   |
+| `@opencaptcha/react`    | 19.6 kB | 17.0 kB | Adapter + core + elements, excluding React |
+| `@opencaptcha/elements` | 18.4 kB | 15.9 kB | Browser bundle                             |
 
 React and Vue runtimes are not included; sizes may vary slightly between releases.

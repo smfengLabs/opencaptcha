@@ -5,6 +5,7 @@ export type {
   CaptchaChallengeType,
   CaptchaDisplayMode,
   CaptchaErrorPayload,
+  CaptchaTriggerVariant,
   OpenCaptchaBaseProps,
   OpenCaptchaHandle,
   OpenCaptchaProps,

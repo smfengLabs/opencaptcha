@@ -51,7 +51,13 @@ const assessor = createHttpAssessor({ baseURL: 'https://api.example.com' })
 <OpenCaptchaTrigger provider={provider} assessor={assessor} onSuccess={onSuccess} />
 ```
 
-## 内嵌与弹窗
+需要经典复选框样式时使用 `variant="checkbox"`：
+
+```tsx
+<OpenCaptchaTrigger variant="checkbox" onSuccess={onSuccess} />
+```
+
+## 内嵌、弹窗与无感
 
 ```tsx
 import { useRef } from 'react'
@@ -85,7 +91,18 @@ export function PopupCaptcha() {
 }
 ```
 
-`ref` 暴露 `show()`、`close()`、`refresh()` 与 `element()`。
+`ref` 暴露 `show()`、`execute()`、`close()`、`refresh()`、`reset()` 与 `element()`。
+
+无感模式下页面不显示验证码，提交前调用 `execute()`，低风险直接返回凭证，高风险时自动弹出挑战：
+
+```tsx
+async function submit() {
+  const { verification } = await captcha.current!.execute()
+  // 把 verification 交给登录 / 注册接口
+}
+
+;<OpenCaptcha ref={captcha} mode="invisible" />
+```
 
 ## 属性
 
@@ -110,13 +127,13 @@ export function PopupCaptcha() {
 | 属性        | 类型                                                                                     | 默认       | 说明                            |
 | ----------- | ---------------------------------------------------------------------------------------- | ---------- | ------------------------------- |
 | `type`      | `'smart' \| 'slide' \| 'words' \| 'icon' \| 'sentence' \| 'rotate' \| 'concat' \| 'pow'` | `'smart'`  | 题型                            |
-| `mode`      | `'inline' \| 'popup'`                                                                    | `'inline'` | 内嵌卡片或视口弹窗              |
+| `mode`      | `'inline' \| 'popup' \| 'invisible'`                                                     | `'inline'` | 内嵌卡片、受控弹窗或无感模式    |
 | `onSuccess` | `(payload) => void`                                                                      | —          | `{ verification, trackPoints }` |
 | `onError`   | `(payload) => void`                                                                      | —          | `{ message }`                   |
 | `onReady`   | `() => void`                                                                             | —          | 挑战就绪                        |
 | `onClose`   | `() => void`                                                                             | —          | 弹窗关闭                        |
 
-`OpenCaptchaTrigger` 额外支持 `onSuccess` 与 `onError`。
+`OpenCaptchaTrigger` 额外支持 `variant`（`'button' | 'checkbox'`）、`onSuccess` 与 `onError`。
 
 ## SSR 与 Next.js
 

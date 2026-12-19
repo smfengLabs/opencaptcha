@@ -31,6 +31,12 @@ function onSuccess(payload: CaptchaSuccessPayload) {
 </template>
 ```
 
+Use `OpenCaptchaTrigger` with `variant="checkbox"` for a classic checkbox widget,
+`<OpenCaptcha mode="inline">` for an embedded challenge, `<OpenCaptcha mode="popup">`
+with `show()` for a controlled modal, or `<OpenCaptcha mode="invisible">` with
+`execute()` for an invisible programmatic flow. `mode="fixed"` and `mode="pop"`
+remain supported as legacy aliases.
+
 The package ships compiled CSS, themeable through `--oc-*` CSS variables. No
 Tailwind setup is required. Props, events, theming, localization and backend
 integration are documented at [oc.fastllm.cc](https://oc.fastllm.cc/guide/vue).

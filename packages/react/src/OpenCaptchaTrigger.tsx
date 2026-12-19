@@ -23,6 +23,7 @@ export const OpenCaptchaTrigger = forwardRef<OpenCaptchaTriggerHandle, OpenCaptc
       square,
       locale,
       theme,
+      variant,
       provider,
       assessor,
       i18n,
@@ -42,6 +43,7 @@ export const OpenCaptchaTrigger = forwardRef<OpenCaptchaTriggerHandle, OpenCaptc
           square,
           locale,
           theme,
+          variant,
         },
         properties: { provider, assessor, i18n },
         events: {

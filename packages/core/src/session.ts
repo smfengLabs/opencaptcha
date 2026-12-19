@@ -62,6 +62,7 @@ export interface CaptchaSession {
     handler: (payload: CaptchaSessionEvents[K]) => void,
   ): () => void
   refresh(initialType?: CaptchaType): Promise<void>
+  execute(): Promise<CaptchaSuccessPayload>
   submit(input: CaptchaSubmit): Promise<void>
   markReady(): void
   setRendererError(message: string): void
@@ -87,6 +88,25 @@ export function createCaptchaSession(options: CaptchaSessionOptions): CaptchaSes
   let timer: ReturnType<typeof setTimeout> | null = null
   const listeners = new Set<() => void>()
   const handlers = new Map<string, Set<(payload: unknown) => void>>()
+  let pendingExecute: {
+    promise: Promise<CaptchaSuccessPayload>
+    resolve: (payload: CaptchaSuccessPayload) => void
+    reject: (reason: unknown) => void
+  } | null = null
+
+  function resolveExecute(payload: CaptchaSuccessPayload): void {
+    const pending = pendingExecute
+    if (!pending) return
+    pendingExecute = null
+    pending.resolve(payload)
+  }
+
+  function rejectExecute(reason: unknown): void {
+    const pending = pendingExecute
+    if (!pending) return
+    pendingExecute = null
+    pending.reject(reason)
+  }
 
   function setState(patch: Partial<CaptchaSessionState>): void {
     state = { ...state, ...patch }
@@ -190,6 +210,11 @@ export function createCaptchaSession(options: CaptchaSessionOptions): CaptchaSes
         error: message,
       })
       emit('error', { message })
+      rejectExecute(
+        reason instanceof CaptchaError
+          ? reason
+          : new CaptchaError(CAPTCHA_ERROR_CODES.unavailable, message),
+      )
     }
   }
 
@@ -231,13 +256,15 @@ export function createCaptchaSession(options: CaptchaSessionOptions): CaptchaSes
             )
           }
           lastResolvedType = null
+          const payload = { verification: result.verification, trackPoints: 0 }
           setState({
             phase: 'success',
             verification: result.verification,
             trackPoints: 0,
             tip: options.t('captcha.smartSuccess'),
           })
-          emit('success', { verification: result.verification, trackPoints: 0 })
+          resolveExecute(payload)
+          emit('success', payload)
           autoClose()
           return
         }
@@ -252,11 +279,30 @@ export function createCaptchaSession(options: CaptchaSessionOptions): CaptchaSes
         const message = translateError(reason)
         setState({ phase: 'fail', error: message })
         emit('error', { message })
+        rejectExecute(
+          reason instanceof CaptchaError
+            ? reason
+            : new CaptchaError(CAPTCHA_ERROR_CODES.unavailable, message),
+        )
       }
       return
     }
 
     await fetchChallenge(mode, id)
+  }
+
+  function execute(): Promise<CaptchaSuccessPayload> {
+    if (pendingExecute) return pendingExecute.promise
+
+    let resolveFn!: (payload: CaptchaSuccessPayload) => void
+    let rejectFn!: (reason: unknown) => void
+    const promise = new Promise<CaptchaSuccessPayload>((resolve, reject) => {
+      resolveFn = resolve
+      rejectFn = reject
+    })
+    pendingExecute = { promise, resolve: resolveFn, reject: rejectFn }
+    void refresh()
+    return promise
   }
 
   async function submit(input: CaptchaSubmit): Promise<void> {
@@ -286,13 +332,15 @@ export function createCaptchaSession(options: CaptchaSessionOptions): CaptchaSes
         )
       }
 
+      const payload = { verification: result.verification, trackPoints: input.trackPoints }
       setState({
         phase: 'success',
         verification: result.verification,
         trackPoints: input.trackPoints,
         tip: options.t('captcha.success'),
       })
-      emit('success', { verification: result.verification, trackPoints: input.trackPoints })
+      resolveExecute(payload)
+      emit('success', payload)
       autoClose()
     } catch (reason) {
       if (state.phase === 'closed') return
@@ -325,12 +373,14 @@ export function createCaptchaSession(options: CaptchaSessionOptions): CaptchaSes
       resolvedType: null,
       boardReady: false,
     })
+    rejectExecute(new CaptchaError(CAPTCHA_ERROR_CODES.cancelled, 'Captcha cancelled'))
     emit('close', undefined)
   }
 
   function destroy(): void {
     clearTimer()
     requestId += 1
+    rejectExecute(new CaptchaError(CAPTCHA_ERROR_CODES.cancelled, 'Captcha cancelled'))
     listeners.clear()
     handlers.clear()
   }
@@ -345,6 +395,7 @@ export function createCaptchaSession(options: CaptchaSessionOptions): CaptchaSes
     },
     on,
     refresh,
+    execute,
     submit,
     markReady,
     setRendererError,

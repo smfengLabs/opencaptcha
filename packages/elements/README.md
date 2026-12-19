@@ -18,7 +18,7 @@ import '@opencaptcha/elements'
 No bundler needed. Load the browser bundle; it registers both elements and exposes helper functions on `window.OpenCaptcha`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.5/dist/opencaptcha-elements.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.4.0/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="zh-CN"></oc-captcha>
 ```
@@ -34,10 +34,25 @@ No bundler needed. Load the browser bundle; it registers both elements and expos
 
 The default provider already targets same-origin `/captcha/*`, so a same-domain backend needs no configuration. Pin the CDN version in production; `fastly.jsdelivr.net`, `unpkg.com` and the official mirror (`https://oc.fastllm.cc/cdn/opencaptcha-elements.min.js`) are available as alternatives.
 
-## Inline challenge
+## Modes
 
 ```html
+<!-- Inline challenge -->
 <oc-captcha type="slide" width="360" height="300" bar-height="48" locale="zh-CN"></oc-captcha>
+
+<!-- Smart trigger + popup -->
+<oc-captcha-trigger></oc-captcha-trigger>
+
+<!-- Classic checkbox widget -->
+<oc-captcha-trigger variant="checkbox"></oc-captcha-trigger>
+
+<!-- Invisible / programmatic -->
+<oc-captcha mode="invisible" type="smart"></oc-captcha>
+```
+
+```ts
+const captcha = document.querySelector('oc-captcha[mode="invisible"]')
+const { verification } = await captcha.execute()
 ```
 
 ## Smart trigger
@@ -63,7 +78,7 @@ trigger.addEventListener('success', (event) => {
 | Attribute    | Values                                                                   | Default                   |
 | ------------ | ------------------------------------------------------------------------ | ------------------------- |
 | `type`       | `smart`, `slide`, `words`, `icon`, `sentence`, `rotate`, `concat`, `pow` | `smart`                   |
-| `mode`       | `inline`, `popup`                                                        | `inline`                  |
+| `mode`       | `inline`, `popup`, `invisible`                                           | `inline`                  |
 | `width`      | number                                                                   | `360`                     |
 | `height`     | number                                                                   | `300`                     |
 | `bar-height` | number                                                                   | `48`                      |
@@ -88,7 +103,7 @@ cross the shadow boundary. `success` detail is
 
 ## Methods
 
-`show()`, `close()`, `refresh()` — mainly useful for `mode="popup"`.
+`show()`, `execute()`, `close()`, `refresh()`, `reset()` — `show()` is mainly useful for `mode="popup"`; `execute()` returns a `Promise` with `{ verification, trackPoints }` for `mode="invisible"` or programmatic flows. `oc-captcha-trigger` also supports `variant="button"` (default) or `variant="checkbox"`.
 
 ## Theming
 

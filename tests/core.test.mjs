@@ -247,6 +247,46 @@ test('session: smart preset type skips the first assess and retries via assessor
   session.destroy()
 })
 
+test('session: execute resolves after smart pass', async () => {
+  const { session } = makeSession({
+    assessor: async () => ({ action: 'pass', verification: 'v-exec' }),
+  })
+
+  const payload = await session.execute()
+  assert.deepEqual(payload, { verification: 'v-exec', trackPoints: 0 })
+  session.destroy()
+})
+
+test('session: execute rejects when closed before completion', async () => {
+  const { session } = makeSession({
+    assessor: async () => new Promise(() => {}),
+  })
+
+  const pending = session.execute()
+  session.close()
+  await assert.rejects(
+    pending,
+    (error) => error instanceof CaptchaError && error.code === 'captcha.cancelled',
+  )
+  session.destroy()
+})
+
+test('session: execute resolves after challenge answer', async () => {
+  const { session } = makeSession({
+    assessor: async () => ({ action: 'challenge', type: 'slide' }),
+  })
+
+  const pending = session.execute()
+  await new Promise((resolve) => setTimeout(resolve, 0))
+  assert.equal(session.getState().phase, 'board')
+
+  session.markReady()
+  await session.submit({ answer: { x: 1, y: 2 }, track: [], trackPoints: 1 })
+  const payload = await pending
+  assert.deepEqual(payload, { verification: 'v-answer', trackPoints: 1 })
+  session.destroy()
+})
+
 test('session: closing during answer ignores late response', async () => {
   let resolveAnswer
   const provider = {

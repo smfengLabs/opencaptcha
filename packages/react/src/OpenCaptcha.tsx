@@ -58,8 +58,11 @@ export const OpenCaptcha = forwardRef<OpenCaptchaHandle, OpenCaptchaProps>(
       ref,
       () => ({
         show: () => elementRef.current?.show(),
+        execute: () =>
+          elementRef.current?.execute() ?? Promise.reject(new Error('Captcha is not mounted')),
         close: () => elementRef.current?.close(),
         refresh: () => elementRef.current?.refresh(),
+        reset: () => elementRef.current?.reset(),
         element: () => elementRef.current,
       }),
       [elementRef],
