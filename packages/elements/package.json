@@ -1,6 +1,6 @@
 {
   "name": "@opencaptcha/elements",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Framework-agnostic Web Components for OpenCaptcha.",
   "license": "MIT",
   "repository": {

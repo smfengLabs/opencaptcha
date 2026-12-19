@@ -116,7 +116,7 @@ Measured from the current build (gzip / Brotli):
 | Package                 | gzip    | Brotli  | Notes                                      |
 | ----------------------- | ------- | ------- | ------------------------------------------ |
 | `@opencaptcha/vue`      | 15.7 kB | 13.6 kB | JS + CSS                                   |
-| `@opencaptcha/react`    | 18.9 kB | 16.3 kB | Adapter + core + elements, excluding React |
-| `@opencaptcha/elements` | 17.7 kB | 15.3 kB | Browser bundle                             |
+| `@opencaptcha/react`    | 19.0 kB | 16.4 kB | Adapter + core + elements, excluding React |
+| `@opencaptcha/elements` | 17.8 kB | 15.4 kB | Browser bundle                             |
 
 React and Vue runtimes are not included; sizes may vary slightly between releases.

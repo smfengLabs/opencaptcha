@@ -2,6 +2,13 @@
 
 All notable changes to OpenCaptcha are documented here. The format follows a simplified Keep a Changelog and the project uses semantic versioning while in `0.x`.
 
+## [0.3.4] - 2026-12-19
+
+### Fixed
+
+- PoW renderers now use dedicated checking, success and failure copy instead of smart-risk wording.
+- Raised demo PoW difficulty so the automatic check has a visible verification phase.
+
 ## [0.3.3] - 2026-12-19
 
 ### Fixed

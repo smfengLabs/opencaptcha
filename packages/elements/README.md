@@ -18,7 +18,7 @@ import '@opencaptcha/elements'
 No bundler needed. Load the browser bundle; it registers both elements and exposes helper functions on `window.OpenCaptcha`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.3/dist/opencaptcha-elements.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.4/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="zh-CN"></oc-captcha>
 ```

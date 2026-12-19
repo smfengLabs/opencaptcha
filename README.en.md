@@ -15,7 +15,7 @@ React-first, self-hosted behavioral captcha with Vue 3 and plain HTML support. N
 - **Framework support**: React 18/19 out of the box, with Vue 3 and plain HTML integrations.
 - **Fully self-hosted**: no third-party captcha service. Challenges, answers and verification tickets stay in your backend.
 - **Themeable and localized**: light/dark mode, brand colors and built-in locales.
-- **Lightweight**: about 18.9 kB gzip for React, 15.7 kB for Vue 3 and 17.7 kB for plain HTML, excluding framework runtimes.
+- **Lightweight**: about 19.0 kB gzip for React, 15.7 kB for Vue 3 and 17.8 kB for plain HTML, excluding framework runtimes.
 - **MIT licensed**: open-source code with separate asset licensing notes.
 
 ## Quick start
@@ -88,7 +88,7 @@ See the [Vue 3 guide](https://oc.fastllm.cc/en/guide/vue).
 ### Plain HTML / JavaScript
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.3/dist/opencaptcha-elements.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.4/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="en-US"></oc-captcha>
 <oc-captcha-trigger></oc-captcha-trigger>

@@ -121,7 +121,7 @@ onBeforeUnmount(() => {
           <p class="text-sm font-semibold">
             {{
               props.status === 'success'
-                ? t('captcha.smartSuccess')
+                ? t('captcha.powSuccess')
                 : props.status === 'fail'
                   ? t('captcha.failed')
                   : t('captcha.powChecking')
@@ -130,10 +130,10 @@ onBeforeUnmount(() => {
           <p class="text-[11px] leading-4 text-muted-foreground">
             {{
               props.status === 'success'
-                ? t('captcha.smartSafe')
+                ? t('captcha.powSuccessDetail')
                 : props.status === 'fail'
                   ? t('captcha.failed')
-                  : t('captcha.smartDetecting')
+                  : t('captcha.powDetecting')
             }}
           </p>
         </div>

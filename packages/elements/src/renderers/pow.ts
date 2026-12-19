@@ -21,7 +21,7 @@ export function createPowRenderer(ctx: RendererContext): ChallengeRenderer {
   const failed = h('span', 'oc-pow-failed')
   failed.append(createIcon('alert', 28))
   const title = h('p', 'oc-pow-title', ctx.t('captcha.powChecking'))
-  const detail = h('p', 'oc-pow-detail', ctx.t('captcha.smartDetecting'))
+  const detail = h('p', 'oc-pow-detail', ctx.t('captcha.powDetecting'))
   inner.append(spinner, done, failed, title, detail)
   board.append(inner)
 
@@ -37,20 +37,20 @@ export function createPowRenderer(ctx: RendererContext): ChallengeRenderer {
   function setStatus(next: CaptchaStatus): void {
     root.dataset.status = next
     if (next === 'success') {
-      title.textContent = ctx.t('captcha.smartSuccess')
-      detail.textContent = ctx.t('captcha.smartSafe')
+      title.textContent = ctx.t('captcha.powSuccess')
+      detail.textContent = ctx.t('captcha.powSuccessDetail')
       barText.textContent = ctx.t('captcha.success')
     } else if (next === 'fail') {
       title.textContent = ctx.t('captcha.failed')
       detail.textContent = ctx.t('captcha.failed')
       barText.textContent = ctx.t('captcha.failed')
     } else if (next === 'checking') {
-      title.textContent = ctx.t('captcha.checking')
-      detail.textContent = ctx.t('captcha.powChecking')
-      barText.textContent = ctx.t('captcha.checking')
+      title.textContent = ctx.t('captcha.powChecking')
+      detail.textContent = ctx.t('captcha.powDetecting')
+      barText.textContent = ctx.t('captcha.powChecking')
     } else {
       title.textContent = ctx.t('captcha.powChecking')
-      detail.textContent = ctx.t('captcha.smartDetecting')
+      detail.textContent = ctx.t('captcha.powDetecting')
       barText.textContent = ctx.t('captcha.powChecking')
     }
   }

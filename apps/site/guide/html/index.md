@@ -33,7 +33,7 @@ import '@opencaptcha/elements'
 如果页面没有 Vite / Webpack，直接引入浏览器构建产物。它会自动注册两个标签，并把 core 工具挂到 `window.OpenCaptcha`。
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.3/dist/opencaptcha-elements.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.4/dist/opencaptcha-elements.min.js"></script>
 
 <oc-captcha type="slide" width="360" height="300" locale="zh-CN"></oc-captcha>
 ```
@@ -54,7 +54,7 @@ import '@opencaptcha/elements'
   <body>
     <button id="login" type="button">登录</button>
 
-    <script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.3/dist/opencaptcha-elements.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.4/dist/opencaptcha-elements.min.js"></script>
     <script>
       const provider = OpenCaptcha.createHttpProvider({
         baseURL: 'https://api.example.com',
@@ -86,7 +86,7 @@ import '@opencaptcha/elements'
 
 - 后端与页面同域时可以省略 `provider`，默认请求同源 `/captcha/*`。
 - `mode="popup"` 需要自己调用 `show()`；内嵌卡片直接写标签即可，不需要这一步。
-- CDN 地址请固定版本号。如果当前网络访问 `cdn.jsdelivr.net` 较慢，可以改用 `https://fastly.jsdelivr.net/npm/@opencaptcha/elements@0.3.3/dist/opencaptcha-elements.min.js`、`https://unpkg.com/@opencaptcha/elements@0.3.3/dist/opencaptcha-elements.min.js`，或官方镜像 `https://oc.fastllm.cc/cdn/opencaptcha-elements.min.js`（跟随站点版本更新）。
+- CDN 地址请固定版本号。如果当前网络访问 `cdn.jsdelivr.net` 较慢，可以改用 `https://fastly.jsdelivr.net/npm/@opencaptcha/elements@0.3.4/dist/opencaptcha-elements.min.js`、`https://unpkg.com/@opencaptcha/elements@0.3.4/dist/opencaptcha-elements.min.js`，或官方镜像 `https://oc.fastllm.cc/cdn/opencaptcha-elements.min.js`（跟随站点版本更新）。
 - 这条路径只加载自定义元素，不包含 Vue / React。
 
 ### SRI（可选）
@@ -99,7 +99,7 @@ cat node_modules/@opencaptcha/elements/dist/opencaptcha-elements.min.js.integrit
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.3/dist/opencaptcha-elements.min.js"
+  src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.4/dist/opencaptcha-elements.min.js"
   integrity="sha384-…"
   crossorigin="anonymous"
 ></script>

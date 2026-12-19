@@ -24,7 +24,7 @@ python -m http.server 8080
 `demo.html` 里的 mock 只用于演示。生产页面请参考 `index.html`：
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.3/dist/opencaptcha-elements.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@opencaptcha/elements@0.3.4/dist/opencaptcha-elements.min.js"></script>
 <oc-captcha type="slide" width="360" height="300"></oc-captcha>
 ```
 
